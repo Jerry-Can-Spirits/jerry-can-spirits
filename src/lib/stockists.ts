@@ -190,7 +190,7 @@ export const STOCKISTS: StockistRecord[] = [
     description: 'A smart bar and club on Market Place in the centre of Poulton-le-Fylde, in the building that was the Truth club. Official opening: 5 December 2026.',
     website: 'https://www.facebook.com/p/Black-Rabbit-61593253659872/',
     websiteLabel: 'Visit Facebook page',
-    logo: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/b94ea79f-a828-436d-0b33-468431801000/public',
+    logo: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/870cd657-7de2-4761-5b4f-2bb36bb3cd00/public',
     type: 'Bar & Club',
     location: 'Poulton-le-Fylde, Lancashire',
     schemaType: 'BarOrPub',
