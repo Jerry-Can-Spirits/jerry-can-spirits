@@ -1,14 +1,13 @@
-// Resources surfaced on /trade/resources. Three kinds:
-//   - 'pdf'   → served from R2 via the /api/trade/resources/[slug] route
-//   - 'page'  → an in-app print-styled page; the card opens the page directly
-//   - 'image' → a photograph on Cloudflare Images; the card previews it and opens the full size
-// Each resource names the section of the page it sits in.
+// Resources surfaced on /trade/resources. Two kinds:
+//   - 'pdf'  → served from R2 via the /api/trade/resources/[slug] route
+//   - 'page' → an in-app print-styled page; the card opens the page directly
+// Each resource names the section of the page it sits in. Logos and photographs
+// are not listed here: the page takes them from src/lib/media-assets.ts.
 
 export const TRADE_RESOURCE_SECTIONS = [
   { id: 'brand', title: 'Brand and product', intro: 'What it is and who makes it. For buyers, managers and anyone writing a menu.' },
   { id: 'pricing', title: 'Pricing and margin', intro: 'What you pay and what a serve earns.' },
   { id: 'bar', title: 'Behind the bar', intro: 'Print these and keep them where the team can see them.' },
-  { id: 'images', title: 'Photographs', intro: 'For your menus, screens and social posts.' },
 ] as const
 
 export type TradeResourceSectionId = (typeof TRADE_RESOURCE_SECTIONS)[number]['id']
@@ -31,13 +30,7 @@ export interface TradePageResource extends TradeResourceBase {
   href: string
 }
 
-export interface TradeImageResource extends TradeResourceBase {
-  kind: 'image'
-  src: string
-  alt: string
-}
-
-export type TradeResource = TradePdfResource | TradePageResource | TradeImageResource
+export type TradeResource = TradePdfResource | TradePageResource
 
 export const TRADE_RESOURCES: TradeResource[] = [
   {
@@ -136,15 +129,6 @@ export const TRADE_RESOURCES: TradeResource[] = [
     title: 'Bartender’s Guide: Hotel & Restaurant',
     description: 'Story-led service. Neat and digestif serves. Longer scripted responses for unhurried guests.',
     href: '/trade/resources/bartenders-guide/hotel',
-  },
-  {
-    kind: 'image',
-    slug: 'bottle-on-the-bar',
-    section: 'images',
-    title: 'Bottle on the bar',
-    description: 'Expedition Spiced on a bar at night. Portrait format.',
-    src: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/dfca9cf4-3648-4918-c3f7-885e8086a300/public',
-    alt: 'A bottle of Expedition Spiced on a bar at night, lit red, with the label facing the camera',
   },
 ]
 

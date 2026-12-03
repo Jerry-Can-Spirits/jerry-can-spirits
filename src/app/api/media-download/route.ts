@@ -8,6 +8,7 @@ const ALLOWED_IMAGE_IDS = new Set([
   'beed84d3-c77d-4ecf-c85f-29719bdea000',
   'fffd5ce1-6411-4ab4-6c32-aacf2caa1700',
   '8ad4c4c5-6c38-4342-c42a-652af5529f00',
+  'dfca9cf4-3648-4918-c3f7-885e8086a300',
   // Logos
   'images-logo-webp',
   'images-logo-etch-webp',
