@@ -62,6 +62,7 @@ export async function GET(request: Request) {
       'Content-Type': FORMAT_MIME[format],
       'Content-Disposition': `attachment; filename="${filename}"`,
       'Cache-Control': 'public, max-age=86400',
+      'X-Robots-Tag': 'noindex',
     },
   })
 }
