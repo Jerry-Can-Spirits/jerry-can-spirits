@@ -45,7 +45,7 @@ export default async function TradeResourcesPage() {
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="px-4 py-2 rounded-full border border-gold-500/30 text-sm text-parchment-200 hover:border-gold-500/60 hover:text-white transition-colors"
+              className="px-4 py-2 rounded-full bg-jerry-green-800/60 backdrop-blur-sm border border-gold-500/30 text-sm font-medium text-parchment-200 hover:border-gold-500/60 hover:text-white transition-colors"
             >
               {s.title}
             </a>
