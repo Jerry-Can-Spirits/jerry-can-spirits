@@ -56,6 +56,7 @@ export default function SocialProofToast() {
       // bottom-left corner on every page and sat on top of this toast. The
       // toast rides one lane above it. Bottom-right is not an escape - the
       // BackToTop button lives there on long pages.
+      data-print-hide
       className={`fixed bottom-24 left-4 right-4 sm:right-auto sm:max-w-sm z-40 rounded-lg border border-gold-500/20 bg-jerry-green-800 p-4 shadow-xl ${
         dismissing ? 'toast-fade-out' : 'toast-slide-in'
       }`}

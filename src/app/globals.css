@@ -492,8 +492,20 @@
   .no-print,
   [id^="Cybot"],
   [id^="Cookiebot"],
-  .cookieconsent-badge {
+  .cookieconsent-badge,
+  [class*="kl-private-reset-css"],
+  [class*="klaviyo-form"] {
     display: none !important;
+  }
+  /* A panel that should print as plain text on the page. The band rules
+     recolour a panel with more weight than a print: utility carries, so
+     the trade sheets printed inside a cream box with a rule down one side. */
+  .print-plain {
+    background-color: transparent !important;
+    backdrop-filter: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
   }
   /* If the print region happens to contain its own header/footer (none today,
      but cheap insurance), allow them to render. */
