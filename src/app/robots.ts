@@ -8,15 +8,20 @@ export default function robots(): MetadataRoute.Robots {
   // routes that produce thin or per-user content.
   const disallow = ['/api/', '/refer/', '/search']
 
+  // The media page links to /api/media-download/. With the crawl blocked,
+  // Google indexed those URLs from the links alone and could not see the
+  // noindex header the route sends. Allowing the crawl lets it read it.
+  const allow = ['/', '/api/media-download/']
+
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow },
-      { userAgent: 'Googlebot', allow: '/', disallow },
-      { userAgent: 'Bingbot', allow: '/', disallow },
-      { userAgent: ['msnbot', 'BingPreview'], allow: '/', disallow },
+      { userAgent: '*', allow, disallow },
+      { userAgent: 'Googlebot', allow, disallow },
+      { userAgent: 'Bingbot', allow, disallow },
+      { userAgent: ['msnbot', 'BingPreview'], allow, disallow },
       {
         userAgent: ['GPTBot', 'ChatGPT-User', 'CCBot', 'ClaudeBot', 'anthropic-ai', 'Claude-Web', 'PerplexityBot', 'Amazonbot'],
-        allow: '/',
+        allow,
         disallow,
       },
       // ByteDance's training crawler: aggressive request rates and no
