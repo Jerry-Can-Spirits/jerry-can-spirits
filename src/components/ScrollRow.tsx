@@ -17,28 +17,34 @@ import type { ReactNode } from 'react'
 // than the panel itself, which is why the oak-types row on the ethos page
 // had to stay a grid (25 Sep 2026). Without bleed the row keeps to its own
 // box and sizes its cards against it.
+//
+// `always` keeps the row scrolling at every width instead of becoming a grid.
+// The trade resources page uses it so a section stays one row however many
+// downloads are added to it (Dan, 7 Dec 2026). `cols` is not needed then.
 export default function ScrollRow({
   items,
-  cols,
+  cols = '',
   ariaLabel,
   itemClassName = '',
   bleed = true,
+  always = false,
 }: {
   items: ReactNode[]
-  cols: string
+  cols?: string
   ariaLabel?: string
   itemClassName?: string
   bleed?: boolean
+  always?: boolean
 }) {
   const edge = bleed ? '-mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0' : ''
   const width = bleed ? 'w-[80vw] sm:w-[60vw]' : 'w-[85%] sm:w-[65%]'
   return (
     <ul
       aria-label={ariaLabel}
-      className={`flex gap-4 overflow-x-auto snap-x snap-mandatory ${edge} pb-4 md:grid md:gap-6 md:overflow-visible md:pb-0 ${cols}`}
+      className={`flex gap-4 overflow-x-auto snap-x snap-mandatory ${edge} pb-4 md:gap-6 ${always ? '' : `md:grid md:overflow-visible md:pb-0 ${cols}`}`}
     >
       {items.map((item, i) => (
-        <li key={i} className={`snap-start shrink-0 ${width} md:w-auto ${itemClassName}`}>
+        <li key={i} className={`snap-start shrink-0 ${width} ${always ? 'md:w-80' : 'md:w-auto'} ${itemClassName}`}>
           {item}
         </li>
       ))}

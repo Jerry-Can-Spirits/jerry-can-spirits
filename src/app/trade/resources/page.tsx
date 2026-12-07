@@ -4,6 +4,7 @@ import { TRADE_RESOURCES, TRADE_RESOURCE_SECTIONS } from '@/lib/trade-portal/res
 import { TRADE_LOGO_DOWNLOADS, TRADE_PHOTOS } from '@/lib/media-assets'
 import { ResourceCard } from '@/components/trade-portal/ResourceCard'
 import { DownloadCard } from '@/components/media'
+import ScrollRow from '@/components/ScrollRow'
 
 export const dynamic = 'force-dynamic'
 
@@ -57,22 +58,30 @@ export default async function TradeResourcesPage() {
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-heading`} className="scroll-mt-24">
               <h2 id={`${s.id}-heading`} className={SECTION_HEADING}>{s.title}</h2>
               <p className={SECTION_INTRO}>{s.intro}</p>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {TRADE_RESOURCES.filter((r) => r.section === s.id).map((r) => (
-                  <ResourceCard key={r.slug} resource={r} />
+              <ScrollRow
+                always
+                ariaLabel={s.title}
+                items={TRADE_RESOURCES.filter((r) => r.section === s.id).map((r) => (
+                  <div key={r.slug} className="grid h-full">
+                    <ResourceCard resource={r} />
+                  </div>
                 ))}
-              </div>
+              />
             </section>
           ))}
           {ASSET_SECTIONS.map((s) => (
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-heading`} className="scroll-mt-24">
               <h2 id={`${s.id}-heading`} className={SECTION_HEADING}>{s.title}</h2>
               <p className={SECTION_INTRO}>{s.intro}</p>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {s.cards.map((c) => (
-                  <DownloadCard key={c.title} {...c} />
+              <ScrollRow
+                always
+                ariaLabel={s.title}
+                items={s.cards.map((c) => (
+                  <div key={c.title} className="grid h-full">
+                    <DownloadCard {...c} />
+                  </div>
                 ))}
-              </div>
+              />
             </section>
           ))}
         </div>
