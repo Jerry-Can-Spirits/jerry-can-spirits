@@ -17,7 +17,7 @@ export interface Serve {
   name: string
   /** The build, as a bartender reads it. */
   build: string
-  /** Rum in the glass. Most serves pour 50ml; the julep pours 60ml. */
+  /** Rum in the glass. Every serve pours 50ml, a UK double, so a bar can use the measures it has. */
   rumMl: number
   touches: number
   seconds: number
@@ -84,13 +84,13 @@ export const SERVES: Serve[] = [
   {
     slug: 'jerry-can-julep',
     name: 'Jerry Can Julep',
-    build: '60ml Expedition, eight to ten mint leaves, 10ml simple syrup, one dash of Angostura, crushed ice, mint to garnish.',
-    rumMl: 60,
+    build: '50ml Expedition, eight to ten mint leaves, 10ml simple syrup, one dash of Angostura, crushed ice, mint to garnish.',
+    rumMl: 50,
     touches: 5,
     seconds: 90,
     ingredientsP: 30,
-    assumes: '60ml of rum, mint 20p, syrup 1p, bitters 4p, crushed ice 5p',
-    placement: 'Cocktail list. It pours 60ml, so the rum costs a fifth more.',
+    assumes: 'mint 20p, syrup 1p, bitters 4p, crushed ice 5p',
+    placement: 'Cocktail list. The mint and the crushed ice are the work.',
   },
 ]
 
