@@ -156,7 +156,7 @@ export function PosterSheet({ poster, style }: { poster: Poster; style: PosterSt
   const [first, second = first] = poster.faces
   return (
     <div className="@container w-full print:w-[210mm]">
-      <div className="aspect-[210/297] w-full overflow-hidden bg-white print:aspect-auto print:h-[296mm] print:break-inside-avoid">
+      <div className="aspect-[210/297] w-full overflow-hidden bg-white outline outline-2 outline-[#d4a64a] shadow-2xl shadow-black/60 print:aspect-auto print:h-[296mm] print:break-inside-avoid print:outline-0 print:shadow-none">
         {poster.format === 'a4' && <Face face={first} foot={poster.foot} style={style} format="a4" />}
 
         {poster.format === 'tent' && (
