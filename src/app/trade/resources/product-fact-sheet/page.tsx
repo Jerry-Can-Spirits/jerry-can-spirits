@@ -22,8 +22,9 @@ export default async function ProductFactSheetPage() {
       <TradeSheetSection title="Product">
         <TradeSpecGrid
           rows={[
-            { label: 'Name', value: p.name },
+            { label: 'Product name', value: p.name },
             { label: 'Category', value: p.category },
+            { label: 'Legal name', value: p.legal_name },
             { label: 'Base spirit', value: p.base_spirit },
             { label: 'ABV', value: `${p.abv_percent}%` },
             { label: 'Volume', value: `${p.volume_ml}ml` },

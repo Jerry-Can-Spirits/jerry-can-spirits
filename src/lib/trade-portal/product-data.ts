@@ -8,7 +8,10 @@ export const EXPEDITION_SPICED = {
   // Product identity
   name: 'Expedition Spiced Rum',
   tagline: 'Caribbean soul, British craft. Veteran-owned.',
+  // What a bar orders it as, and what the law calls it. The two differ for a
+  // flavoured rum, and every product added here needs both.
   category: 'Spiced rum',
+  legal_name: 'Spirit drink',
   base_spirit: 'Caribbean rum',
   abv_percent: 40,
   volume_ml: 700,
