@@ -515,6 +515,12 @@
   .poster-page {
     page: poster;
   }
+  /* The site's main element keeps room for the fixed header. On a poster that
+     room printed as a white band and pushed the sheet onto a second page. */
+  main:has(.poster-page) {
+    padding-top: 0 !important;
+    min-height: 0 !important;
+  }
   /* If the print region happens to contain its own header/footer (none today,
      but cheap insurance), allow them to render. */
   .print-region header,
