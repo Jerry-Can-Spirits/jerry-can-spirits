@@ -38,7 +38,7 @@ export const TRADE_RESOURCES: TradeResource[] = [
     slug: 'bar-signage',
     section: 'bar',
     title: 'Bar Signage',
-    description: 'Pour guide, signature serves, and how to talk about Expedition Spiced behind the bar.',
+    description: 'A poster for the bar. What is in the bottle, in nine words.',
     filename: 'Jerry_Can_Spirits_Bar_Signage.pdf',
     r2_key: 'trade-resources/bar-signage.pdf',
   },
@@ -95,7 +95,7 @@ export const TRADE_RESOURCES: TradeResource[] = [
     slug: 'cocktail-cards',
     section: 'bar',
     title: 'Cocktail Recipe Cards',
-    description: 'House serves on printable cards. Storm & Spice, Explorers Gold, The Old Standard, Jerry Can Julep. Glass, ingredients, method, variants.',
+    description: 'House serves on printable cards. Storm & Spice, Explorers Gold, The Old Standard, Jerry Can Julep. Glass, ingredients and method.',
     href: '/trade/resources/cocktails',
   },
   {
