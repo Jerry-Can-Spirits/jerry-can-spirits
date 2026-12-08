@@ -4,10 +4,13 @@
 // Each resource names the section of the page it sits in. Logos and photographs
 // are not listed here: the page takes them from src/lib/media-assets.ts.
 
+import { POSTERS } from './posters'
+
 export const TRADE_RESOURCE_SECTIONS = [
   { id: 'brand', title: 'Brand and product', intro: 'What it is and who makes it. For buyers, managers and anyone writing a menu.' },
   { id: 'pricing', title: 'Pricing and margin', intro: 'What you pay and what a serve earns.' },
   { id: 'bar', title: 'Behind the bar', intro: 'Print these and keep them where the team can see them.' },
+  { id: 'print', title: 'Posters and table cards', intro: 'For the bar, the toilets and the tables. Each prints on one A4 sheet, in black or in green contours.' },
 ] as const
 
 export type TradeResourceSectionId = (typeof TRADE_RESOURCE_SECTIONS)[number]['id']
@@ -33,14 +36,6 @@ export interface TradePageResource extends TradeResourceBase {
 export type TradeResource = TradePdfResource | TradePageResource
 
 export const TRADE_RESOURCES: TradeResource[] = [
-  {
-    kind: 'page',
-    slug: 'poster-ingredients',
-    section: 'bar',
-    title: 'Bar Poster: What Is In It',
-    description: 'A poster for the bar. What is in the bottle, in nine words. A4, in black or in green contours.',
-    href: '/trade/resources/posters/ingredients/',
-  },
   {
     kind: 'page',
     slug: 'brand-story',
@@ -129,6 +124,16 @@ export const TRADE_RESOURCES: TradeResource[] = [
     description: 'Story-led service. Neat and digestif serves. Longer scripted responses for unhurried guests.',
     href: '/trade/resources/bartenders-guide/hotel',
   },
+  ...POSTERS.map(
+    (p): TradePageResource => ({
+      kind: 'page',
+      slug: `poster-${p.slug}`,
+      section: 'print',
+      title: p.title,
+      description: p.description,
+      href: `/trade/resources/posters/${p.slug}/`,
+    }),
+  ),
 ]
 
 export function findResourceBySlug(slug: string): TradeResource | undefined {
