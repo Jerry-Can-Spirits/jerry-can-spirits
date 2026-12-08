@@ -138,10 +138,6 @@ export default async function TradePricingPage() {
           {EXPEDITION_SPICED.case.length_mm} × {EXPEDITION_SPICED.case.width_mm} × {EXPEDITION_SPICED.case.height_mm} mm.
           Case EAN: {EXPEDITION_SPICED.ean.case}.
         </p>
-        <p className="text-sm leading-relaxed mt-2">
-          Pallet: {EXPEDITION_SPICED.pallet.cases_per_pallet} cases ({EXPEDITION_SPICED.pallet.units_per_pallet} units),{' '}
-          {EXPEDITION_SPICED.pallet.layers} layers, {EXPEDITION_SPICED.pallet.weight_kg}kg.
-        </p>
       </TradeSheetSection>
 
       <TradeSheetSection title="Ordering">
