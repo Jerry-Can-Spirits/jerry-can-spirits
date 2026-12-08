@@ -44,6 +44,7 @@ export default function AnnouncementBar() {
 
   return (
     <div
+      data-print-hide
       className="fixed top-0 left-0 right-0 z-60 bg-linear-to-r from-gold-600 via-gold-500 to-gold-600 text-jerry-green-900 transition-all duration-300"
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
