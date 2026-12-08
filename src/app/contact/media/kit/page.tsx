@@ -146,7 +146,7 @@ export default function MediaKitPage() {
 
                 <h3 className="text-sm font-bold text-jerry-green-900 mb-2">Key Ingredients</h3>
                 <p className="text-xs text-jerry-green-700 leading-relaxed">
-                  Madagascan vanilla pods, Ceylon cinnamon, ginger, orange peel, cloves, allspice, cassia bark, agave syrup, glucose syrup. Rested on bourbon barrel chips.
+                  Madagascan vanilla pods, Ceylon cinnamon, ginger, orange peel, cloves, allspice, cassia bark, agave syrup, glucose syrup, bourbon oak.
                 </p>
 
                 <div className="flex gap-2 mt-3 flex-wrap">
