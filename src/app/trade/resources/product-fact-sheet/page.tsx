@@ -61,6 +61,7 @@ export default async function ProductFactSheetPage() {
             { label: 'Case EAN', value: p.ean.case },
             { label: 'Order code', value: p.sku.case },
             { label: 'Bottles per case', value: String(p.case.units_per_case) },
+            { label: 'Case weight', value: `${p.case.weight_kg} kg` },
             {
               label: 'Outer dimensions',
               value: `${p.case.length_mm} × ${p.case.width_mm} × ${p.case.height_mm} mm`,

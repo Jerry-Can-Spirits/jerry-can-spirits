@@ -42,9 +42,9 @@ export const EXPEDITION_SPICED = {
     uk_units: 28,
   },
 
-  // No case weight yet: it goes in once a full case has been weighed.
   case: {
     units_per_case: 6,
+    weight_kg: 10.2,
     length_mm: 275,
     width_mm: 182,
     height_mm: 222,
