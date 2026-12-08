@@ -150,7 +150,7 @@ export default function MediaKitPage() {
                 </p>
 
                 <div className="flex gap-2 mt-3 flex-wrap">
-                  {['Gluten-free', 'Vegan', 'Dairy-free', 'Nut-free'].map((d) => (
+                  {['Vegan', 'No gluten ingredients', 'No dairy ingredients', 'No nut ingredients'].map((d) => (
                     <span key={d} className="text-[10px] font-semibold uppercase px-2 py-0.5 bg-green-100 text-green-800 rounded-sm">
                       {d}
                     </span>
