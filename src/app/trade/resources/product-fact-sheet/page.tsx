@@ -29,7 +29,7 @@ export default async function ProductFactSheetPage() {
             { label: 'ABV', value: `${p.abv_percent}%` },
             { label: 'Volume', value: `${p.volume_ml}ml` },
             { label: 'Country of production', value: p.country_of_production },
-            { label: 'Distillery', value: p.distillery },
+            { label: 'Producer', value: p.producer },
             { label: 'Brand owner', value: p.brand_owner },
           ]}
         />

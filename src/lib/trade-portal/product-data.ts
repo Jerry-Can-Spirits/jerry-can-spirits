@@ -18,7 +18,10 @@ export const EXPEDITION_SPICED = {
 
   // Production
   distillery: 'our British partner distillery',
-  country_of_production: 'United Kingdom',
+  // The country is never stated without the Caribbean base beside it: see
+  // docs/PROVENANCE_CHECKLIST.md.
+  country_of_production: 'United Kingdom, from a Caribbean rum base',
+  producer: 'Macerated by our British partner distillery',
   brand_owner: 'Jerry Can Spirits Ltd',
 
   // Order codes, as Shopify holds them

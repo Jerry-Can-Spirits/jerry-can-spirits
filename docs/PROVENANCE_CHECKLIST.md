@@ -27,7 +27,11 @@ without founder sign-off.
 
 ## Banned constructions (about our rum)
 
-- made at, made in, produced at, produced in, blended at
+- made at, made in, produced at, produced in, blended at. One exception,
+  signed off by the founder on 8 December 2026: a specification row may read
+  "Country of production: United Kingdom, from a Caribbean rum base". The
+  country is never narrower than "United Kingdom" or "British", and never
+  appears without the Caribbean base in the same line.
 - distilled, distilled in, pot still, pot-distilled, column still
 - molasses as a claim about our rum. The Caribbean rum base is fermented
   upstream, before our process begins, so a molasses claim describes work we
