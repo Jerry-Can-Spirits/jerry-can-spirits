@@ -63,7 +63,7 @@ export const TRADE_RESOURCES: TradeResource[] = [
     slug: 'tasting-notes',
     section: 'brand',
     title: 'Tasting Notes',
-    description: 'Nose, palate, finish. House serves, glassware, and serving temperature for staff training and menu inclusion.',
+    description: 'Nose, palate, finish, and the IWSC judges’ note. Serves, glassware, pairings and serving temperature for staff training and menu inclusion.',
     href: '/trade/resources/tasting-notes',
   },
   {
