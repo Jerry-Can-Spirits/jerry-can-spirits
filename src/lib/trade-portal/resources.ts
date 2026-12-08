@@ -34,13 +34,12 @@ export type TradeResource = TradePdfResource | TradePageResource
 
 export const TRADE_RESOURCES: TradeResource[] = [
   {
-    kind: 'pdf',
-    slug: 'bar-signage',
+    kind: 'page',
+    slug: 'poster-ingredients',
     section: 'bar',
-    title: 'Bar Signage',
-    description: 'A poster for the bar. What is in the bottle, in nine words.',
-    filename: 'Jerry_Can_Spirits_Bar_Signage.pdf',
-    r2_key: 'trade-resources/bar-signage.pdf',
+    title: 'Bar Poster: What Is In It',
+    description: 'A poster for the bar. What is in the bottle, in nine words. A4, in black or in green contours.',
+    href: '/trade/resources/posters/ingredients/',
   },
   {
     kind: 'page',

@@ -507,6 +507,14 @@
     border-radius: 0 !important;
     padding: 0 !important;
   }
+  /* A poster prints to the edge of an A4 sheet, with its own ground. */
+  @page poster {
+    size: A4 portrait;
+    margin: 0;
+  }
+  .poster-page {
+    page: poster;
+  }
   /* If the print region happens to contain its own header/footer (none today,
      but cheap insurance), allow them to render. */
   .print-region header,
