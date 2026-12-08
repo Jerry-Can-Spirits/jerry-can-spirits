@@ -34,13 +34,12 @@ export type TradeResource = TradePdfResource | TradePageResource
 
 export const TRADE_RESOURCES: TradeResource[] = [
   {
-    kind: 'pdf',
-    slug: 'bar-signage',
+    kind: 'page',
+    slug: 'poster-ingredients',
     section: 'bar',
-    title: 'Bar Signage',
-    description: 'Pour guide, signature serves, and how to talk about Expedition Spiced behind the bar.',
-    filename: 'Jerry_Can_Spirits_Bar_Signage.pdf',
-    r2_key: 'trade-resources/bar-signage.pdf',
+    title: 'Bar Poster: What Is In It',
+    description: 'A poster for the bar. What is in the bottle, in nine words. A4, in black or in green contours.',
+    href: '/trade/resources/posters/ingredients/',
   },
   {
     kind: 'page',
@@ -95,7 +94,7 @@ export const TRADE_RESOURCES: TradeResource[] = [
     slug: 'cocktail-cards',
     section: 'bar',
     title: 'Cocktail Recipe Cards',
-    description: 'House serves on printable cards. Storm & Spice, Explorers Gold, The Old Standard, Jerry Can Julep. Glass, ingredients, method, variants.',
+    description: 'House serves on printable cards. Storm & Spice, Explorers Gold, The Old Standard, Jerry Can Julep. Glass, ingredients and method.',
     href: '/trade/resources/cocktails',
   },
   {

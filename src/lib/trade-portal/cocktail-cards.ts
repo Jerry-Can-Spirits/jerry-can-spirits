@@ -12,6 +12,11 @@ export const TRADE_COCKTAIL_SLUGS = [
 
 export type TradeCocktailSlug = (typeof TRADE_COCKTAIL_SLUGS)[number]
 
+// An allergen a venue has to carry onto its menu, by card.
+export const TRADE_COCKTAIL_ALLERGENS: Partial<Record<TradeCocktailSlug, string>> = {
+  'explorers-gold-rum-and-honey': 'Contains egg.',
+}
+
 export function isTradeCocktailSlug(s: string): s is TradeCocktailSlug {
   return (TRADE_COCKTAIL_SLUGS as readonly string[]).includes(s)
 }

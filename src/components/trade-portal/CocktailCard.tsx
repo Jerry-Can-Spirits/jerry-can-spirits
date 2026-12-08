@@ -91,7 +91,7 @@ function Method({ steps }: { steps: string[] }) {
   )
 }
 
-export function CocktailCard({ cocktail }: { cocktail: CocktailCardData }) {
+export function CocktailCard({ cocktail, allergenNote }: { cocktail: CocktailCardData; allergenNote?: string }) {
   const subtitleBits: string[] = []
   if (cocktail.family) subtitleBits.push(formatFamily(cocktail.family))
   if (cocktail.difficulty) subtitleBits.push(`${formatDifficulty(cocktail.difficulty)} build`)
@@ -135,6 +135,7 @@ export function CocktailCard({ cocktail }: { cocktail: CocktailCardData }) {
 
       <TradeSheetSection title="Ingredients">
         <IngredientList ingredients={cocktail.ingredients} />
+        {allergenNote && <p className="text-sm font-medium mt-3">{allergenNote}</p>}
       </TradeSheetSection>
 
       <TradeSheetSection title="Method">
