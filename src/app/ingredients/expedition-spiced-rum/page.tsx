@@ -17,7 +17,7 @@ const faqSchema = {
       name: 'Is Expedition Spiced Rum gluten-free?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes, Expedition Spiced Rum is gluten-free. It contains no major allergens and is also dairy-free, nut-free, and vegan-friendly.',
+        text: 'Expedition Spiced Rum contains no gluten-containing cereals, milk or nuts as ingredients, and none of the 14 allergens UK food law requires to be declared. It has not been laboratory tested for traces. It is suitable for vegans.',
       },
     },
     {
@@ -300,12 +300,12 @@ export default function ExpeditionSpicedRumIngredients() {
 
             <div className="text-parchment-300">
               <p className="mb-4">
-                Our Expedition Spiced Rum contains no major allergens. It is:
+                None of the 14 allergens UK food law requires to be declared is used as an ingredient in Expedition Spiced Rum. It has not been laboratory tested for traces.
               </p>
               <ul className="list-disc pl-5 grid sm:grid-cols-2 gap-2">
-                <li>Gluten-free</li>
-                <li>Dairy-free</li>
-                <li>Nut-free</li>
+                <li>No gluten-containing cereals</li>
+                <li>No milk</li>
+                <li>No nuts</li>
                 <li>Vegan-friendly</li>
               </ul>
               <p className="mt-6 text-sm text-parchment-400">

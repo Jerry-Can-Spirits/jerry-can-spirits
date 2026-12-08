@@ -76,7 +76,7 @@ export default async function ProductFactSheetPage() {
 
       <TradeSheetSection title="Dietary">
         <p className="text-sm leading-relaxed mb-2">
-          Vegan. Vegetarian. Gluten-free. Dairy-free. Nut-free.
+          {p.dietary.suitable_for} {p.dietary.contains_no}
         </p>
         <p className="text-sm leading-relaxed">
           No artificial flavourings. No artificial colours. Declared allergens: {p.dietary.declared_allergens.toLowerCase()}

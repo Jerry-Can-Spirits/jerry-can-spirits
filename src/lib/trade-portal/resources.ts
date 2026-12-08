@@ -71,7 +71,7 @@ export const TRADE_RESOURCES: TradeResource[] = [
     slug: 'dietary-statement',
     section: 'brand',
     title: 'Dietary and Allergen Statement',
-    description: 'Versioned, dated statement for venues that get asked. Suitable for vegan, gluten-free, dairy-free, nut-free guests.',
+    description: 'Versioned, dated statement for venues that get asked. What is in it, what is not, and what the statement rests on.',
     href: '/trade/resources/dietary-statement',
   },
   {
