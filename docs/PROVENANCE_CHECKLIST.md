@@ -87,8 +87,9 @@ sweeteners, and bourbon oak".
 **Retired forms: "rested on bourbon barrel chips", "finished on bourbon oak".**
 Superseded 8 December 2026 on founder sign-off. The oak goes in during
 maceration, so there is no separate resting or finishing step, and "barrel"
-suggests a cask. Write "macerated with bourbon oak", or name it in a list as
-"bourbon oak".
+suggests a cask. Everything is macerated together, so the oak is not singled
+out as "macerated" either. In a list write "bourbon oak"; in a sentence,
+"bourbon oak for depth". Keep "macerated" for the whole rum.
 
 ## Next print run
 

@@ -33,7 +33,7 @@ const faqSchema = {
       name: 'What is Expedition Spiced Rum made from?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Expedition Spiced Rum is made with Caribbean rum and seven real spices: Madagascan vanilla pods, Ceylon cinnamon, Peruvian ginger, Spanish orange peel, Sri Lankan cloves, Guatemalan allspice and Indonesian cassia bark, with Mexican agave syrup and Sussex glucose syrup for natural sweetness. It\'s macerated with bourbon oak for depth by our British partner distillery. We never use artificial sweeteners, colours, flavourings, or additives.',
+        text: 'Expedition Spiced Rum is made with Caribbean rum and seven real spices: Madagascan vanilla pods, Ceylon cinnamon, Peruvian ginger, Spanish orange peel, Sri Lankan cloves, Guatemalan allspice and Indonesian cassia bark, with Mexican agave syrup and Sussex glucose syrup for natural sweetness. It\'s macerated by our British partner distillery, with bourbon oak for depth. We never use artificial sweeteners, colours, flavourings, or additives.',
       },
     },
     {
@@ -65,7 +65,7 @@ const faqSchema = {
       name: 'What is rum spiced with?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Spiced rum is rum with spices and botanicals added after distillation. Ours is macerated with Madagascan vanilla pods, Ceylon cinnamon, allspice, cloves, orange peel, cassia bark, and ginger. We sweeten naturally with agave and glucose syrup, and add bourbon oak to the maceration for depth. Every brand uses a different blend. Ours focuses on real ingredients with no artificial flavourings.',
+        text: 'Spiced rum is rum with spices and botanicals added after distillation. Ours is macerated with Madagascan vanilla pods, Ceylon cinnamon, allspice, cloves, orange peel, cassia bark, and ginger. We sweeten naturally with agave and glucose syrup, and bourbon oak adds depth. Every brand uses a different blend. Ours focuses on real ingredients with no artificial flavourings.',
       },
     },
     {
@@ -73,7 +73,7 @@ const faqSchema = {
       name: 'What spices are in Expedition Spiced Rum?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Expedition Spiced Rum is made with Madagascan vanilla pods, Ceylon cinnamon, allspice, cloves, orange peel, cassia bark, ginger, agave syrup, and glucose syrup. It is macerated with bourbon oak for added depth.',
+        text: 'Expedition Spiced Rum is made with Madagascan vanilla pods, Ceylon cinnamon, allspice, cloves, orange peel, cassia bark, ginger, agave syrup, and glucose syrup. Bourbon oak adds depth.',
       },
     },
   ],

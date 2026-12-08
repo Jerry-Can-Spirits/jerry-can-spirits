@@ -84,7 +84,7 @@ export const EXPEDITION_SPICED = {
 
   // Ingredients (mirrored from contact/media/kit)
   ingredients:
-    'Madagascan vanilla pods, Ceylon cinnamon, ginger, orange peel, cloves, allspice, cassia bark, agave syrup, glucose syrup. Macerated with bourbon oak.',
+    'Madagascan vanilla pods, Ceylon cinnamon, ginger, orange peel, cloves, allspice, cassia bark, agave syrup, glucose syrup, bourbon oak.',
 
   // Dietary
   dietary: {
