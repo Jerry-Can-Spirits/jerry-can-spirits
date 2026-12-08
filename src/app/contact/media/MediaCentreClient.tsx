@@ -302,7 +302,7 @@ Based in the UK, Jerry Can Spirits® is a small operation run by two mates who c
                 <div className="flex flex-wrap gap-2">
                   {[
                     'Madagascan Vanilla Pods', 'Ceylon Cinnamon', 'Ginger', 'Orange Peel',
-                    'Cloves', 'Allspice', 'Cassia Bark', 'Agave Syrup', 'Glucose Syrup', 'Bourbon Barrel Chips'
+                    'Cloves', 'Allspice', 'Cassia Bark', 'Agave Syrup', 'Glucose Syrup', 'Bourbon Oak'
                   ].map((ingredient) => (
                     <span key={ingredient} className="px-2.5 py-1 bg-jerry-green-700/60 text-parchment-200 text-xs rounded-full border border-gold-500/20">
                       {ingredient}

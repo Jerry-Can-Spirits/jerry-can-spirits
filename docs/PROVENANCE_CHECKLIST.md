@@ -18,7 +18,7 @@ without founder sign-off.
   page, which the bottle QR points to). When listing individually: Madagascan
   vanilla, Ceylon cinnamon, Peruvian ginger, Spanish orange peel, Sri Lankan
   cloves, Guatemalan allspice, Indonesian cassia bark; Mexican agave syrup and
-  Sussex glucose syrup; bourbon barrel chips. Never state a bare "botanicals"
+  Sussex glucose syrup; bourbon oak. Never state a bare "botanicals"
   count; count-only phrasing produced the seven/eight/nine confusion. The
   flavour profile in VOICE.md describes taste; never conflate the lists.
 - No bottle count in brand-level copy. Counts are batch attributes: a batch
@@ -83,6 +83,12 @@ to be reintroduced. The oak is chips macerated with the botanicals, not a cask
 the spirit sits in, so "for maturation" was the inaccurate part of an otherwise
 approved sentence. The formulation is now "seven real spices, two natural
 sweeteners, and bourbon oak".
+
+**Retired forms: "rested on bourbon barrel chips", "finished on bourbon oak".**
+Superseded 8 December 2026 on founder sign-off. The oak goes in during
+maceration, so there is no separate resting or finishing step, and "barrel"
+suggests a cask. Write "macerated with bourbon oak", or name it in a list as
+"bourbon oak".
 
 ## Next print run
 

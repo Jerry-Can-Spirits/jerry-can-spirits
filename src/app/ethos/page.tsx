@@ -202,7 +202,7 @@ export default function Ethos() {
                         <ul className="text-sm text-parchment-300 space-y-1">
                           <li>• Caribbean rum base</li>
                           <li>• Agave syrup</li>
-                          <li>• Bourbon barrel chips</li>
+                          <li>• Bourbon oak</li>
                         </ul>
                       </div>
                     </div>
@@ -245,7 +245,7 @@ export default function Ethos() {
                   </h3>
                   <p className="text-parchment-300 mb-6">
                     We steep real botanicals (Madagascan vanilla, Ceylon cinnamon, ginger, orange peel, and warming spices) slowly in Caribbean rum, allowing each ingredient time to impart its true character.
-                    Agave syrup adds natural sweetness, and bourbon barrel chips layer in soft oak and warmth. See our{' '}
+                    Agave syrup adds natural sweetness, and bourbon oak layers in soft warmth. See our{' '}
                     <Link href="/ingredients/expedition-spiced-rum/" className="text-gold-300 hover:text-gold-400 underline">full ingredients list</Link>.
                   </p>
 

@@ -50,7 +50,7 @@ export default async function DietaryStatementPage() {
 
       <TradeSheetSection title="Production notes">
         <p className="text-sm leading-relaxed">
-          Caribbean rum base, {p.abv_percent}% ABV, {p.volume_ml}ml. Macerated with whole botanicals at {p.distillery}. Rested on bourbon barrel chips for finish. No additives, no essences, no artificial sweeteners.
+          Caribbean rum base, {p.abv_percent}% ABV, {p.volume_ml}ml. Macerated with whole botanicals and bourbon oak by {p.distillery}. No additives, no essences, no artificial sweeteners.
         </p>
       </TradeSheetSection>
 
