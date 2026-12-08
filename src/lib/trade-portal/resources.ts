@@ -55,7 +55,7 @@ export const TRADE_RESOURCES: TradeResource[] = [
     slug: 'product-fact-sheet',
     section: 'brand',
     title: 'Product Fact Sheet',
-    description: 'Formal one-pager for stock managers and sales reps. ABV, dimensions, case and pallet config, EANs, dietary, brand.',
+    description: 'Formal one-pager for stock managers and sales reps. ABV, awards, bottle and case dimensions, EANs, order codes, dietary, brand.',
     href: '/trade/resources/product-fact-sheet',
   },
   {

@@ -18,52 +18,42 @@ export const EXPEDITION_SPICED = {
   country_of_production: 'United Kingdom',
   brand_owner: 'Jerry Can Spirits Ltd',
 
-  // Bottle physical
-  bottle: {
-    description: '700ml QBIC',
-    item_code: 'CRSA3927',
-    glass_colour: 'Premium White Flint',
-    weight_empty_g: 970,
-    weight_filled_g: 970 + 660, // bottle + ~660g spirit (40% ABV ≈ 0.943 g/ml × 700ml)
-    nominal_capacity_ml: 700,
-    nominal_capacity_tolerance_ml: 10,
-    brimful_capacity_ml: 725,
-    closure: 'Bar top',
-    height_mm: 203.8,
-    height_tolerance_mm: 1.5,
-    max_diameter_mm: 120.167,
-    drawing_ref: 'PE09836-D',
-    drawing_checked: 'V. Chambers',
-    drawing_date: '20/01/2025',
+  // Order codes, as Shopify holds them
+  sku: {
+    bottle: 'JCSES7040-DP',
+    case: 'JCSES7040-DP-X6',
   },
 
-  // Case
+  // What a venue needs to shelve and stock the bottle. The glass supplier's
+  // own specification is not kept here.
+  bottle: {
+    closure: 'Bar top',
+    height_mm: 203.8,
+    widest_point_mm: 120,
+    weight_filled_g: 1630, // 970g of glass and about 660g of spirit
+    measures_25ml: 28,
+    measures_50ml: 14,
+    uk_units: 28,
+  },
+
+  // No case weight yet: it goes in once a full case has been weighed.
   case: {
     units_per_case: 6,
     length_mm: 275,
     width_mm: 182,
     height_mm: 222,
-    divider_dimensions_mm: '621 × 222',
-    artwork_ref: '0201 — Skillet',
-    board_spec: '150K/B/150T (dividers 125K/B/125T)',
-    print: 'One colour, outer case only',
-    finishing: 'Cut and glued',
   },
 
-  // Pallet
-  pallet: {
-    height_m: 1.61,
-    weight_kg: 860,
-    units_per_pallet: 840,
-    cases_per_pallet: 140,
-    layers: 7,
-  },
+  // No pallet figures. The ones held here until December 2026 described the
+  // glass supplier's pallet of empty bottles, not a pallet of ours.
 
   // Barcodes
   ean: {
     bottle: '5070004142209',
     case: '15070004142206',
   },
+
+  awards: 'IWSC 2026: Bronze for the rum, Silver for the serve with Franklin and Sons cola.',
 
   // Commercial
   // No price lives here. rrp_p went in Audit 8 PR B; trade_standard_case_p
