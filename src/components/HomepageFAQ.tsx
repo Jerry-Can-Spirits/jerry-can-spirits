@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     question: "Is Jerry Can Spirits gluten-free?",
-    answer: "Yes. Rum is distilled from sugarcane or molasses, not grains, so there's no gluten in the base spirit. We don't add anything containing gluten during the spicing process either. That said, if you've got a severe allergy, it's always worth checking with your doctor first."
+    answer: "No gluten-containing cereals go into it. Rum is distilled from sugarcane or molasses, not grains, and we don't add anything containing gluten during the spicing process either. It has not been laboratory tested for traces, so if you've got coeliac disease or a severe allergy, it's worth checking with your doctor first."
   },
   {
     question: "Why is it called Jerry Can Spirits?",

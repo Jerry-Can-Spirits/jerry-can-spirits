@@ -44,7 +44,7 @@ export const EXPEDITION_SPICED = {
 
   case: {
     units_per_case: 6,
-    weight_kg: 10.2,
+    weight_kg: 10.02,
     length_mm: 275,
     width_mm: 182,
     height_mm: 222,
@@ -86,15 +86,13 @@ export const EXPEDITION_SPICED = {
     'Madagascan vanilla pods, Ceylon cinnamon, ginger, orange peel, cloves, allspice, cassia bark, agave syrup, glucose syrup, bourbon oak.',
 
   // Dietary
+  // What the producer declared in writing for Batch 001. Nothing here has been
+  // laboratory tested, so nothing is described as "free from".
   dietary: {
-    vegan: true,
-    vegetarian: true,
-    gluten_free: true,
-    dairy_free: true,
-    nut_free: true,
-    artificial_flavourings: false,
-    artificial_colours: false,
+    suitable_for: 'Suitable for vegans and vegetarians.',
+    contains_no: 'Contains no gluten-containing cereals, milk or nuts as ingredients.',
     declared_allergens: 'None.',
+    applies_to: 'Batch 001',
   },
 
   // Serving recommendations

@@ -312,7 +312,7 @@ Based in the UK, Jerry Can Spirits® is a small operation run by two mates who c
 
                 <h4 className="text-gold-300 font-semibold mt-6 mb-3">Dietary Information</h4>
                 <div className="flex flex-wrap gap-3">
-                  {['Gluten-free', 'Vegan', 'Dairy-free', 'Nut-free'].map((badge) => (
+                  {['Vegan', 'No gluten ingredients', 'No dairy ingredients', 'No nut ingredients'].map((badge) => (
                     <span key={badge} className="inline-block px-3 py-1.5 bg-green-600/20 text-green-300 text-xs font-medium rounded-full border border-green-500/30">
                       {badge}
                     </span>
