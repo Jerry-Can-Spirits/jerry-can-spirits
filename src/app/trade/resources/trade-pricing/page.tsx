@@ -15,6 +15,8 @@ import {
   type PriceRow,
   type TradeDiscountRule,
 } from '@/lib/trade-portal/product-data'
+import { DELIVERY_WINDOW_LABEL, DISPATCH_CUTOFF_LABEL } from '@/lib/delivery'
+import { FREE_SHIPPING_THRESHOLD_LABEL, STANDARD_SHIPPING_LABEL } from '@/lib/pricing'
 
 export const dynamic = 'force-dynamic'
 
@@ -136,7 +138,15 @@ export default async function TradePricingPage() {
         <p className="text-sm leading-relaxed">
           {EXPEDITION_SPICED.case.units_per_case} × {EXPEDITION_SPICED.volume_ml}ml bottles per case. Case dimensions:{' '}
           {EXPEDITION_SPICED.case.length_mm} × {EXPEDITION_SPICED.case.width_mm} × {EXPEDITION_SPICED.case.height_mm} mm.
-          Case EAN: {EXPEDITION_SPICED.ean.case}.
+          Case weight: {EXPEDITION_SPICED.case.weight_kg} kg. Case EAN: {EXPEDITION_SPICED.ean.case}.
+        </p>
+      </TradeSheetSection>
+
+      <TradeSheetSection title="Delivery and payment">
+        <p className="text-sm leading-relaxed">
+          Orders placed before {DISPATCH_CUTOFF_LABEL} on a working day are dispatched the same day and delivered within{' '}
+          {DELIVERY_WINDOW_LABEL}, anywhere in the United Kingdom. Delivery is free on orders over{' '}
+          {FREE_SHIPPING_THRESHOLD_LABEL} and {STANDARD_SHIPPING_LABEL} below that. Payment is by card at checkout.
         </p>
       </TradeSheetSection>
 

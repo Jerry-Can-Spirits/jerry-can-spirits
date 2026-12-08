@@ -87,7 +87,7 @@ export const TRADE_RESOURCES: TradeResource[] = [
     slug: 'serve-economics',
     section: 'pricing',
     title: 'Serve Economics',
-    description: 'What a 50ml pour costs at your trade rate, what the four house serves cost built, and the gross profit at £8, £9 and £10. Single bottle and by the case.',
+    description: 'What a 50ml pour costs at your trade rate, what the house serves cost built, and the gross profit at £8, £9 and £10. Single bottle and by the case.',
     href: '/trade/resources/serve-economics',
   },
   {
