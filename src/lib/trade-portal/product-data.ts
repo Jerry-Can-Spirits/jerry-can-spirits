@@ -75,7 +75,10 @@ export const EXPEDITION_SPICED = {
     palate:
       'Silky and naturally sweet on entry thanks to agave, with ginger heat and cassia bark developing into layered baking spices.',
     finish: 'Long, warming, and elegantly dry with oak tannins, vanilla, and a flicker of ginger.',
-    character: 'Warm spice, not sweet. Designed for slow sipping.',
+    character: 'Warm spice over a natural sweetness. Designed for slow sipping.',
+    // The IWSC judges' own note, 2026. Quote it whole and credit it.
+    judges_note: 'A hint of coconut leads to vibrant ginger and citrus, with gingerbread and winter spices.',
+    pairs_with: 'Dark chocolate, ginger beer, apple cider and citrus.',
   },
 
   // Ingredients (mirrored from contact/media/kit)
@@ -95,9 +98,13 @@ export const EXPEDITION_SPICED = {
   // Serving recommendations
   serving: {
     bottle_storage: 'Room temperature, away from direct sunlight.',
-    glassware_neat: 'Rocks glass, single large-format ice cube.',
+    glassware_neat: 'Rocks glass or a tasting glass.',
+    glassware_ice: 'Rocks glass, single large-format ice cube.',
     glassware_long: 'Highball.',
-    house_neat_serve:
+    neat_serve: '50ml in a rocks glass or a tasting glass, at room temperature.',
+    cola_serve:
+      'Expedition Spiced and Franklin and Sons cola. IWSC 2026 Silver, judged with no ice and no garnish.',
+    house_ice_serve:
       'Double measure over a large-format ice cube in a rocks glass. Fresh orange peel expressed and dropped in.',
     house_long_serve:
       'Storm & Spice. Double measure of Expedition Spiced, ginger beer, fresh lime. Built tall over cubed ice in a highball. Sub ginger ale for a softer build if the guest prefers.',
