@@ -47,10 +47,12 @@ describe('serve economics', () => {
     }
   })
 
-  it('scales the rum for a serve that pours more than 50ml', () => {
+  it('costs the rum by the measure a serve pours', () => {
     const julep = SERVES.find((s) => s.slug === 'jerry-can-julep')!
-    // 60ml at £2.14 a 50ml pour is £2.57, plus 30p of ingredients.
-    expect(buildCostP(julep, 214)).toBe(287)
+    // A 50ml pour at £2.14, plus 30p of ingredients.
+    expect(buildCostP(julep, 214)).toBe(244)
+    // The same serve on a 25ml single: half the rum, the same ingredients.
+    expect(buildCostP({ ...julep, rumMl: 25 }, 214)).toBe(137)
   })
 
   it('has five serves, each with a build, a placement and an assumption a venue can check', () => {
