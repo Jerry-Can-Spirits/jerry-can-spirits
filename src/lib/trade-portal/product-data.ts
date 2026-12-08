@@ -107,7 +107,7 @@ export const EXPEDITION_SPICED = {
     house_ice_serve:
       'Double measure over a large-format ice cube in a rocks glass. Fresh orange peel expressed and dropped in.',
     house_long_serve:
-      'Storm & Spice. Double measure of Expedition Spiced, ginger beer, fresh lime. Built tall over cubed ice in a highball. Sub ginger ale for a softer build if the guest prefers.',
+      'Storm & Spice. Double measure of Expedition Spiced, ginger beer, fresh lime, two dashes of Angostura bitters. Built tall over cubed ice in a highball. Sub ginger ale for a softer build if the guest prefers.',
     temperature_note:
       'Bottle kept at room temperature. Served to customer preference using ice to chill rather than refrigeration.',
   },
