@@ -90,7 +90,7 @@ Sentry.init({
     }
 
     // Scrub PII and secrets from event messages and exception values.
-    // Mirrors the server-side scrub in sentry.server.config.ts so client-side
+    // Mirrors the server-side scrub in src/lib/server-error-capture.ts so client-side
     // captures (form input typos, validation errors, fetch failures) cannot
     // leak emails or auth tokens to Sentry.
     const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g
