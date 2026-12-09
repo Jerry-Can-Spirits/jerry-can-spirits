@@ -26,7 +26,7 @@ Comprehensive project documentation is available in the [`/docs`](./docs) direct
 
 ### Prerequisites
 
-- Node.js 24.12.0 (`.nvmrc` and `.node-version` agree, and `package.json` engines requires it)
+- Node.js 24.24.0 (`.nvmrc` and `.node-version` agree, and `package.json` engines requires it)
 - npm
 
 ### Installation
