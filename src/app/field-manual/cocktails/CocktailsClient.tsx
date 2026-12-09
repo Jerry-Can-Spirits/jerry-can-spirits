@@ -628,7 +628,7 @@ export default function CocktailsClient({
           </h2>
           <ScrollRow
             ariaLabel="Featured cocktails"
-            cols="md:grid-cols-2 lg:grid-cols-4"
+            cols="md:grid-cols-2 lg:grid-cols-3"
             items={featuredCocktails.map((cocktail) => (
               <Link
                 key={cocktail._id}
@@ -749,7 +749,7 @@ export default function CocktailsClient({
                 className="group block h-full bg-linear-to-br from-parchment-200/10 to-parchment-400/5 backdrop-blur-sm rounded-xl border border-gold-500/20 overflow-hidden hover:border-gold-400/40 transition-all duration-300 hover:scale-105"
               >
                 {/* Image */}
-                {cocktail.image && (
+                {cocktail.image ? (
                   <div className="relative aspect-4/3 bg-jerry-green-800/20">
                     <Image
                       src={cocktail.image}
@@ -759,6 +759,15 @@ export default function CocktailsClient({
                       className="object-cover group-hover:scale-110 transition-transform duration-500"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
+                  </div>
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    className="flex aspect-4/3 items-center justify-center bg-parchment-200 bg-[url('/images/topography-ink.svg')] bg-cover px-4"
+                  >
+                    <span className="text-center font-serif text-sm uppercase tracking-[0.2em] text-jerry-green-800">
+                      {families.find((family) => family.value === cocktail.family)?.label ?? 'Cocktail'}
+                    </span>
                   </div>
                 )}
 
