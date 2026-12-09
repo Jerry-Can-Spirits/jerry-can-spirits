@@ -31,7 +31,7 @@
     "@heroicons/react": "^2.2.0",
     "@sanity/image-url": "^2.2.0",
     "@sanity/vision": "^6.27.0",
-    "@sentry/nextjs": "^11.19.0",
+    "@sentry/nextjs": "^11.23.0",
     "@shopify/storefront-api-client": "^1.0.10",
     "@swc/helpers": "^0.5.24",
     "aws4fetch": "^1.0.20",
