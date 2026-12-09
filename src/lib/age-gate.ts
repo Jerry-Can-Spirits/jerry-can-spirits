@@ -136,7 +136,7 @@ export function productHandleFromReturnPath(returnPath: string): string | null {
 // Known SEO / search / social / validation bot user agents. Bots are allowed to
 // browse gated content for indexing (the checkout handoff is separately
 // hard-gated in /api/checkout). Single source of truth shared by
-// src/middleware.ts AND the edge-cache Worker (cloudflare-worker-entry.mjs), so
+// src/proxy.ts AND the edge-cache Worker (cloudflare-worker-entry.mjs), so
 // the two age gates can never classify a request differently — a drift here
 // would either redirect a crawler (SEO loss) or serve a human cached content
 // past the gate.
