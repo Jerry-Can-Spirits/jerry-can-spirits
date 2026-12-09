@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=24.12.0"
+    "node": ">=24.24.0"
   },
   "scripts": {
     "dev": "next dev --webpack",
@@ -38,7 +38,7 @@
     "clsx": "^2.1.1",
     "html5-qrcode": "^2.3.8",
     "mapbox-gl": "^3.36.1",
-    "next": "16.4.6",
+    "next": "16.5.1",
     "next-sanity": "^13.5.2",
     "qrcode.react": "^4.2.0",
     "react": "19.3.1",
@@ -54,7 +54,7 @@
     "@eslint/eslintrc": "^3",
     "@next/bundle-analyzer": "^16.5.0",
     "@next/eslint-plugin-next": "^16.5.0",
-    "@opennextjs/cloudflare": "^1.20.19",
+    "@opennextjs/cloudflare": "^1.20.20",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
@@ -79,7 +79,7 @@
       "brace-expansion": "^1.1.21"
     },
     "sharp": "^0.35.5",
-    "glob": "^13.0.0",
+    "glob": "^15.0.3",
     "node-domexception": "^2.0.2",
     "undici": "^7.30.1",
     "dompurify": "^3.4.17",
@@ -93,7 +93,18 @@
       "smol-toml": "^1.6.1"
     },
     "js-yaml": "^4.3.2",
-    "postcss-selector-parser": "^6.1.5"
+    "postcss-selector-parser": "^6.1.5",
+    "minimatch@^10": "^11.0.12",
+    "terser": "^5.51.4",
+    "@module-federation/dts-plugin": {
+      "ws": "^8.23.2"
+    },
+    "webpack-bundle-analyzer": {
+      "ws": "^7.5.15"
+    },
+    "skills": {
+      "tar": "^8.1.6"
+    }
   },
   "browserslist": [
     "chrome >= 96",
