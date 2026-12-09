@@ -103,7 +103,7 @@ export default async function ServeEconomicsPage() {
         </table>
       </TradeSheetSection>
 
-      <TradeSheetSection title="The four house serves">
+      <TradeSheetSection title="The house serves">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -148,7 +148,7 @@ export default async function ServeEconomicsPage() {
           {SERVES.map((serve) => (
             <li key={serve.slug}>
               <span className="font-medium">{serve.name}.</span> {serve.build} {serve.touches} touches, about {serve.seconds}{' '}
-              seconds. {serve.placement}
+              seconds. {serve.placement}{serve.contains ? ` ${serve.contains}` : ''}
             </li>
           ))}
         </ul>
@@ -156,10 +156,10 @@ export default async function ServeEconomicsPage() {
 
       <TradeSheetSection title="One case">
         <p className="text-sm leading-relaxed">
-          A case is {caseServes} serves. Sold through as Storm and Spice at £9 it takes {formatPence(stormCase.takingsP)} and
-          leaves about {formatPence(stormCase.profitP)} after every ingredient. Sold through as the Old Standard at £10 it
-          takes {formatPence(oldStandardCase.takingsP)} and leaves about {formatPence(oldStandardCase.profitP)}. At two
-          serves a night a case lasts six weeks.
+          A case is {caseServes} serves. Sold through as Storm & Spice at £9 it takes {formatPence(stormCase.takingsP)} at the
+          till. After VAT and every ingredient it leaves about {formatPence(stormCase.profitP)}. Sold through as the Old
+          Standard at £10 it takes {formatPence(oldStandardCase.takingsP)} and leaves about{' '}
+          {formatPence(oldStandardCase.profitP)}. At two serves a night a case lasts six weeks.
         </p>
       </TradeSheetSection>
 
@@ -172,8 +172,10 @@ export default async function ServeEconomicsPage() {
           ))}
         </ul>
         <p className="text-sm leading-relaxed mt-3 text-parchment-300 print:text-black/70">
-          Ingredient costs are typical UK wholesale prices, ex VAT. Put your own in and the rum figure still holds: it is read
-          from the shop at your trade rate, so it matches what checkout charges.
+          Ingredient costs are our estimates, ex VAT, from UK wholesale list prices checked in December 2026. A lime is
+          costed by the part used: half for the juice, an eighth for a wedge. No allowance is made for wastage. Put your own
+          figures in and the rum figure still holds: it is read from the shop at your trade rate, so it matches what checkout
+          charges.
         </p>
       </TradeSheetSection>
     </TradeSheetShell>

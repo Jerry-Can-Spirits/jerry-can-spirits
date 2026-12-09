@@ -32,7 +32,7 @@ describe('serve economics', () => {
     expect(exVatP(900)).toBe(750)
     const oldStandard = SERVES.find((s) => s.slug === 'the-old-standard')!
     const build = buildCostP(oldStandard, 214)
-    expect(build).toBe(241)
+    expect(build).toBe(238)
     expect(grossProfitPct(1000, build)).toBe(71)
     expect(grossProfitPct(800, build)).toBe(64)
   })
@@ -47,8 +47,16 @@ describe('serve economics', () => {
     }
   })
 
-  it('has four serves, each with a build, a placement and an assumption a venue can check', () => {
-    expect(SERVES).toHaveLength(4)
+  it('costs the rum by the measure a serve pours', () => {
+    const julep = SERVES.find((s) => s.slug === 'jerry-can-julep')!
+    // A 50ml pour at £2.14, plus 30p of ingredients.
+    expect(buildCostP(julep, 214)).toBe(244)
+    // The same serve on a 25ml single: half the rum, the same ingredients.
+    expect(buildCostP({ ...julep, rumMl: 25 }, 214)).toBe(137)
+  })
+
+  it('has five serves, each with a build, a placement and an assumption a venue can check', () => {
+    expect(SERVES).toHaveLength(5)
     for (const serve of SERVES) {
       expect(serve.build.length).toBeGreaterThan(20)
       expect(serve.assumes.length).toBeGreaterThan(10)

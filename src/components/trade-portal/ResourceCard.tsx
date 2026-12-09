@@ -11,7 +11,7 @@ export function ResourceCard({ resource }: Props) {
     resource.kind === 'pdf'
       ? `/api/trade/resources/${encodeURIComponent(resource.slug)}`
       : resource.href
-  const label = resource.kind === 'pdf' ? 'Download PDF' : 'Open guide'
+  const label = resource.kind === 'pdf' ? 'Download PDF' : 'Open'
 
   return (
     <article className="bg-jerry-green-800/40 backdrop-blur-sm rounded-xl p-6 border border-gold-500/20 flex flex-col gap-3">

@@ -139,7 +139,7 @@ Confidence is a fact, stated plainly. These are the facts:
 
 State them once, in context. An award mentioned once is a fact. Mentioned three times on one page it becomes hype.
 
-The ingredient grouping above is the standing formulation and matches the ingredients page exactly: seven spices (Madagascan vanilla, Ceylon cinnamon, Peruvian ginger, Spanish orange peel, Sri Lankan cloves, Guatemalan allspice, Indonesian cassia bark), two sweeteners (Mexican agave syrup, Sussex glucose syrup), bourbon barrel chips for maturation. Never state a bare "botanicals" count; count-only phrasing is what produced the seven/eight/nine confusion. The flavour profile describes taste and is a different list; never conflate the two.
+The ingredient grouping above is the standing formulation and matches the ingredients page exactly: seven spices (Madagascan vanilla, Ceylon cinnamon, Peruvian ginger, Spanish orange peel, Sri Lankan cloves, Guatemalan allspice, Indonesian cassia bark), two sweeteners (Mexican agave syrup, Sussex glucose syrup), and bourbon oak, which goes in during maceration. Never state a bare "botanicals" count; count-only phrasing is what produced the seven/eight/nine confusion. The flavour profile describes taste and is a different list; never conflate the two.
 
 ---
 

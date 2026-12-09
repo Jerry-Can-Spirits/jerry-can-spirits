@@ -8,62 +8,58 @@ export const EXPEDITION_SPICED = {
   // Product identity
   name: 'Expedition Spiced Rum',
   tagline: 'Caribbean soul, British craft. Veteran-owned.',
+  // What a bar orders it as, and what the law calls it. The two differ for a
+  // flavoured rum, and every product added here needs both.
   category: 'Spiced rum',
+  legal_name: 'Spirit drink',
   base_spirit: 'Caribbean rum',
   abv_percent: 40,
   volume_ml: 700,
 
   // Production
   distillery: 'our British partner distillery',
-  country_of_production: 'United Kingdom',
+  // The country is never stated without the Caribbean base beside it: see
+  // docs/PROVENANCE_CHECKLIST.md.
+  country_of_production: 'United Kingdom, from a Caribbean rum base',
+  producer: 'Macerated by our British partner distillery',
   brand_owner: 'Jerry Can Spirits Ltd',
 
-  // Bottle physical
-  bottle: {
-    description: '700ml QBIC',
-    item_code: 'CRSA3927',
-    glass_colour: 'Premium White Flint',
-    weight_empty_g: 970,
-    weight_filled_g: 970 + 660, // bottle + ~660g spirit (40% ABV ≈ 0.943 g/ml × 700ml)
-    nominal_capacity_ml: 700,
-    nominal_capacity_tolerance_ml: 10,
-    brimful_capacity_ml: 725,
-    closure: 'Bar top',
-    height_mm: 203.8,
-    height_tolerance_mm: 1.5,
-    max_diameter_mm: 120.167,
-    drawing_ref: 'PE09836-D',
-    drawing_checked: 'V. Chambers',
-    drawing_date: '20/01/2025',
+  // Order codes, as Shopify holds them
+  sku: {
+    bottle: 'JCSES7040-DP',
+    case: 'JCSES7040-DP-X6',
   },
 
-  // Case
+  // What a venue needs to shelve and stock the bottle. The glass supplier's
+  // own specification is not kept here.
+  bottle: {
+    closure: 'Bar top',
+    height_mm: 203.8,
+    widest_point_mm: 120,
+    weight_filled_g: 1630, // 970g of glass and about 660g of spirit
+    measures_25ml: 28,
+    measures_50ml: 14,
+    uk_units: 28,
+  },
+
   case: {
     units_per_case: 6,
+    weight_kg: 10.02,
     length_mm: 275,
     width_mm: 182,
     height_mm: 222,
-    divider_dimensions_mm: '621 × 222',
-    artwork_ref: '0201 — Skillet',
-    board_spec: '150K/B/150T (dividers 125K/B/125T)',
-    print: 'One colour, outer case only',
-    finishing: 'Cut and glued',
   },
 
-  // Pallet
-  pallet: {
-    height_m: 1.61,
-    weight_kg: 860,
-    units_per_pallet: 840,
-    cases_per_pallet: 140,
-    layers: 7,
-  },
+  // No pallet figures. The ones held here until December 2026 described the
+  // glass supplier's pallet of empty bottles, not a pallet of ours.
 
   // Barcodes
   ean: {
     bottle: '5070004142209',
     case: '15070004142206',
   },
+
+  awards: 'IWSC 2026: Bronze for the rum, Silver for the serve with Franklin and Sons cola.',
 
   // Commercial
   // No price lives here. rrp_p went in Audit 8 PR B; trade_standard_case_p
@@ -79,34 +75,39 @@ export const EXPEDITION_SPICED = {
     palate:
       'Silky and naturally sweet on entry thanks to agave, with ginger heat and cassia bark developing into layered baking spices.',
     finish: 'Long, warming, and elegantly dry with oak tannins, vanilla, and a flicker of ginger.',
-    character: 'Warm spice, not sweet. Designed for slow sipping.',
+    character: 'Warm spice over a natural sweetness. Designed for slow sipping.',
+    // The IWSC judges' own note, 2026. Quote it whole and credit it.
+    judges_note: 'A hint of coconut leads to vibrant ginger and citrus, with gingerbread and winter spices.',
+    pairs_with: 'Dark chocolate, ginger beer, apple cider and citrus.',
   },
 
   // Ingredients (mirrored from contact/media/kit)
   ingredients:
-    'Madagascan vanilla pods, Ceylon cinnamon, ginger, orange peel, cloves, allspice, cassia bark, agave syrup, glucose syrup. Rested on bourbon barrel chips.',
+    'Madagascan vanilla pods, Ceylon cinnamon, ginger, orange peel, cloves, allspice, cassia bark, agave syrup, glucose syrup, bourbon oak.',
 
   // Dietary
+  // What the producer declared in writing for Batch 001. Nothing here has been
+  // laboratory tested, so nothing is described as "free from".
   dietary: {
-    vegan: true,
-    vegetarian: true,
-    gluten_free: true,
-    dairy_free: true,
-    nut_free: true,
-    artificial_flavourings: false,
-    artificial_colours: false,
+    suitable_for: 'Suitable for vegans and vegetarians.',
+    contains_no: 'Contains no gluten-containing cereals, milk or nuts as ingredients.',
     declared_allergens: 'None.',
+    applies_to: 'Batch 001',
   },
 
   // Serving recommendations
   serving: {
     bottle_storage: 'Room temperature, away from direct sunlight.',
-    glassware_neat: 'Rocks glass, single large-format ice cube.',
+    glassware_neat: 'Rocks glass or a tasting glass.',
+    glassware_ice: 'Rocks glass, single large-format ice cube.',
     glassware_long: 'Highball.',
-    house_neat_serve:
+    neat_serve: '50ml in a rocks glass or a tasting glass, at room temperature.',
+    cola_serve:
+      'Expedition Spiced and Franklin and Sons cola. IWSC 2026 Silver, judged with no ice and no garnish.',
+    house_ice_serve:
       'Double measure over a large-format ice cube in a rocks glass. Fresh orange peel expressed and dropped in.',
     house_long_serve:
-      'Storm & Spice. Double measure of Expedition Spiced, ginger beer, fresh lime. Built tall over cubed ice in a highball. Sub ginger ale for a softer build if the guest prefers.',
+      'Storm & Spice. Double measure of Expedition Spiced, ginger beer, fresh lime, two dashes of Angostura bitters. Built tall over cubed ice in a highball. Sub ginger ale for a softer build if the guest prefers.',
     temperature_note:
       'Bottle kept at room temperature. Served to customer preference using ice to chill rather than refrigeration.',
   },

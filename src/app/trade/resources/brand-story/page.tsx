@@ -22,13 +22,13 @@ export default async function BrandStoryPage() {
           Jerry Can Spirits is a veteran-owned British spirits house. Founded in 2025 by Royal Signals veterans Dan Freeman and Rhys Williams. Independent and self-funded since the start. Decisions made by the founders, not by investors.
         </p>
         <p className="text-sm leading-relaxed">
-          The company is named after the original jerry can, engineered in 1937 to do its job and nothing else. Eighty-eight years on, NATO still uses the same design. The standard we apply to the spirit in the bottle is the same: function over form, every time.
+          The company is named after the original jerry can, engineered in 1937 to do its job and nothing else. NATO still uses the same design. The standard we apply to the spirit in the bottle is the same: function over form, every time.
         </p>
       </TradeSheetSection>
 
       <TradeSheetSection title="What we make">
         <p className="text-sm leading-relaxed mb-3">
-          Expedition Spiced Rum, the first release, is a Caribbean-base spiced rum macerated by our British partner distillery. 40% ABV. 700ml. Vegan, gluten-free, no declared allergens. Seven real spices: Madagascan vanilla, Ceylon cinnamon, Peruvian ginger, Spanish orange peel, Sri Lankan cloves, Guatemalan allspice, Indonesian cassia bark. Two natural sweeteners: Mexican agave syrup and Sussex glucose syrup. Rested on bourbon barrel chips for depth. No essences, no artificial flavourings.
+          Expedition Spiced Rum, the first release, is a Caribbean-base spiced rum macerated by our British partner distillery. 40% ABV. 700ml. Suitable for vegans. No declared allergens. Seven real spices: Madagascan vanilla, Ceylon cinnamon, Peruvian ginger, Spanish orange peel, Sri Lankan cloves, Guatemalan allspice, Indonesian cassia bark. Two natural sweeteners: Mexican agave syrup and Sussex glucose syrup. Bourbon oak for depth. No essences, no artificial flavourings.
         </p>
         <p className="text-sm leading-relaxed">
           Full specification is on the Product Fact Sheet. Tasting notes are on the Tasting Notes resource. Both available in the trade resources section.
@@ -40,19 +40,19 @@ export default async function BrandStoryPage() {
           <div>
             <p className="font-serif text-lg text-white print:text-black mb-1">Reliable</p>
             <p className="text-sm leading-relaxed">
-              Same product every time. Single production partnership with our British partner distillery. No formulation drift, no rotated factories, no surprises in the case.
+              Same product every time.
             </p>
           </div>
           <div>
             <p className="font-serif text-lg text-white print:text-black mb-1">Dependable</p>
             <p className="text-sm leading-relaxed">
-              Bar-friendly bottle, robust 6 × 700ml outer case, stock continuity across mainland UK. The spirit performs neat, over ice, and in cocktails. Designed for slow sipping, engineered for service.
+              Bar-friendly bottle, robust 6 × 700ml outer case. The spirit performs neat, over ice, and in cocktails. Designed for slow sipping, engineered for service.
             </p>
           </div>
           <div>
             <p className="font-serif text-lg text-white print:text-black mb-1">Purpose</p>
             <p className="text-sm leading-relaxed">
-              Every bottle contributes. 5% of profits go to Combat Stress. The standard is the same whether one bottle moves or a thousand.
+              5% of profits go to Combat Stress. The standard is the same whether one bottle moves or a thousand.
             </p>
           </div>
         </div>
@@ -64,13 +64,10 @@ export default async function BrandStoryPage() {
             <span className="font-serif text-white print:text-black">A point of difference on the back bar.</span> Caribbean soul, British craft, veteran-owned. Not another supermarket spiced rum.
           </p>
           <p>
-            <span className="font-serif text-white print:text-black">A genuine story your guests will respond to.</span> Real ingredients, regional production, charitable commitment, all provable.
+            <span className="font-serif text-white print:text-black">A genuine story your guests will respond to.</span> Real ingredients, charitable commitment, all provable.
           </p>
           <p>
-            <span className="font-serif text-white print:text-black">Consistent product and consistent supply.</span> One distillery, one specification, one named production partner.
-          </p>
-          <p>
-            <span className="font-serif text-white print:text-black">A brand you can grow with.</span> We are deliberately small now, building toward a Jerry Can-owned distillery and an expanded range. Growth on our terms, with standards held constant.
+            <span className="font-serif text-white print:text-black">A brand you can grow with.</span> We are deliberately small now. The range grows first. A distillery of our own is the long-term aim. Growth on our terms, with standards held constant.
           </p>
         </div>
       </TradeSheetSection>

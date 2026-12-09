@@ -17,6 +17,8 @@ export interface Serve {
   name: string
   /** The build, as a bartender reads it. */
   build: string
+  /** Rum in the glass. Every serve pours 50ml, a UK double, so a bar can use the measures it has. */
+  rumMl: number
   touches: number
   seconds: number
   /** Everything in the glass except the rum, ex VAT, in pence. */
@@ -25,48 +27,70 @@ export interface Serve {
   assumes: string
   /** Where the serve sits for a bar: the speed rail or the cocktail list. */
   placement: string
+  /** An allergen a venue must carry onto its menu. */
+  contains?: string
 }
 
+// Ingredient figures are estimates built from UK catering and drinks wholesaler
+// list prices checked in December 2026: mixers by the case of 24, a lime at 27p
+// (half for 15ml of juice, an eighth for a wedge), a lemon at 21p, an egg at 25p,
+// bitters at about 4p a dash and orange bitters at about 6p.
 export const SERVES: Serve[] = [
   {
     slug: 'expedition-and-cola',
     name: 'Expedition and Cola',
     build: '50ml Expedition, 150ml Franklin and Sons cola, no ice.',
+    rumMl: 50,
     touches: 2,
     seconds: 30,
-    ingredientsP: 85,
-    assumes: 'one 200ml bottle of cola at 85p',
+    ingredientsP: 77,
+    assumes: 'one 200ml bottle of cola at 77p',
     placement: 'Speed rail. The serve the IWSC gave Silver.',
   },
   {
     slug: 'storm-and-spice',
-    name: 'Storm and Spice',
+    name: 'Storm & Spice',
     build: '50ml Expedition, 150ml ginger beer, 15ml fresh lime, two dashes of Angostura, built over ice.',
+    rumMl: 50,
     touches: 3,
     seconds: 45,
-    ingredientsP: 108,
-    assumes: 'one 200ml bottle of ginger beer at 85p, lime 10p, bitters 8p, ice and garnish 5p',
+    ingredientsP: 117,
+    assumes: 'one 200ml bottle of ginger beer at 89p, half a lime for the juice 14p, a wedge 3p, bitters 8p, ice 3p',
     placement: 'Speed rail. The ginger beer sets the margin.',
   },
   {
     slug: 'the-old-standard',
     name: 'The Old Standard',
     build: '50ml Expedition, 10ml demerara syrup, two dashes of Angostura, one dash of orange bitters, stirred over ice, orange peel.',
+    rumMl: 50,
     touches: 3,
     seconds: 60,
-    ingredientsP: 27,
-    assumes: 'syrup 5p, bitters 12p, ice and peel 10p',
-    placement: 'Speed rail at the limit. The highest margin of the four.',
+    ingredientsP: 24,
+    assumes: 'syrup 3p, Angostura 8p, orange bitters 6p, ice 3p, orange peel 4p',
+    placement: 'Speed rail at the limit. The highest margin of the five.',
   },
   {
     slug: 'explorers-gold',
-    name: "Explorer's Gold",
+    name: 'Explorers Gold',
     build: '50ml Expedition, 25ml honey syrup, 25ml fresh lemon, two dashes of Angostura, egg white, shaken.',
+    rumMl: 50,
     touches: 5,
     seconds: 90,
-    ingredientsP: 63,
-    assumes: 'honey syrup 20p, lemon 15p, bitters 8p, egg white 15p, ice and garnish 5p',
+    ingredientsP: 60,
+    assumes: 'honey syrup 10p, lemon 12p, bitters 10p, one egg 25p, ice 3p',
     placement: 'Cocktail list, not the speed rail.',
+    contains: 'Contains egg.',
+  },
+  {
+    slug: 'jerry-can-julep',
+    name: 'Jerry Can Julep',
+    build: '50ml Expedition, eight to ten mint leaves, 10ml simple syrup, one dash of Angostura, crushed ice, mint to garnish.',
+    rumMl: 50,
+    touches: 5,
+    seconds: 90,
+    ingredientsP: 30,
+    assumes: 'mint 20p, syrup 1p, bitters 4p, crushed ice 5p',
+    placement: 'Cocktail list. The mint and the crushed ice are the work.',
   },
 ]
 
@@ -82,8 +106,9 @@ export function rumPerServeP(bottleExVatP: number): number {
   return Math.round(bottleExVatP / SERVES_PER_BOTTLE)
 }
 
+/** rumP is the cost of a 50ml pour; a serve that pours more is scaled up. */
 export function buildCostP(serve: Serve, rumP: number): number {
-  return rumP + serve.ingredientsP
+  return Math.round((rumP * serve.rumMl) / POUR_ML) + serve.ingredientsP
 }
 
 /** Gross profit on the ex VAT menu price, the way a bar measures it, as a whole percentage. */

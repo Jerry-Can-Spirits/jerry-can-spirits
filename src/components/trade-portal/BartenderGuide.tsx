@@ -18,7 +18,7 @@ export function BartenderGuide({ guide, venueTitle }: Props) {
           <PrintButton />
         </div>
 
-        <article className="rounded-xl p-6 sm:p-8 bg-jerry-green-800/60 backdrop-blur-sm border border-gold-500/20 print:bg-transparent print:backdrop-blur-none print:border-0 print:rounded-none print:p-0 text-parchment-100 print:text-black">
+        <article className="print-plain rounded-xl p-6 sm:p-8 bg-jerry-green-800/60 backdrop-blur-sm border border-gold-500/20 text-parchment-100 print:text-black">
           <header className="mb-8 print:mb-4">
             <p className="text-gold-300 text-xs uppercase tracking-widest mb-2 print:text-black">
               Bartender&apos;s Guide
