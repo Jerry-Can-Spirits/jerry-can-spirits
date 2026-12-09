@@ -763,7 +763,7 @@ export default function CocktailsClient({
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="flex aspect-4/3 items-center justify-center bg-parchment-200 bg-[url('/images/topography-ink.svg')] bg-cover px-4"
+                    className="flex aspect-4/3 items-center justify-center border-b border-gold-500/20 bg-gold-500/10 bg-[url('/images/topography-ink.svg')] bg-cover px-4"
                   >
                     <span className="text-center font-serif text-sm uppercase tracking-[0.2em] text-jerry-green-800">
                       {families.find((family) => family.value === cocktail.family)?.label ?? 'Cocktail'}
