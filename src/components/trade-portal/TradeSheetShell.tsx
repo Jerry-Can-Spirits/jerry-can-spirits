@@ -26,7 +26,7 @@ export function TradeSheetShell({ title, eyebrow, subtitle, children, tone = 'da
           </Link>
           <PrintButton />
         </div>
-        <article className={`rounded-xl p-6 sm:p-8 print:bg-transparent print:backdrop-blur-none print:border-0 print:rounded-none print:p-0 print:text-black ${isLight ? 'ground-plain text-slate-900' : 'bg-jerry-green-800/60 backdrop-blur-sm border border-gold-500/20 text-parchment-100'}`}>
+        <article className={`print-plain rounded-xl p-6 sm:p-8 print:text-black ${isLight ? 'ground-plain text-slate-900' : 'bg-jerry-green-800/60 backdrop-blur-sm border border-gold-500/20 text-parchment-100'}`}>
           {/* print:block! overrides the global "header, footer { display: none }"
               rule in globals.css that hides site-level chrome. Without it, the
               card title disappears from print. */}

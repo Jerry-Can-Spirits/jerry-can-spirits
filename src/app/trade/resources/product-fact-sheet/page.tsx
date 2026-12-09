@@ -22,37 +22,35 @@ export default async function ProductFactSheetPage() {
       <TradeSheetSection title="Product">
         <TradeSpecGrid
           rows={[
-            { label: 'Name', value: p.name },
+            { label: 'Product name', value: p.name },
             { label: 'Category', value: p.category },
+            { label: 'Legal name', value: p.legal_name },
             { label: 'Base spirit', value: p.base_spirit },
             { label: 'ABV', value: `${p.abv_percent}%` },
             { label: 'Volume', value: `${p.volume_ml}ml` },
             { label: 'Country of production', value: p.country_of_production },
-            { label: 'Distillery', value: p.distillery },
+            { label: 'Producer', value: p.producer },
             { label: 'Brand owner', value: p.brand_owner },
           ]}
         />
+      </TradeSheetSection>
+
+      <TradeSheetSection title="Awards">
+        <p className="text-sm leading-relaxed">{p.awards}</p>
       </TradeSheetSection>
 
       <TradeSheetSection title="Bottle">
         <TradeSpecGrid
           rows={[
             { label: 'Bottle EAN', value: p.ean.bottle },
-            { label: 'Item code', value: p.bottle.item_code },
-            { label: 'Glass colour', value: p.bottle.glass_colour },
+            { label: 'Order code', value: p.sku.bottle },
             { label: 'Closure', value: p.bottle.closure },
-            {
-              label: 'Height',
-              value: `${p.bottle.height_mm} ± ${p.bottle.height_tolerance_mm} mm`,
-            },
-            { label: 'Max diameter', value: `${p.bottle.max_diameter_mm} mm` },
-            { label: 'Weight (empty)', value: `${p.bottle.weight_empty_g} g` },
+            { label: 'Height', value: `${p.bottle.height_mm} mm` },
+            { label: 'Widest point', value: `${p.bottle.widest_point_mm} mm` },
             { label: 'Weight (filled, approx.)', value: `${p.bottle.weight_filled_g} g` },
-            {
-              label: 'Nominal capacity',
-              value: `${p.bottle.nominal_capacity_ml} ± ${p.bottle.nominal_capacity_tolerance_ml} ml`,
-            },
-            { label: 'Brimful capacity', value: `${p.bottle.brimful_capacity_ml} ml` },
+            { label: 'Measures per bottle', value: `${p.bottle.measures_25ml} × 25ml or ${p.bottle.measures_50ml} × 50ml` },
+            { label: 'UK units per bottle', value: String(p.bottle.uk_units) },
+            { label: 'Storage', value: p.serving.bottle_storage },
           ]}
         />
       </TradeSheetSection>
@@ -61,28 +59,13 @@ export default async function ProductFactSheetPage() {
         <TradeSpecGrid
           rows={[
             { label: 'Case EAN', value: p.ean.case },
-            { label: 'Units per case', value: String(p.case.units_per_case) },
+            { label: 'Order code', value: p.sku.case },
+            { label: 'Bottles per case', value: String(p.case.units_per_case) },
+            { label: 'Case weight', value: `${p.case.weight_kg} kg` },
             {
               label: 'Outer dimensions',
               value: `${p.case.length_mm} × ${p.case.width_mm} × ${p.case.height_mm} mm`,
             },
-            { label: 'Divider dimensions', value: `${p.case.divider_dimensions_mm} mm` },
-            { label: 'Board specification', value: p.case.board_spec },
-            { label: 'Artwork reference', value: p.case.artwork_ref },
-            { label: 'Print', value: p.case.print },
-            { label: 'Finishing', value: p.case.finishing },
-          ]}
-        />
-      </TradeSheetSection>
-
-      <TradeSheetSection title="Pallet">
-        <TradeSpecGrid
-          rows={[
-            { label: 'Layers', value: String(p.pallet.layers) },
-            { label: 'Cases per pallet', value: String(p.pallet.cases_per_pallet) },
-            { label: 'Units per pallet', value: String(p.pallet.units_per_pallet) },
-            { label: 'Pallet height', value: `${p.pallet.height_m} m` },
-            { label: 'Pallet weight', value: `${p.pallet.weight_kg} kg` },
           ]}
         />
       </TradeSheetSection>
@@ -93,7 +76,7 @@ export default async function ProductFactSheetPage() {
 
       <TradeSheetSection title="Dietary">
         <p className="text-sm leading-relaxed mb-2">
-          Vegan. Vegetarian. Gluten-free. Dairy-free. Nut-free.
+          {p.dietary.suitable_for} {p.dietary.contains_no}
         </p>
         <p className="text-sm leading-relaxed">
           No artificial flavourings. No artificial colours. Declared allergens: {p.dietary.declared_allergens.toLowerCase()}

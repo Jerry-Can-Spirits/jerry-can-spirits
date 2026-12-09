@@ -33,11 +33,24 @@ export default async function TastingNotesPage() {
         <p className="text-sm leading-relaxed">{p.tasting.finish}</p>
       </TradeSheetSection>
 
+      <TradeSheetSection title="What the judges said">
+        <p className="text-sm leading-relaxed">&ldquo;{p.tasting.judges_note}&rdquo;</p>
+        <p className="text-sm leading-relaxed mt-2 text-parchment-300 print:text-black/70">IWSC 2026, Bronze.</p>
+      </TradeSheetSection>
+
       <TradeSheetSection title="Recommended serves">
         <div className="space-y-4 text-sm leading-relaxed">
           <div>
             <p className="font-serif text-lg text-white print:text-black mb-1">Neat</p>
-            <p>{p.serving.house_neat_serve}</p>
+            <p>{p.serving.neat_serve}</p>
+          </div>
+          <div>
+            <p className="font-serif text-lg text-white print:text-black mb-1">Over ice</p>
+            <p>{p.serving.house_ice_serve}</p>
+          </div>
+          <div>
+            <p className="font-serif text-lg text-white print:text-black mb-1">With cola</p>
+            <p>{p.serving.cola_serve}</p>
           </div>
           <div>
             <p className="font-serif text-lg text-white print:text-black mb-1">Long</p>
@@ -51,10 +64,17 @@ export default async function TastingNotesPage() {
           <span className="text-parchment-400 print:text-black/70">Neat:</span> {p.serving.glassware_neat}
         </p>
         <p className="text-sm leading-relaxed mt-1">
+          <span className="text-parchment-400 print:text-black/70">Over ice:</span> {p.serving.glassware_ice}
+        </p>
+        <p className="text-sm leading-relaxed mt-1">
           <span className="text-parchment-400 print:text-black/70">Long drinks:</span> {p.serving.glassware_long}
         </p>
         <p className="text-sm leading-relaxed mt-3">{p.serving.temperature_note}</p>
         <p className="text-sm leading-relaxed mt-1">{p.serving.bottle_storage}</p>
+      </TradeSheetSection>
+
+      <TradeSheetSection title="Pairs with">
+        <p className="text-sm leading-relaxed">{p.tasting.pairs_with}</p>
       </TradeSheetSection>
 
       <TradeSheetSection title="Ingredients">

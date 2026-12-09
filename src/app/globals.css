@@ -492,8 +492,34 @@
   .no-print,
   [id^="Cybot"],
   [id^="Cookiebot"],
-  .cookieconsent-badge {
+  .cookieconsent-badge,
+  [class*="kl-private-reset-css"],
+  [class*="klaviyo-form"] {
     display: none !important;
+  }
+  /* A panel that should print as plain text on the page. The band rules
+     recolour a panel with more weight than a print: utility carries, so
+     the trade sheets printed inside a cream box with a rule down one side. */
+  .print-plain {
+    background-color: transparent !important;
+    backdrop-filter: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+  /* A poster prints to the edge of an A4 sheet, with its own ground. */
+  @page poster {
+    size: A4 portrait;
+    margin: 0;
+  }
+  .poster-page {
+    page: poster;
+  }
+  /* The site's main element keeps room for the fixed header. On a poster that
+     room printed as a white band and pushed the sheet onto a second page. */
+  main:has(.poster-page) {
+    padding-top: 0 !important;
+    min-height: 0 !important;
   }
   /* If the print region happens to contain its own header/footer (none today,
      but cheap insurance), allow them to render. */

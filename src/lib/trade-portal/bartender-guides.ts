@@ -23,7 +23,7 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
     venue_slug: 'pub',
     venue_label: 'Traditional pub edition',
     what_it_is:
-      'A spiced rum macerated with seven real spices: vanilla, cinnamon, allspice, clove, orange peel, cassia, ginger. Sweetened with agave, finished on bourbon oak. Caribbean rum base, 40% ABV. No artificial flavourings, no essences. Properly built, not factory-flavoured.',
+      'A spiced rum macerated with seven real spices: vanilla, cinnamon, allspice, clove, orange peel, cassia, ginger. Sweetened with agave, with bourbon oak for depth. Caribbean rum base, 40% ABV. No artificial flavourings, no essences.',
     serves: [
       {
         heading: 'Your default serve',
@@ -32,19 +32,24 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
         notes: 'Ginger ale for a softer build. Ginger beer if the guest likes more bite. Ask first.',
       },
       {
+        heading: 'The serve with a medal',
+        name: 'Expedition & Cola',
+        build: 'Double with Franklin and Sons cola. IWSC 2026 Silver, judged with no ice and no garnish. Over ice with a lime wedge if the guest prefers.',
+      },
+      {
         heading: 'When they want to taste it',
         name: 'Neat',
-        build: 'Rocks glass, no ice. Offer as a half measure if someone’s curious. Once they’ve tasted it, they’ll know what they want next.',
+        build: 'Rocks glass, no ice. Offer a small taste if someone’s curious. Once they’ve tasted it, they’ll know what they want next.',
       },
       {
         heading: 'When they’ve got time',
-        name: 'Old Fashioned Lite',
+        name: 'Over Ice with Orange',
         build: 'Double over a large ice cube. Fresh orange peel twisted over the top and dropped in. No sugar, no bitters. The rum does the work.',
       },
     ],
     three_things: [
-      'Real ingredients. No artificial flavourings.',
-      'Veteran-owned British brand.',
+      'Real ingredients, no artificial flavourings. Veteran-owned and British.',
+      'IWSC 2026: Bronze for the rum, Silver for the serve with cola.',
       'Default pour: double with ginger ale or ginger beer, orange wheel.',
     ],
     what_to_say: [
@@ -54,11 +59,11 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
       },
       {
         scenario: 'If they ask if it’s any good',
-        response: '"Not the supermarket stuff. Caribbean rum base, real spices, veteran-owned. Want me to do you one with ginger?"',
+        response: '"IWSC Bronze in 2026. Caribbean rum base, real spices, veteran-owned. Want me to do you one with ginger?"',
       },
       {
         scenario: 'If they ask what it tastes like',
-        response: '"Vanilla, cinnamon, clove, orange. Warm spice, not sweet. Try it with ginger, or neat if you want the full picture."',
+        response: '"Vanilla, cinnamon, clove, orange. Warm spice over a natural sweetness. Try it with ginger, or neat if you want the full picture."',
       },
     ],
     about:
@@ -69,7 +74,7 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
     venue_slug: 'cocktail-bar',
     venue_label: 'Cocktail bar edition',
     what_it_is:
-      'A spiced rum macerated with seven real spices: vanilla, cinnamon, allspice, clove, orange peel, cassia, ginger. Sweetened with agave. Finished on bourbon oak. Caribbean rum base, 40% ABV. No essences. No artificial flavourings. Macerated by our British partner distillery.',
+      'A spiced rum macerated with seven real spices: vanilla, cinnamon, allspice, clove, orange peel, cassia, ginger. Sweetened with agave. Bourbon oak for depth. Caribbean rum base, 40% ABV. No essences. No artificial flavourings. Macerated by our British partner distillery.',
     serves: [
       {
         heading: 'Lead with this',
@@ -79,38 +84,38 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
       },
       {
         heading: 'The stripped-back version',
-        name: 'Old Fashioned Lite',
+        name: 'Over Ice with Orange',
         build: 'Same idea, no sugar, no bitters. Just the rum over a large cube with fresh orange peel. For guests who want the spirit alone.',
       },
       {
         heading: 'The long drink',
         name: 'Storm & Spice',
-        build: 'Our Dark & Stormy. Expedition Spiced Rum, ginger beer, fresh lime. Built tall over cubed ice. Recipe on the Field Manual.',
+        build: 'Our rum and ginger beer highball. Expedition Spiced Rum, ginger beer, fresh lime, two dashes of Angostura. Built tall over cubed ice. Recipe on the Field Manual.',
         notes: 'Ginger beer for the traditional bite. Sub ginger ale if the guest prefers softer. Ask first.',
       },
       {
         heading: 'For the tasting-curious',
         name: 'Neat',
-        build: 'Rocks glass, no ice. Offer a half measure to anyone asking what it tastes like. Most guests will follow with a full pour built their way.',
+        build: 'Rocks glass, no ice. Offer a small taste to anyone asking what it tastes like. Most guests will follow with a full pour built their way.',
       },
     ],
     three_things: [
-      'Real spices, properly macerated. No essences, no shortcuts.',
-      'Caribbean rum base, finished on bourbon oak.',
-      'Storm & Spice and Old Standard are the two house serves. Both on the Field Manual.',
+      'Real spices and bourbon oak on a Caribbean rum base. No essences.',
+      'IWSC 2026: Bronze for the rum, Silver for the serve with cola.',
+      'Storm & Spice and Old Standard are two of the house serves. Both on the Field Manual.',
     ],
     what_to_say: [
       {
         scenario: 'If they ask what it is',
-        response: '"British spiced rum, Caribbean base. Real ingredients, finished on bourbon oak. Goes well over a large cube with an orange peel."',
+        response: '"British spiced rum, Caribbean base. Real ingredients, bourbon oak for depth. Goes well over a large cube with an orange peel."',
       },
       {
         scenario: 'If they ask what it tastes like',
-        response: '"Warm spice, not sweet. Vanilla, cinnamon, clove, orange. Bourbon oak underneath. I’d serve it over a large cube with peel, or neat if you want to read it properly."',
+        response: '"Warm spice over a natural sweetness. Vanilla, cinnamon, clove, orange. Bourbon oak underneath. I’d serve it over a large cube with peel, or neat if you want to read it properly."',
       },
       {
         scenario: 'If they want a long drink',
-        response: '"Storm & Spice. Our Dark & Stormy with Expedition. Ginger beer for the bite, lime, served tall. Or ginger ale if you’d prefer it softer."',
+        response: '"Storm & Spice. Expedition with ginger beer for the bite, lime, served tall. Or ginger ale if you’d prefer it softer."',
       },
     ],
     about:
@@ -130,15 +135,20 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
         notes: 'Ginger ale for softer, ginger beer for bite.',
       },
       {
+        heading: 'The medal serve',
+        name: 'Double + cola',
+        build: 'Franklin and Sons cola. IWSC 2026 Silver.',
+      },
+      {
         heading: 'If they want to try it first',
-        name: 'Half measure neat',
+        name: 'A taste, neat',
         build: 'Quick taste. They’ll know what they want next.',
       },
     ],
     three_things: [
       'Default pour: double, ginger, orange wheel.',
       'Veteran-owned. Real ingredients.',
-      'Ginger ale for softer, ginger beer for bite.',
+      'IWSC 2026: Bronze for the rum, Silver with cola.',
     ],
     what_to_say: [
       {
@@ -147,7 +157,7 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
       },
       {
         scenario: 'Is it any good',
-        response: '"Better than the well. Veteran-owned. Want one?"',
+        response: '"IWSC Bronze in 2026. Veteran-owned. Want one?"',
       },
       {
         scenario: 'What does it taste like',
@@ -155,7 +165,7 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
       },
       {
         scenario: 'If they push back on price',
-        response: '"Real ingredients. Veteran-owned British brand. Not the same as the well spiced."',
+        response: '"Real ingredients. Veteran-owned British brand. IWSC Bronze in 2026."',
       },
     ],
     about:
@@ -171,11 +181,11 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
       {
         heading: 'How to serve it',
         name: 'Neat',
-        build: 'Rocks glass, no ice. The serve for guests who want to read the spirit properly. Offer as a half measure for anyone tasting-curious. Pair with the brand story.',
+        build: 'Rocks glass, no ice. The serve for guests who want to read the spirit properly. Offer a small taste for anyone tasting-curious. Pair with the brand story.',
       },
       {
         heading: 'After dinner',
-        name: 'Old Fashioned Lite',
+        name: 'Over Ice with Orange',
         build: 'Double over a large ice cube. Fresh orange peel twisted over the top and dropped in. No sugar, no bitters. Works as a digestif.',
       },
       {
@@ -188,7 +198,7 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
     three_things: [
       'Real ingredients, properly macerated by our British partner distillery.',
       'Veteran-owned British brand. 5% of profits to Combat Stress.',
-      'Best appreciated neat or over a large cube. Let the spirit show.',
+      'IWSC 2026 Bronze. Best appreciated neat or over a large cube.',
     ],
     what_to_say: [
       {
@@ -197,7 +207,7 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
       },
       {
         scenario: 'If they ask about the brand',
-        response: '"Founded by two Royal Signals veterans. Bootstrapped, no hidden investors. 5% of profits go to Combat Stress. This is their first release."',
+        response: '"Founded by two Royal Signals veterans. Bootstrapped. 5% of profits go to Combat Stress. This is their first release."',
       },
       {
         scenario: 'If they’re choosing a digestif',
@@ -205,7 +215,7 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
       },
     ],
     about:
-      'Jerry Can Spirits is veteran-owned and bootstrapped. Two Royal Signals veterans, no hidden investors, real ingredients. Macerated by our British partner distillery. 5% of profits go to Combat Stress. Expedition Spiced Rum is their first release. jerrycanspirits.co.uk.',
+      'Jerry Can Spirits is veteran-owned and bootstrapped. Two Royal Signals veterans, real ingredients. Macerated by our British partner distillery. 5% of profits go to Combat Stress. Expedition Spiced Rum is their first release. jerrycanspirits.co.uk.',
   },
 }
 

@@ -17,7 +17,7 @@ const faqSchema = {
       name: 'Is Expedition Spiced Rum gluten-free?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes, Expedition Spiced Rum is gluten-free. It contains no major allergens and is also dairy-free, nut-free, and vegan-friendly.',
+        text: 'Expedition Spiced Rum contains no gluten-containing cereals, milk or nuts as ingredients, and none of the 14 allergens UK food law requires to be declared. It has not been laboratory tested for traces. It is suitable for vegans.',
       },
     },
     {
@@ -33,7 +33,7 @@ const faqSchema = {
       name: 'What is Expedition Spiced Rum made from?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Expedition Spiced Rum is made with Caribbean rum and seven real spices: Madagascan vanilla pods, Ceylon cinnamon, Peruvian ginger, Spanish orange peel, Sri Lankan cloves, Guatemalan allspice and Indonesian cassia bark, with Mexican agave syrup and Sussex glucose syrup for natural sweetness. It\'s rested on bourbon barrel chips for depth, macerated by our British partner distillery. We never use artificial sweeteners, colours, flavourings, or additives.',
+        text: 'Expedition Spiced Rum is made with Caribbean rum and seven real spices: Madagascan vanilla pods, Ceylon cinnamon, Peruvian ginger, Spanish orange peel, Sri Lankan cloves, Guatemalan allspice and Indonesian cassia bark, with Mexican agave syrup and Sussex glucose syrup for natural sweetness. It\'s macerated by our British partner distillery, with bourbon oak for depth. We never use artificial sweeteners, colours, flavourings, or additives.',
       },
     },
     {
@@ -65,7 +65,7 @@ const faqSchema = {
       name: 'What is rum spiced with?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Spiced rum is rum with spices and botanicals added after distillation. Ours is macerated with Madagascan vanilla pods, Ceylon cinnamon, allspice, cloves, orange peel, cassia bark, and ginger. We sweeten naturally with agave and glucose syrup, then rest on bourbon barrel chips for added depth. Every brand uses a different blend. Ours focuses on real ingredients with no artificial flavourings.',
+        text: 'Spiced rum is rum with spices and botanicals added after distillation. Ours is macerated with Madagascan vanilla pods, Ceylon cinnamon, allspice, cloves, orange peel, cassia bark, and ginger. We sweeten naturally with agave and glucose syrup, and bourbon oak adds depth. Every brand uses a different blend. Ours focuses on real ingredients with no artificial flavourings.',
       },
     },
     {
@@ -73,7 +73,7 @@ const faqSchema = {
       name: 'What spices are in Expedition Spiced Rum?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Expedition Spiced Rum is made with Madagascan vanilla pods, Ceylon cinnamon, allspice, cloves, orange peel, cassia bark, ginger, agave syrup, and glucose syrup. It is rested on bourbon barrel chips for added depth.',
+        text: 'Expedition Spiced Rum is made with Madagascan vanilla pods, Ceylon cinnamon, allspice, cloves, orange peel, cassia bark, ginger, agave syrup, and glucose syrup. Bourbon oak adds depth.',
       },
     },
   ],
@@ -261,7 +261,7 @@ export default function ExpeditionSpicedRumIngredients() {
                 <ul className="space-y-2">
                   <li className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-gold-400 rounded-full mt-2 shrink-0"></div>
-                    <span>Bourbon Barrel Chips</span>
+                    <span>Bourbon Oak</span>
                   </li>
                 </ul>
               </div>
@@ -300,12 +300,12 @@ export default function ExpeditionSpicedRumIngredients() {
 
             <div className="text-parchment-300">
               <p className="mb-4">
-                Our Expedition Spiced Rum contains no major allergens. It is:
+                None of the 14 allergens UK food law requires to be declared is used as an ingredient in Expedition Spiced Rum. It has not been laboratory tested for traces.
               </p>
               <ul className="list-disc pl-5 grid sm:grid-cols-2 gap-2">
-                <li>Gluten-free</li>
-                <li>Dairy-free</li>
-                <li>Nut-free</li>
+                <li>No gluten-containing cereals</li>
+                <li>No milk</li>
+                <li>No nuts</li>
                 <li>Vegan-friendly</li>
               </ul>
               <p className="mt-6 text-sm text-parchment-400">

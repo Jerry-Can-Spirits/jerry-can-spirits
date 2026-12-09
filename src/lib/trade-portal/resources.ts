@@ -4,10 +4,13 @@
 // Each resource names the section of the page it sits in. Logos and photographs
 // are not listed here: the page takes them from src/lib/media-assets.ts.
 
+import { POSTERS } from './posters'
+
 export const TRADE_RESOURCE_SECTIONS = [
   { id: 'brand', title: 'Brand and product', intro: 'What it is and who makes it. For buyers, managers and anyone writing a menu.' },
   { id: 'pricing', title: 'Pricing and margin', intro: 'What you pay and what a serve earns.' },
   { id: 'bar', title: 'Behind the bar', intro: 'Print these and keep them where the team can see them.' },
+  { id: 'print', title: 'Posters and table cards', intro: 'For the bar, the toilets and the tables. Each prints on one A4 sheet, in black or in green contours.' },
 ] as const
 
 export type TradeResourceSectionId = (typeof TRADE_RESOURCE_SECTIONS)[number]['id']
@@ -34,15 +37,6 @@ export type TradeResource = TradePdfResource | TradePageResource
 
 export const TRADE_RESOURCES: TradeResource[] = [
   {
-    kind: 'pdf',
-    slug: 'bar-signage',
-    section: 'bar',
-    title: 'Bar Signage',
-    description: 'Pour guide, signature serves, and how to talk about Expedition Spiced behind the bar.',
-    filename: 'Jerry_Can_Spirits_Bar_Signage.pdf',
-    r2_key: 'trade-resources/bar-signage.pdf',
-  },
-  {
     kind: 'page',
     slug: 'brand-story',
     section: 'brand',
@@ -55,7 +49,7 @@ export const TRADE_RESOURCES: TradeResource[] = [
     slug: 'product-fact-sheet',
     section: 'brand',
     title: 'Product Fact Sheet',
-    description: 'Formal one-pager for stock managers and sales reps. ABV, dimensions, case and pallet config, EANs, dietary, brand.',
+    description: 'Formal one-pager for stock managers and sales reps. ABV, awards, bottle and case dimensions, EANs, order codes, dietary, brand.',
     href: '/trade/resources/product-fact-sheet',
   },
   {
@@ -63,7 +57,7 @@ export const TRADE_RESOURCES: TradeResource[] = [
     slug: 'tasting-notes',
     section: 'brand',
     title: 'Tasting Notes',
-    description: 'Nose, palate, finish. House serves, glassware, and serving temperature for staff training and menu inclusion.',
+    description: 'Nose, palate, finish, and the IWSC judges’ note. Serves, glassware, pairings and serving temperature for staff training and menu inclusion.',
     href: '/trade/resources/tasting-notes',
   },
   {
@@ -71,7 +65,7 @@ export const TRADE_RESOURCES: TradeResource[] = [
     slug: 'dietary-statement',
     section: 'brand',
     title: 'Dietary and Allergen Statement',
-    description: 'Versioned, dated statement for venues that get asked. Suitable for vegan, gluten-free, dairy-free, nut-free guests.',
+    description: 'Versioned, dated statement for venues that get asked. What is in it, what is not, and what the statement rests on.',
     href: '/trade/resources/dietary-statement',
   },
   {
@@ -87,7 +81,7 @@ export const TRADE_RESOURCES: TradeResource[] = [
     slug: 'serve-economics',
     section: 'pricing',
     title: 'Serve Economics',
-    description: 'What a 50ml pour costs at your trade rate, what the four house serves cost built, and the gross profit at £8, £9 and £10. Single bottle and by the case.',
+    description: 'What a 50ml pour costs at your trade rate, what the house serves cost built, and the gross profit at £8, £9 and £10. Single bottle and by the case.',
     href: '/trade/resources/serve-economics',
   },
   {
@@ -95,7 +89,7 @@ export const TRADE_RESOURCES: TradeResource[] = [
     slug: 'cocktail-cards',
     section: 'bar',
     title: 'Cocktail Recipe Cards',
-    description: 'House serves on printable cards. Storm & Spice, Explorers Gold, The Old Standard, Jerry Can Julep. Glass, ingredients, method, variants.',
+    description: 'House serves on printable cards. Storm & Spice, Explorers Gold, The Old Standard, Jerry Can Julep. Glass, ingredients and method.',
     href: '/trade/resources/cocktails',
   },
   {
@@ -130,6 +124,16 @@ export const TRADE_RESOURCES: TradeResource[] = [
     description: 'Story-led service. Neat and digestif serves. Longer scripted responses for unhurried guests.',
     href: '/trade/resources/bartenders-guide/hotel',
   },
+  ...POSTERS.map(
+    (p): TradePageResource => ({
+      kind: 'page',
+      slug: `poster-${p.slug}`,
+      section: 'print',
+      title: p.title,
+      description: p.description,
+      href: `/trade/resources/posters/${p.slug}/`,
+    }),
+  ),
 ]
 
 export function findResourceBySlug(slug: string): TradeResource | undefined {

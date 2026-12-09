@@ -14,7 +14,7 @@ export default function DietaryInfo({ dietary }: DietaryInfoProps) {
   const badges = [
     { key: 'vegan', label: 'Vegan', active: dietary.vegan },
     { key: 'vegetarian', label: 'Vegetarian', active: dietary.vegetarian },
-    { key: 'glutenFree', label: 'Gluten-Free', active: dietary.glutenFree },
+    { key: 'glutenFree', label: 'No gluten ingredients', active: dietary.glutenFree },
   ].filter(badge => badge.active)
 
   // Don't render if no badges and no allergen info
