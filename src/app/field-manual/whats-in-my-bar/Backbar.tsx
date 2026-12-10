@@ -110,14 +110,16 @@ export default function Backbar({ shelves, owned, onToggle, onAddRequest, extraB
           <section key={shelf.id}>
             {rows.map((row, ri) => (
               <div key={`${shelf.id}-${ri}`} className="relative">
+                {/* The shelf's name has a rail of its own. Laid over the bottles it
+                    sat under the first downlight and its beam (Dan, 10 Dec 2026). */}
                 {ri === 0 && (
-                  <span className="absolute left-1 top-1 z-[5] text-[9px] uppercase tracking-[0.14em] text-gold-300/70">
+                  <div className="relative z-[5] -mx-[18px] bg-black/40 px-[22px] pt-1.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-300">
                     {shelf.label}
-                  </span>
+                  </div>
                 )}
 
                 {/* Downlights recessed into the underside of the shelf above. */}
-                <div className="relative z-[2] flex justify-center gap-2 bg-gradient-to-b from-black/40 to-transparent pt-[7px] pb-0.5">
+                <div className="relative z-[2] -mx-[18px] flex justify-center gap-2 bg-gradient-to-b from-black/40 to-transparent px-[18px] pt-[7px] pb-0.5">
                   {row.map((cell) => (
                     <span key={cell.kind === 'bottle' ? cell.ing.id : 'add'} className="flex w-[64px] justify-center">
                       {cell.kind === 'bottle' && (
