@@ -48,12 +48,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { bottleMapRowFromOrder, type BottleMapRow, type BottleMapSkip } from '../src/lib/bottle-map'
 import { countBottlesBySku } from '../src/lib/product-formats'
+import { SHOPIFY_API_VERSION } from '../src/lib/shopify-api-version'
 import type { ShopifyOrder } from '../src/lib/shopify-webhooks'
 import { TRADE_ACCOUNT_ATTRIBUTE } from '../src/lib/trade-portal/orders'
 import { ordersFromShopifyExport } from './shopify-orders-csv'
 
 const SHOP_DOMAIN = 'zaeiaw-5z.myshopify.com'
-const API_VERSION = '2025-10'
+const API_VERSION = SHOPIFY_API_VERSION
 const D1_NAME = 'jerry-can-spirits-db'
 const PAGE_SIZE = 100
 

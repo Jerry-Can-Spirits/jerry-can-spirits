@@ -4,6 +4,8 @@
  * Uses Web Crypto API (Edge-compatible, no Node.js polyfills).
  */
 
+import { SHOPIFY_API_VERSION } from '@/lib/shopify-api-version';
+
 // ── Webhook Topics ──────────────────────────────────────────────────
 
 export const SHOPIFY_WEBHOOK_TOPICS = {
@@ -124,7 +126,6 @@ export async function markOrderProcessed(
 // ── Admin API ───────────────────────────────────────────────────────
 
 const SHOP_DOMAIN = 'zaeiaw-5z.myshopify.com';
-const API_VERSION = '2024-10';
 
 /**
  * Increment the bottles-sold metafield on a product.
@@ -142,7 +143,7 @@ export async function incrementBottlesSold(
     return;
   }
 
-  const baseUrl = `https://${SHOP_DOMAIN}/admin/api/${API_VERSION}`;
+  const baseUrl = `https://${SHOP_DOMAIN}/admin/api/${SHOPIFY_API_VERSION}`;
   const headers = {
     'X-Shopify-Access-Token': adminToken,
     'Content-Type': 'application/json',

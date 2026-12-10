@@ -1,5 +1,6 @@
 import { createStorefrontApiClient } from '@shopify/storefront-api-client';
 import { isGraphQLMutation, rejectTransientStatus, withRetry } from '@/lib/fetch-retry';
+import { SHOPIFY_API_VERSION } from '@/lib/shopify-api-version';
 
 // Lazy initialization of Shopify Storefront API client
 // This prevents build-time errors when env vars aren't available
@@ -16,7 +17,7 @@ function getClient() {
 
     client = createStorefrontApiClient({
       storeDomain,
-      apiVersion: '2026-01',
+      apiVersion: SHOPIFY_API_VERSION,
       publicAccessToken: accessToken,
       // Transient failures are retried here rather than with the client's own
       // `retries` option, which waits a flat second, ignores 502 and 504, and
