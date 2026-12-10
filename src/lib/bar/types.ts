@@ -12,6 +12,7 @@ export type VesselType =
   | 'fruit'
   | 'herb'
   | 'egg'
+  | 'cup'
 
 export interface CocktailIndexItem {
   slug: string

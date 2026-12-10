@@ -184,9 +184,12 @@ export function vesselForCategory(category: string): VesselType {
 // reason.
 const VESSEL_BY_SLUG: [RegExp, VesselType][] = [
   [/syrup|cordial|grenadine|orgeat|-mix$/, 'syrup'],
-  [/ice-cream|sorbet|^honey$|marmalade|preserve|sugar(?!-cane)|^salt$|^butter$|^coffee$|brine|puree/, 'jar'],
+  [/ice-cream|sorbet|^honey$|marmalade|preserve|sugar(?!-cane)|^salt$|^butter$|brine|puree/, 'jar'],
   [/sauce|tabasco|extract|vinegar|flower-water|rose-water|saline/, 'dash'],
-  [/juice|milk|cream|tea$/, 'carton'],
+  [/juice|milk|cream/, 'carton'],
+  // Tea and coffee are brewed, so they stand as a cup and saucer. Not a carton:
+  // tea in a carton is not how it is bought here (Dan, 10 Dec 2026).
+  [/tea$|^coffee$/, 'cup'],
   [/red-bull/, 'can'],
   [/alcohol-free/, 'spirit'],
   [/mint|basil|coriander/, 'herb'],

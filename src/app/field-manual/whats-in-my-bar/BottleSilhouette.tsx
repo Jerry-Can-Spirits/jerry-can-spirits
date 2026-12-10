@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import type { VesselType } from '@/lib/bar/types'
 
-type Container = Exclude<VesselType, 'fruit' | 'herb' | 'egg'>
+type Container = Exclude<VesselType, 'fruit' | 'herb' | 'egg' | 'cup'>
 
 // Outlines on a 40x110 viewBox. Generic shapes only: no bottle here is drawn
 // after a brand's.
@@ -33,6 +33,7 @@ const BASELINE: Record<VesselType, number> = {
   fruit: 3,
   herb: 3,
   egg: 3,
+  cup: 3,
 }
 
 // Where the parts of each vessel sit: the body's left and right edges, the top
@@ -210,39 +211,206 @@ function lookFor(vessel: Container, slug: string): Look {
   }
 }
 
-// Fresh produce is drawn as itself, standing on the shelf.
-function Produce({ vessel, slug }: { vessel: 'fruit' | 'herb' | 'egg'; slug: string }) {
-  if (vessel === 'egg') {
+const INK = { stroke: 'rgba(20,30,24,0.45)', strokeWidth: 0.8 }
+const LEAF = '#4f9a3a'
+const SHINE = 'rgba(255,255,255,0.5)'
+
+// A cluster of berries or grapes: six rounds hung from a stalk.
+function Cluster({ colour }: { colour: string }) {
+  const rounds: [number, number][] = [
+    [11.5, 84],
+    [20, 84],
+    [28.5, 84],
+    [15.7, 91.5],
+    [24.3, 91.5],
+    [20, 99],
+  ]
+  return (
+    <>
+      <path d="M20,80 v-8" stroke="#5a3a1a" strokeWidth="1.4" />
+      <ellipse cx="25.5" cy="74" rx="4.5" ry="2.2" transform="rotate(-25 25.5 74)" fill={LEAF} />
+      {rounds.map(([x, y]) => (
+        <g key={`${x}-${y}`}>
+          <circle cx={x} cy={y} r="4.6" fill={colour} {...INK} />
+          <circle cx={x - 1.4} cy={y - 1.6} r="1" fill={SHINE} />
+        </g>
+      ))}
+    </>
+  )
+}
+
+// Fresh produce is drawn as itself, standing on the shelf. Each drawing sits
+// on y=106, the line the bottles stand on.
+function Fruit({ slug }: { slug: string }) {
+  if (/banana/.test(slug)) {
     return (
       <>
-        <ellipse cx="20" cy="92" rx="10" ry="14" fill="#eadfc8" stroke="rgba(20,30,24,0.4)" strokeWidth="0.8" />
-        <ellipse cx="16" cy="86" rx="2.4" ry="4.5" fill="rgba(255,255,255,0.55)" />
+        <path d="M6,97 Q19,112 33,82 L35,78 L31.5,77 Q23,97 7,93 Z" fill="#e8c832" {...INK} />
+        <path d="M31.5,77 L35,78 L34,80.5 Z" fill="#5a3a1a" />
+        <path d="M10,97 Q20,104 29,88" fill="none" stroke="rgba(0,0,0,0.18)" strokeWidth="0.8" />
       </>
     )
   }
-  if (vessel === 'herb') {
-    const leaf = '#4f9a3a'
+  if (/blackberr|raspberr|grapes/.test(slug)) {
+    return <Cluster colour={/raspberr/.test(slug) ? '#c22a4a' : /grapes/.test(slug) ? '#6b3a86' : '#2c1838'} />
+  }
+  if (/chilli|jalapeno/.test(slug)) {
+    const green = /jalapeno/.test(slug)
     return (
-      <g stroke="rgba(20,30,24,0.4)" strokeWidth="0.6">
-        <path d="M20,106 C20,90 19,76 20,62" fill="none" stroke="#3d7a2e" strokeWidth="1.6" />
-        <ellipse cx="13" cy="92" rx="7" ry="4" transform="rotate(-28 13 92)" fill={leaf} />
-        <ellipse cx="27" cy="86" rx="7" ry="4" transform="rotate(28 27 86)" fill={leaf} />
-        <ellipse cx="13.5" cy="77" rx="6.5" ry="3.8" transform="rotate(-32 13.5 77)" fill="#5cad45" />
-        <ellipse cx="26" cy="71" rx="6" ry="3.6" transform="rotate(32 26 71)" fill="#5cad45" />
-        <ellipse cx="20" cy="60" rx="4.2" ry="6" fill="#6cbd52" />
+      <>
+        <path d="M19,71 q-1,-6 3,-8" fill="none" stroke="#3d7a2e" strokeWidth="2" strokeLinecap="round" />
+        <path
+          d={green ? 'M12,76 C12,69 28,69 28,77 C29,88 28,98 22,106 C16,98 12,88 12,76 Z' : 'M12,75 C12,68 27,68 27,76 C28,88 31,98 28,106 C21,99 13,90 12,75 Z'}
+          fill={green ? '#4f8a2e' : '#c4261d'}
+          {...INK}
+        />
+        <path d="M13,74 q7,-4 14,0" fill="none" stroke="#3d7a2e" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M16,78 q0,10 5,18" fill="none" stroke={SHINE} strokeWidth="1.2" strokeLinecap="round" />
+      </>
+    )
+  }
+  if (/coconut/.test(slug)) {
+    return (
+      <>
+        <circle cx="20" cy="93" r="13" fill="#6b4423" {...INK} />
+        <path d="M9,90 q11,-6 22,0 M8,96 q12,6 24,0" fill="none" stroke="rgba(0,0,0,0.25)" strokeWidth="0.7" />
+        <circle cx="16" cy="88" r="1.5" fill="#2e1c0c" />
+        <circle cx="23" cy="87" r="1.5" fill="#2e1c0c" />
+        <circle cx="19.5" cy="93" r="1.5" fill="#2e1c0c" />
+      </>
+    )
+  }
+  if (/cucumber/.test(slug)) {
+    return (
+      <>
+        <rect x="13.5" y="56" width="13" height="50" rx="6.5" fill="#3f7d2c" {...INK} />
+        <path d="M17,62 v38 M20,60 v42 M23,62 v38" stroke="rgba(190,225,150,0.35)" strokeWidth="0.8" />
+        <rect x="15.5" y="62" width="1.4" height="26" rx="0.7" fill={SHINE} />
+      </>
+    )
+  }
+  if (/ginger/.test(slug)) {
+    return (
+      <g fill="#c9a468" {...INK}>
+        <ellipse cx="11" cy="89" rx="5" ry="7.5" transform="rotate(-22 11 89)" />
+        <ellipse cx="28" cy="86" rx="5" ry="8.5" transform="rotate(26 28 86)" />
+        <ellipse cx="20" cy="83" rx="4.5" ry="6.5" />
+        <ellipse cx="20" cy="97" rx="13" ry="8" />
+        <path d="M12,97 q8,3 16,0 M15,101 q5,2 10,0" fill="none" stroke="rgba(90,58,26,0.45)" strokeWidth="0.7" />
       </g>
+    )
+  }
+  if (/mango/.test(slug)) {
+    return (
+      <>
+        <path d="M21,78 q1,-5 4,-6" fill="none" stroke="#5a3a1a" strokeWidth="1.4" />
+        <ellipse cx="20" cy="92" rx="11" ry="14" transform="rotate(14 20 92)" fill="#f0a030" {...INK} />
+        <ellipse cx="24" cy="86" rx="6" ry="8" transform="rotate(14 24 86)" fill="rgba(214,60,45,0.5)" />
+        <ellipse cx="14.5" cy="88" rx="2.2" ry="5" transform="rotate(14 14.5 88)" fill={SHINE} />
+      </>
+    )
+  }
+  if (/strawberr/.test(slug)) {
+    const seeds: [number, number][] = [
+      [15, 87],
+      [20, 85],
+      [25, 87],
+      [17.5, 92],
+      [22.5, 92],
+      [20, 98],
+    ]
+    return (
+      <>
+        <path d="M20,106 C8,97 6,85 12,80.5 C16,78 24,78 28,80.5 C34,85 32,97 20,106 Z" fill="#cf2434" {...INK} />
+        {seeds.map(([x, y]) => (
+          <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="0.7" ry="1.1" fill="#f3d98a" />
+        ))}
+        <path d="M11,81 l5,-1 l-2,-5 l6,3 l6,-3 l-2,5 l5,1 l-6,2.5 l-3,-1.5 l-3,1.5 z" fill={LEAF} {...INK} />
+      </>
+    )
+  }
+  if (/pineapple/.test(slug)) {
+    return (
+      <>
+        <path d="M20,76 L12,60 L17.5,68 L15,52 L20,64 L25,52 L22.5,68 L28,60 Z" fill="#3f8a34" {...INK} />
+        <ellipse cx="20" cy="90" rx="11" ry="16" fill="#d9a520" {...INK} />
+        <path
+          d="M11,80 l18,18 M9.5,88 l14,14 M15,75.5 l15,15 M29,80 l-18,18 M30.500,88 l-14,14 M25,75.5 l-15,15"
+          stroke="rgba(110,70,10,0.45)"
+          strokeWidth="0.7"
+        />
+        <ellipse cx="14" cy="86" rx="1.8" ry="5" fill="rgba(255,255,255,0.3)" />
+      </>
+    )
+  }
+  if (/watermelon/.test(slug)) {
+    return (
+      <>
+        <path d="M4,90 a16,16 0 0 0 32,0 z" fill="#3f8a34" {...INK} />
+        <path d="M6.500,90 a13.500,13.500 0 0 0 27,0 z" fill="#f2efe0" />
+        <path d="M8,90 a12,12 0 0 0 24,0 z" fill="#e23a4c" />
+        {[13, 20, 27, 16.5, 23.5].map((x, i) => (
+          <ellipse key={x} cx={x} cy={i < 3 ? 93.5 : 98} rx="0.8" ry="1.3" fill="#2a1410" />
+        ))}
+      </>
+    )
+  }
+  if (/tomato/.test(slug)) {
+    return (
+      <>
+        <circle cx="20" cy="94" r="12" fill="#d0322a" {...INK} />
+        <path d="M20,84 l-6,-3 l4,0 l2,-4 l2,4 l4,0 z" fill={LEAF} {...INK} />
+        <ellipse cx="14.5" cy="89" rx="2.4" ry="4.2" transform="rotate(25 14.500 89)" fill={SHINE} />
+      </>
     )
   }
   const colour = first(slug, PRODUCE, '#e8891c')
   return (
     <>
       <path d="M20,80 q1,-6 5,-8" fill="none" stroke="#5a3a1a" strokeWidth="1.4" />
-      <ellipse cx="26.5" cy="73" rx="4.5" ry="2.2" transform="rotate(-25 26.5 73)" fill="#4f9a3a" />
-      <circle cx="20" cy="93" r="13" fill={colour} stroke="rgba(20,30,24,0.4)" strokeWidth="0.8" />
+      <ellipse cx="26.5" cy="73" rx="4.5" ry="2.2" transform="rotate(-25 26.500 73)" fill={LEAF} />
+      <circle cx="20" cy="93" r="13" fill={colour} {...INK} />
       <path d="M20,80 a13,13 0 0 1 0,26 a13,13 0 0 0 9,-13 a13,13 0 0 0 -9,-13" fill="rgba(0,0,0,0.18)" />
-      <ellipse cx="14.5" cy="87" rx="2.6" ry="4.6" transform="rotate(25 14.5 87)" fill="rgba(255,255,255,0.5)" />
+      <ellipse cx="14.5" cy="87" rx="2.6" ry="4.6" transform="rotate(25 14.500 87)" fill={SHINE} />
     </>
   )
+}
+
+function Produce({ vessel, slug }: { vessel: 'fruit' | 'herb' | 'egg' | 'cup'; slug: string }) {
+  if (vessel === 'egg') {
+    return (
+      <>
+        <ellipse cx="20" cy="92" rx="10" ry="14" fill="#eadfc8" {...INK} />
+        <ellipse cx="16" cy="86" rx="2.4" ry="4.5" fill="rgba(255,255,255,0.55)" />
+      </>
+    )
+  }
+  if (vessel === 'cup') {
+    // Tea and coffee are made, not bought in a bottle: a cup and saucer.
+    return (
+      <>
+        <path d="M15,74 q-3,-4 0,-8 q3,-4 0,-8 M23,74 q-3,-4 0,-8 q3,-4 0,-8" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1" strokeLinecap="round" />
+        <ellipse cx="19" cy="104" rx="16" ry="2.6" fill="#e6dcc4" {...INK} />
+        <path d="M30,87 q8,0 6,7 q-2,5 -9,4" fill="none" stroke="#efe6d0" strokeWidth="2.4" />
+        <path d="M7,83 h24 q0,17 -9,20 h-6 q-9,-3 -9,-20 z" fill="#efe6d0" {...INK} />
+        <ellipse cx="19" cy="83" rx="12" ry="2.6" fill={/coffee/.test(slug) ? '#3a2212' : '#a5622a'} {...INK} />
+        <path d="M10,87 q1,9 5,13" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1.2" strokeLinecap="round" />
+      </>
+    )
+  }
+  if (vessel === 'herb') {
+    return (
+      <g stroke="rgba(20,30,24,0.4)" strokeWidth="0.6">
+        <path d="M20,106 C20,90 19,76 20,62" fill="none" stroke="#3d7a2e" strokeWidth="1.6" />
+        <ellipse cx="13" cy="92" rx="7" ry="4" transform="rotate(-28 13 92)" fill={LEAF} />
+        <ellipse cx="27" cy="86" rx="7" ry="4" transform="rotate(28 27 86)" fill={LEAF} />
+        <ellipse cx="13.5" cy="77" rx="6.5" ry="3.8" transform="rotate(-32 13.500 77)" fill="#5cad45" />
+        <ellipse cx="26" cy="71" rx="6" ry="3.6" transform="rotate(32 26 71)" fill="#5cad45" />
+        <ellipse cx="20" cy="60" rx="4.2" ry="6" fill="#6cbd52" />
+      </g>
+    )
+  }
+  return <Fruit slug={slug} />
 }
 
 export default function BottleSilhouette({
@@ -262,10 +430,14 @@ export default function BottleSilhouette({
   }`
   const style = { transform: `translateY(${BASELINE[vessel]}px)` }
 
-  if (vessel === 'fruit' || vessel === 'herb' || vessel === 'egg') {
+  if (vessel === 'fruit' || vessel === 'herb' || vessel === 'egg' || vessel === 'cup') {
     return (
-      <svg viewBox="0 0 40 110" className={className} style={style} aria-hidden="true">
-        <Produce vessel={vessel} slug={slug} />
+      <svg viewBox="0 0 40 110" className={`${className} overflow-visible`} style={style} aria-hidden="true">
+        {/* Drawn at life size a lime would be a dot beside a bottle, so produce
+            is enlarged about the point it stands on. */}
+        <g transform="translate(20 106) scale(1.5) translate(-20 -106)">
+          <Produce vessel={vessel} slug={slug} />
+        </g>
       </svg>
     )
   }

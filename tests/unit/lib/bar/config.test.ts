@@ -65,6 +65,8 @@ describe('bar config', () => {
     expect(vesselFor('pineapple', 'fresh')).toBe('fruit')
     expect(vesselFor('rose-water', 'aromatics')).toBe('dash')
     expect(vesselFor('soda-water', 'mixers')).toBe('mixer')
+    expect(vesselFor('earl-grey-tea', 'mixers')).toBe('cup')
+    expect(vesselFor('coffee', 'fresh')).toBe('cup')
     expect(vesselFor('gin', 'spirits')).toBe('spirit')
   })
 
