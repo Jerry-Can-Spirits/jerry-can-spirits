@@ -284,7 +284,7 @@ export default async function FieldManualHome() {
 
           /* Ingredients Section */
           <ScrollReveal key="ingredients" delay={1} className="h-full">
-          <Link href="/field-manual/ingredients/" className={tile}>
+          <Link href="/field-manual/ingredients/" className={`${tile} flex-col md:flex-row`}>
             <div className="flex-1 p-6">
               <div className={tileEyebrow}>What Goes In</div>
               <h3 className="text-2xl font-serif font-bold text-white mb-3 group-hover:text-gold-300 transition-colors">Ingredients</h3>
@@ -292,7 +292,7 @@ export default async function FieldManualHome() {
                 Spirits, mixers, bitters, syrups, and garnishes explained. What they are and when to use them.
               </p>
             </div>
-            <div className="flex w-24 shrink-0 flex-col items-center justify-center border-l border-gold-500/20 bg-gold-500/10 bg-[url('/images/topography-ink.svg')] bg-cover px-2 text-center">
+            <div className="order-first flex h-44 shrink-0 flex-col items-center justify-center border-b border-gold-500/20 md:order-last md:h-auto md:w-24 md:border-b-0 md:border-l bg-gold-500/10 bg-[url('/images/topography-ink.svg')] bg-cover px-2 text-center">
               <span className="font-serif text-3xl font-bold text-jerry-green-800">{roundDownToTen(hub.ingredients)}+</span>
               <span className="text-xs uppercase tracking-wider text-jerry-green-800">guides</span>
             </div>
@@ -301,7 +301,7 @@ export default async function FieldManualHome() {
 
           /* Equipment Section */
           <ScrollReveal key="equipment" delay={2} className="h-full">
-          <Link href="/field-manual/equipment/" className={tile}>
+          <Link href="/field-manual/equipment/" className={`${tile} flex-col md:flex-row`}>
             <div className="flex-1 p-6">
               <div className={tileEyebrow}>Tools of the Trade</div>
               <h3 className="text-2xl font-serif font-bold text-white mb-3 group-hover:text-gold-300 transition-colors">Equipment</h3>
@@ -310,13 +310,13 @@ export default async function FieldManualHome() {
               </p>
             </div>
             {hub.equipmentImage && (
-              <div className="relative w-24 shrink-0">
+              <div className="relative order-first h-44 shrink-0 md:order-last md:h-auto md:w-28">
                 <Image
                   src={hub.equipmentImage}
                   alt=""
                   fill
                   className="object-contain p-2 mix-blend-multiply"
-                  sizes="96px"
+                  sizes="(max-width: 768px) 80vw, 112px"
                 />
               </div>
             )}
