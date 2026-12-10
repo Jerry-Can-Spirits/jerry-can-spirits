@@ -37,7 +37,10 @@ export default function BottleSilhouette({ vessel, lit }: { vessel: VesselType; 
         stroke="rgba(255,255,255,0.22)"
         strokeWidth="0.6"
       />
-      <rect x="13.5" y="22" width="3" height="58" rx="1.5" className={lit ? 'fill-white/40' : 'fill-white/15'} />
+      <clipPath id={`bottle-${vessel}`}>
+        <path d={PATHS[vessel]} />
+      </clipPath>
+      <rect x="13.5" y="22" width="3" height="58" rx="1.5" clipPath={`url(#bottle-${vessel})`} fill={lit ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.15)'} />
     </svg>
   )
 }
