@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, ViewTransition } from 'react'
 import Image from 'next/image'
 import ZoomableImage from '@/components/ZoomableImage'
 import Link from 'next/link'
@@ -222,6 +222,9 @@ export default function CocktailRecipeDisplay({ cocktail }: Props) {
           {cocktail?.image && (
             <figure className="mb-6">
               <ZoomableImage url={cocktail.image} alt={cocktail.imageAlt} title={cocktail.name} credit={cocktail.imageCredit}>
+              {/* The same name as the card on the index, so the picture carries
+                  across when a reader opens the drink. */}
+              <ViewTransition name={`cocktail-${cocktail.slug.current}`} share="morph" default="none">
               <Image
                 src={cocktail.image}
                 alt={cocktail.imageAlt || `${cocktail.name} cocktail recipe - Jerry Can Spirits`}
@@ -231,6 +234,7 @@ export default function CocktailRecipeDisplay({ cocktail }: Props) {
                 sizes="(max-width: 768px) 100vw, 800px"
                 priority
               />
+              </ViewTransition>
               </ZoomableImage>
               <ImageCredit credit={cocktail.imageCredit} />
             </figure>

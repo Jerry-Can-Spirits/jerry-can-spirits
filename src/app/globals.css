@@ -194,6 +194,20 @@
     text-size-adjust: 100%;
   }
 
+  /* A cocktail's picture travels from its card to its page. 350ms is long
+     enough to follow and short enough not to wait for. */
+  ::view-transition-group(.morph) {
+    animation-duration: 350ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+
   /* Honour reduced-motion for the global smooth scroll (jump links like the
      product page's "Customer reviews" anchor). */
   @media (prefers-reduced-motion: reduce) {
