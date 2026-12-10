@@ -119,7 +119,7 @@ export default function Backbar({ shelves, owned, onToggle, onAddRequest, extraB
                 )}
 
                 {/* Downlights recessed into the underside of the shelf above. */}
-                <div className="relative z-[2] flex justify-center gap-2 bg-gradient-to-b from-black/40 to-transparent pt-[7px] pb-0.5">
+                <div className="relative z-[2] -mx-[18px] flex justify-center gap-2 bg-gradient-to-b from-black/40 to-transparent px-[18px] pt-[7px] pb-0.5">
                   {row.map((cell) => (
                     <span key={cell.kind === 'bottle' ? cell.ing.id : 'add'} className="flex w-[64px] justify-center">
                       {cell.kind === 'bottle' && (
