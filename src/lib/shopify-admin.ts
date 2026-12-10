@@ -1,14 +1,15 @@
 /**
  * Shopify Admin GraphQL API helpers for the referral scheme.
  *
- * Creates discount codes using the GraphQL Discounts API (2025-10).
+ * Creates discount codes using the GraphQL Discounts API.
  * The REST Price Rules API was removed in Shopify API 2025-01.
  */
 
-const SHOP_DOMAIN = 'zaeiaw-5z.myshopify.com';
-const API_VERSION = '2025-10';
+import { SHOPIFY_API_VERSION } from '@/lib/shopify-api-version';
 
-const GRAPHQL_URL = `https://${SHOP_DOMAIN}/admin/api/${API_VERSION}/graphql.json`;
+const SHOP_DOMAIN = 'zaeiaw-5z.myshopify.com';
+
+const GRAPHQL_URL = `https://${SHOP_DOMAIN}/admin/api/${SHOPIFY_API_VERSION}/graphql.json`;
 
 // ── Referral code terms (single source of truth — tune here) ────────
 // No minimum order value, deliberately (ruled 31 Aug 2026). Referral codes
@@ -147,7 +148,7 @@ export async function createDiscountCode(
         value: { percentage: 0.10 },
         items: { products: { productsToAdd: productIds } },
       },
-      customerSelection: { all: true },
+      context: { all: 'ALL' },
     },
   };
 
@@ -224,7 +225,7 @@ export async function createReferrerRewardCode(
         value: { percentage: 0.10 },
         items: { products: { productsToAdd: productIds } },
       },
-      customerSelection: { all: true },
+      context: { all: 'ALL' },
       combinesWith: {
         orderDiscounts: true,
         productDiscounts: true,
