@@ -475,7 +475,13 @@ export default function CocktailsClient({
 
   const showFamily = (family: string) => {
     handleFamilyChange(family)
-    document.getElementById('all-cocktails')?.scrollIntoView({ block: 'start' })
+    // After the list has redrawn: the page is thousands of pixels shorter by
+    // then, and a scroll started before that is lost.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() =>
+        document.getElementById('all-cocktails')?.scrollIntoView({ block: 'start', behavior: 'instant' }),
+      ),
+    )
   }
 
   const phoneCard = (cocktail: SanityCocktail, where: 'row' | 'list') => (
