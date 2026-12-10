@@ -5,7 +5,9 @@ import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import BackToTop from '@/components/BackToTop'
+import { COCKTAIL_RETURN_KEY, type CocktailReturn } from '@/components/BackToCocktailsLink'
 import ScrollRow from '@/components/ScrollRow'
+import ScrollReveal from '@/components/ScrollReveal'
 import { MEMBER_LABELS, SPIRIT_ROLLUPS, matchesSpiritChip, parseSpiritParams } from '@/lib/cocktail-facets'
 
 // Ratings type
@@ -103,6 +105,12 @@ interface CocktailsClientProps {
   spiritFacetLinks?: Record<string, FacetLink>
 }
 
+// Cards in a row rise one after another, left to right. The delay is for the
+// grid only: in the phone's swipe row a card should appear as it is swiped in,
+// not a beat later. Important, because the reveal's own transition outranks a
+// plain utility.
+const STAGGER = ['', 'md:delay-100!', 'md:delay-200!', 'md:delay-300!']
+
 export default function CocktailsClient({
   cocktails,
   styleFacetLinks = {},
@@ -123,6 +131,40 @@ export default function CocktailsClient({
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [visibleCount, setVisibleCount] = useState<number>(ITEMS_PER_PAGE)
   const [sortBy, setSortBy] = useState<string>('default')
+
+  // A card remembers itself when pressed, so "Browse All Cocktails" on the
+  // drink's page can bring the reader back to it (BackToCocktailsLink).
+  const rememberCard = (slug: string, card: string) => {
+    try {
+      const saved: CocktailReturn = { slug, card, url: window.location.pathname + window.location.search, visible: visibleCount }
+      sessionStorage.setItem(COCKTAIL_RETURN_KEY, JSON.stringify(saved))
+    } catch {
+      // Storage blocked: the reader simply returns to the top of the list.
+    }
+  }
+
+  // On a deliberate return, show as many cards as were showing and put the
+  // pressed card back in view. The card may not exist until the filters read
+  // from the URL have been applied, so look for it over a few frames.
+  useEffect(() => {
+    let saved: CocktailReturn | null = null
+    try {
+      saved = JSON.parse(sessionStorage.getItem(COCKTAIL_RETURN_KEY) ?? 'null') as CocktailReturn | null
+      sessionStorage.removeItem(COCKTAIL_RETURN_KEY)
+    } catch {
+      return
+    }
+    if (!saved?.armed || saved.url !== window.location.pathname + window.location.search) return
+    const card = saved.card
+    setVisibleCount((count) => Math.max(count, saved.visible))
+    let tries = 0
+    let frame = requestAnimationFrame(function find() {
+      const el = document.querySelector(`[data-cocktail-card="${CSS.escape(card)}"]`)
+      if (el) el.scrollIntoView({ block: 'center', behavior: 'instant' })
+      else if (tries++ < 30) frame = requestAnimationFrame(find)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search)
@@ -629,10 +671,12 @@ export default function CocktailsClient({
           <ScrollRow
             ariaLabel="Featured cocktails"
             cols="md:grid-cols-2 lg:grid-cols-3"
-            items={featuredCocktails.map((cocktail) => (
+            items={featuredCocktails.map((cocktail, index) => (
+              <ScrollReveal key={cocktail._id} className={`h-full ${STAGGER[index % 3]}`}>
               <Link
-                key={cocktail._id}
                 href={`/field-manual/cocktails/${cocktail.slug.current}/`}
+                data-cocktail-card={`featured:${cocktail.slug.current}`}
+                onClick={() => rememberCard(cocktail.slug.current, `featured:${cocktail.slug.current}`)}
                 className="group block h-full bg-linear-to-br from-parchment-200/10 to-parchment-400/5 backdrop-blur-sm rounded-xl border border-gold-500/30 overflow-hidden hover:border-gold-400/60 transition-all duration-300 hover:scale-105 hover:shadow-xl"
               >
                 {/* Image */}
@@ -709,6 +753,7 @@ export default function CocktailsClient({
                   </div>
                 </div>
               </Link>
+              </ScrollReveal>
             ))}
           />
          </div>
@@ -744,10 +789,12 @@ export default function CocktailsClient({
           <ScrollRow
             ariaLabel={listHeading}
             cols="md:grid-cols-2 lg:grid-cols-4"
-            items={visibleCocktails.map((cocktail) => (
+            items={visibleCocktails.map((cocktail, index) => (
+              <ScrollReveal key={cocktail._id} className={`h-full ${STAGGER[index % 4]}`}>
               <Link
-                key={cocktail._id}
                 href={`/field-manual/cocktails/${cocktail.slug.current}/`}
+                data-cocktail-card={`grid:${cocktail.slug.current}`}
+                onClick={() => rememberCard(cocktail.slug.current, `grid:${cocktail.slug.current}`)}
                 className="group block h-full bg-linear-to-br from-parchment-200/10 to-parchment-400/5 backdrop-blur-sm rounded-xl border border-gold-500/20 overflow-hidden hover:border-gold-400/40 transition-all duration-300 hover:scale-105"
               >
                 {/* Image */}
@@ -830,6 +877,7 @@ export default function CocktailsClient({
                   </div>
                 </div>
               </Link>
+              </ScrollReveal>
             ))}
           />
         )}
