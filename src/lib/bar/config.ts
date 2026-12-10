@@ -140,8 +140,14 @@ export const COMMON_DEFAULTS: ReadonlySet<string> = new Set([
   'fresh-cranberry-juice',
   'fresh-pineapple-juice',
   'fresh-mint',
-  // Bitters
+  // Bitters & aromatics. Angostura stood alone here when the tool was built;
+  // these are the others that more than one recipe now calls for (10 Dec 2026).
   'angostura-bitters',
+  'orange-bitters',
+  'peychauds-bitters',
+  'chocolate-bitters',
+  'tabasco',
+  'salt',
 ])
 
 // Every bar is assumed to have these; they never count against a match.

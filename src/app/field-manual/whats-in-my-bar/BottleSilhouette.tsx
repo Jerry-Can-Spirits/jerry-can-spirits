@@ -202,11 +202,27 @@ function lookFor(vessel: Container, slug: string): Look {
       return { shell: '#b9c0c2', cap: '#b9c0c2', label: '#2f4f7a', band: '#e9e3d2' }
     case 'dash':
       return {
-        shell: first(slug, [[/water|saline/, CLEAR_GLASS]], '#4a2a12'),
-        liquid: first(slug, [[/water|saline/, CLEAR_LIQUID], [/tabasco|hot-sauce/, '#b5301f']], '#4a2a12'),
-        cap: first(slug, [[/tabasco|hot-sauce/, '#b5301f']], '#d9b23a'),
+        shell: first(slug, [[/water|saline|peychaud/, CLEAR_GLASS]], '#4a2a12'),
+        liquid: first(
+          slug,
+          [
+            [/water|saline/, CLEAR_LIQUID],
+            [/tabasco|hot-sauce|peychaud/, '#b5301f'],
+          ],
+          '#4a2a12',
+        ),
+        cap: first(
+          slug,
+          [
+            [/tabasco|hot-sauce/, '#b5301f'],
+            [/orange/, '#e8891c'],
+            [/chocolate|mole/, '#3a2212'],
+            [/peychaud/, '#1d1d1b'],
+          ],
+          '#d9b23a',
+        ),
         label: CREAM,
-        band: '#4a2a12',
+        band: first(slug, [[/orange/, '#e8891c'], [/peychaud/, '#b5301f']], '#4a2a12'),
       }
   }
 }
