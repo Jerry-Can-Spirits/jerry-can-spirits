@@ -1,7 +1,7 @@
 'use client'
 
 import { Fragment, useState, useEffect, useSyncExternalStore, ViewTransition } from 'react'
-import { useRouter, usePathname } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import BackToTop from '@/components/BackToTop'
@@ -128,7 +128,6 @@ export default function CocktailsClient({
   styleFacetLinks = {},
   spiritFacetLinks = {},
 }: CocktailsClientProps) {
-  const router = useRouter()
   const pathname = usePathname()
 
   // Filter states: defaults here, URL-seeded in the effect below.
@@ -207,7 +206,11 @@ export default function CocktailsClient({
     if (q) sp.set('q', q)
     if (sort !== 'default') sp.set('sort', sort)
     const qs = sp.toString()
-    router.replace(pathname + (qs ? `?${qs}` : ''), { scroll: false })
+    // Straight to the history entry, not through the router. The filters are
+    // applied here in the browser, so there is nothing to fetch, and
+    // router.replace sent the reader to the top of the page on every chip
+    // press even with scroll: false.
+    window.history.replaceState(null, '', pathname + (qs ? `?${qs}` : ''))
   }
 
   // Fetch all ratings on mount
