@@ -519,10 +519,12 @@ export const productReviewsQuery = `*[_type == "review" && $handle in products] 
 }`
 
 // Count queries for Field Manual stats
-export const fieldManualCountsQuery = `{
+export const fieldManualHubQuery = `{
   "cocktails": count(*[_type == "cocktail"]),
   "ingredients": count(*[_type == "ingredient"]),
-  "equipment": count(*[_type == "equipment"])
+  "equipment": count(*[_type == "equipment"]),
+  "cocktailImage": *[_type == "cocktail" && slug.current == "the-old-standard-rum-old-fashioned"][0].image.asset->url,
+  "equipmentImage": *[_type == "equipment" && slug.current == "boston-shaker"][0].image.asset->url
 }`
 
 // Adjacent guides query for prev/next navigation
