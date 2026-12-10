@@ -148,7 +148,7 @@ export default function Backbar({ shelves, owned, onToggle, onAddRequest, extraB
                           className="pointer-events-none absolute -bottom-px left-1/2 z-0 h-[7px] w-8 -translate-x-1/2 rounded-full"
                           style={contactShadow}
                         />
-                        <BottleSilhouette vessel={cell.ing.vessel} lit={owned.has(cell.ing.id)} />
+                        <BottleSilhouette vessel={cell.ing.vessel} slug={cell.ing.slug} lit={owned.has(cell.ing.id)} />
                       </button>
                     ) : (
                       <button

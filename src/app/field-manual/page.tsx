@@ -18,7 +18,14 @@ import BottleSilhouette from './whats-in-my-bar/BottleSilhouette'
 const tile =
   'group flex h-full overflow-hidden rounded-xl border border-gold-500/30 bg-linear-to-br from-parchment-200/10 to-parchment-400/5 backdrop-blur-sm transition-all duration-300 hover:border-gold-400/60 hover:shadow-xl'
 const tileEyebrow = 'text-gold-300 text-sm font-semibold uppercase tracking-wider mb-2'
-const barVessels: VesselType[] = ['spirit', 'liqueur', 'wine', 'spirit', 'dash', 'can']
+const barBottles: { vessel: VesselType; slug: string }[] = [
+  { vessel: 'spirit', slug: 'spiced-rum' },
+  { vessel: 'liqueur', slug: 'triple-sec' },
+  { vessel: 'wine', slug: 'sweet-vermouth' },
+  { vessel: 'spirit', slug: 'gin' },
+  { vessel: 'dash', slug: 'bitters' },
+  { vessel: 'can', slug: 'ginger-beer' },
+]
 
 // Round down to nearest 10
 function roundDownToTen(n: number): number {
@@ -334,8 +341,8 @@ export default async function FieldManualHome() {
               </p>
             </div>
             <div aria-hidden="true" className="flex items-end justify-center gap-3 px-8 pb-6 md:pb-0">
-              {barVessels.map((vessel, i) => (
-                <BottleSilhouette key={i} vessel={vessel} lit={i % 2 === 0} />
+              {barBottles.map((bottle) => (
+                <BottleSilhouette key={bottle.slug} vessel={bottle.vessel} slug={bottle.slug} lit />
               ))}
             </div>
           </Link>
