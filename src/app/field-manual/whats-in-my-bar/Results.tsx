@@ -29,7 +29,7 @@ function Tier({
         aria-expanded={open}
         className="flex w-full items-center justify-between rounded py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
       >
-        <span className="text-xs uppercase tracking-wider text-parchment-300/70">
+        <span className="text-xs uppercase tracking-wider text-parchment-200">
           {title} <span className="font-bold text-gold-300">· {count}</span>
         </span>
         <span aria-hidden="true" className="text-sm text-parchment-400/60">
@@ -89,7 +89,7 @@ export default function Results({ result, nameById }: { result: MatchResult; nam
   const bottle = (id: string) => nameById.get(id) ?? 'one bottle'
 
   return (
-    <div className="rounded-xl border border-gold-500/20 p-4 sm:p-6">
+    <div className="rounded-xl border border-gold-500/20 bg-jerry-green-800/60 p-4 backdrop-blur-sm sm:p-6">
       <Tier title="You can make" count={makeable.length} defaultOpen>
         {makeable.length === 0 ? (
           <p className="text-sm text-parchment-400/70">Add a couple of spirits and a mixer to get started.</p>

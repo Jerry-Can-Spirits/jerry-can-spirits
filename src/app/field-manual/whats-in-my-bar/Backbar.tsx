@@ -134,7 +134,7 @@ export default function Backbar({ shelves, owned, onToggle, onAddRequest, extraB
                         aria-pressed={owned.has(cell.ing.id)}
                         aria-label={cell.ing.name}
                         onClick={() => onToggle(cell.ing.id)}
-                        className="relative flex h-20 w-[64px] items-end justify-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+                        className="group relative flex h-20 w-[64px] items-end justify-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
                       >
                         {owned.has(cell.ing.id) && (
                           <span
@@ -177,7 +177,7 @@ export default function Backbar({ shelves, owned, onToggle, onAddRequest, extraB
                         className={`flex h-[30px] w-[64px] items-center justify-center text-center hyphens-auto break-words text-[10px] leading-[1.1] ${
                           cell.kind === 'bottle' && owned.has(cell.ing.id)
                             ? 'font-semibold text-gold-200'
-                            : 'text-parchment-300/40'
+                            : 'text-parchment-200/80'
                         }`}
                         style={nameShadow}
                       >

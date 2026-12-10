@@ -33,11 +33,11 @@ export default function BottleSilhouette({ vessel, lit }: { vessel: VesselType; 
     >
       <path
         d={PATHS[vessel]}
-        className={lit ? 'fill-gold-300' : 'fill-jerry-green-900'}
-        stroke="rgba(255,255,255,0.10)"
+        className={lit ? 'fill-gold-300' : 'fill-jerry-green-700 transition-colors group-hover:fill-jerry-green-500'}
+        stroke="rgba(255,255,255,0.22)"
         strokeWidth="0.6"
       />
-      <rect x="13.5" y="22" width="3" height="58" rx="1.5" className={lit ? 'fill-white/40' : 'fill-transparent'} />
+      <rect x="13.5" y="22" width="3" height="58" rx="1.5" className={lit ? 'fill-white/40' : 'fill-white/15'} />
     </svg>
   )
 }
