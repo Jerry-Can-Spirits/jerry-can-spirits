@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import type { MatchResult, OneAwayGroup } from '@/lib/bar/match-engine'
@@ -8,6 +8,34 @@ import type { CocktailIndexItem } from '@/lib/bar/types'
 
 const href = (slug: string) => `/field-manual/cocktails/${slug}/`
 const PAGE = 8
+
+// The count runs to its new value instead of jumping, so the eye catches
+// that choosing a bottle changed it.
+function Ticker({ value }: { value: number }) {
+  const [shown, setShown] = useState(value)
+  const from = useRef(value)
+  useEffect(() => {
+    const start = from.current
+    from.current = value
+    if (start === value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const frame = requestAnimationFrame(() => setShown(value))
+      return () => cancelAnimationFrame(frame)
+    }
+    const began = performance.now()
+    let frame = requestAnimationFrame(function step(now) {
+      const t = Math.min(1, (now - began) / 400)
+      setShown(Math.round(start + (value - start) * (1 - (1 - t) ** 3)))
+      if (t < 1) frame = requestAnimationFrame(step)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [value])
+  return (
+    <>
+      <span aria-hidden="true" className="tabular-nums">{shown}</span>
+      <span className="sr-only">{value}</span>
+    </>
+  )
+}
 
 function Tier({
   title,
@@ -30,7 +58,10 @@ function Tier({
         className="flex w-full items-center justify-between rounded py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
       >
         <span className="text-xs uppercase tracking-wider text-parchment-200">
-          {title} <span className="font-bold text-gold-300">· {count}</span>
+          {title}{' '}
+          <span className="font-bold text-gold-300">
+            · <Ticker value={count} />
+          </span>
         </span>
         <span aria-hidden="true" className="text-sm text-parchment-400/60">
           {open ? '–' : '+'}
