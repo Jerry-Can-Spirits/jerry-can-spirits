@@ -169,7 +169,7 @@ export default function BottleSilhouette({
       className={`h-20 w-auto transition duration-200 ${
         lit
           ? 'drop-shadow-[0_0_6px_rgba(255,205,120,0.55)]'
-          : 'opacity-60 brightness-75 saturate-50 group-hover:opacity-90 group-hover:saturate-100'
+          : 'opacity-80 brightness-75 saturate-75 group-hover:opacity-100 group-hover:brightness-90 group-hover:saturate-100'
       }`}
       style={{ transform: `translateY(${BASELINE[vessel]}px)` }}
       aria-hidden="true"
