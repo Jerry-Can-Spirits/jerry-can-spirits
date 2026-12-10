@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useState, useEffect } from 'react'
+import { Fragment, useState, useEffect, ViewTransition } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -637,6 +637,7 @@ export default function CocktailsClient({
               >
                 {/* Image */}
                 {cocktail.image && (
+                  <ViewTransition name={`cocktail-${cocktail.slug.current}`} share="morph" default="none">
                   <div className="relative aspect-4/3 bg-jerry-green-800/20">
                     <Image
                       src={cocktail.image}
@@ -650,6 +651,7 @@ export default function CocktailsClient({
                       <span className="text-jerry-green-900 text-xs font-bold">★ Featured</span>
                     </div>
                   </div>
+                  </ViewTransition>
                 )}
 
                 {/* Content */}
@@ -750,6 +752,7 @@ export default function CocktailsClient({
               >
                 {/* Image */}
                 {cocktail.image ? (
+                  <ViewTransition name={cocktail.featured ? 'auto' : `cocktail-${cocktail.slug.current}`} share="morph" default="none">
                   <div className="relative aspect-4/3 bg-jerry-green-800/20">
                     <Image
                       src={cocktail.image}
@@ -760,6 +763,7 @@ export default function CocktailsClient({
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
                   </div>
+                  </ViewTransition>
                 ) : (
                   <div
                     aria-hidden="true"

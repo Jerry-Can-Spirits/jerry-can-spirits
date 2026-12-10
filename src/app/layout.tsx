@@ -91,7 +91,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-GB" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en-GB" className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Age gate, decided before first paint: a verified visitor or a listed
             crawler gets data-age-verified on <html>, which hides the gate that
