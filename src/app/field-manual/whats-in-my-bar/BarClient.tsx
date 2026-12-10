@@ -203,7 +203,7 @@ export default function BarClient({ data }: { data: BarData }) {
         </div>
         <div className="md:flex-1">
           {viewingShared && (
-            <p className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gold-500/30 px-3 py-2 text-sm text-parchment-200">
+            <p className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gold-500/30 bg-jerry-green-800/60 px-3 py-2 text-sm text-parchment-200 backdrop-blur-sm">
               You are looking at a shared bar.
               {hasSavedBar && (
                 <button type="button" onClick={backToMyBar} className="text-gold-300 hover:text-gold-200 underline decoration-dotted">
