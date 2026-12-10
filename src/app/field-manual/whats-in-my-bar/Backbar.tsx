@@ -76,6 +76,9 @@ function chunk(cells: Cell[], size: number): Cell[][] {
 export default function Backbar({ shelves, owned, onToggle, onAddRequest, extraByShelf, beam }: BackbarProps) {
   const cabinetRef = useRef<HTMLDivElement>(null)
   const [perRow, setPerRow] = useState(8)
+  // A bottle springs when it is chosen, but not when a saved bar is restored:
+  // a shelf of bottles all bouncing on load is noise, not feedback.
+  const [touched, setTouched] = useState(false)
 
   useEffect(() => {
     const el = cabinetRef.current
@@ -133,7 +136,10 @@ export default function Backbar({ shelves, owned, onToggle, onAddRequest, extraB
                         type="button"
                         aria-pressed={owned.has(cell.ing.id)}
                         aria-label={cell.ing.name}
-                        onClick={() => onToggle(cell.ing.id)}
+                        onClick={() => {
+                          setTouched(true)
+                          onToggle(cell.ing.id)
+                        }}
                         className="group relative flex h-20 w-[64px] items-end justify-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
                       >
                         {owned.has(cell.ing.id) && (
@@ -148,7 +154,12 @@ export default function Backbar({ shelves, owned, onToggle, onAddRequest, extraB
                           className="pointer-events-none absolute -bottom-px left-1/2 z-0 h-[7px] w-8 -translate-x-1/2 rounded-full"
                           style={contactShadow}
                         />
-                        <BottleSilhouette vessel={cell.ing.vessel} slug={cell.ing.slug} lit={owned.has(cell.ing.id)} />
+                        <span
+                          key={owned.has(cell.ing.id) ? 'on' : 'off'}
+                          className={`flex origin-bottom ${touched && owned.has(cell.ing.id) ? 'motion-safe:animate-bottle-pop' : ''}`}
+                        >
+                          <BottleSilhouette vessel={cell.ing.vessel} slug={cell.ing.slug} lit={owned.has(cell.ing.id)} />
+                        </span>
                       </button>
                     ) : (
                       <button
