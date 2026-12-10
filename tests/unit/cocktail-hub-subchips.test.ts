@@ -24,6 +24,13 @@ vi.mock('next/link', () => ({
 vi.mock('next/image', () => ({ default: () => null }))
 vi.mock('@/components/BackToTop', () => ({ default: () => null }))
 vi.mock('@/components/ScrollRow', () => ({ default: () => null }))
+// jsdom has no matchMedia; the list asks it whether it is on a phone.
+window.matchMedia = ((query: string) => ({
+  matches: false,
+  media: query,
+  addEventListener: () => {},
+  removeEventListener: () => {},
+})) as unknown as typeof window.matchMedia
 
 const { default: CocktailsClient } = await import('@/app/field-manual/cocktails/CocktailsClient')
 
