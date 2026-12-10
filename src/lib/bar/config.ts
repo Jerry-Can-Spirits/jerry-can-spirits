@@ -25,7 +25,8 @@ export const CATEGORY_TO_SHELF: Record<string, ShelfId> = {
   aromatics: 'bitters',
 }
 
-// Ingredient category -> bottle silhouette shape.
+// Ingredient category -> the vessel most things in it come in. VESSEL_BY_SLUG
+// below overrides it for an ingredient that comes in something else.
 export const CATEGORY_TO_VESSEL: Record<string, VesselType> = {
   spirits: 'spirit',
   wine: 'wine',
@@ -34,8 +35,8 @@ export const CATEGORY_TO_VESSEL: Record<string, VesselType> = {
   liqueurs: 'liqueur',
   'creme-liqueurs': 'liqueur',
   'anise-herbal': 'liqueur',
-  fresh: 'carton',
-  mixers: 'can',
+  fresh: 'fruit',
+  mixers: 'mixer',
   bitters: 'dash',
   aromatics: 'dash',
 }
@@ -173,4 +174,25 @@ export function shelfForCategory(category: string): ShelfId | null {
 
 export function vesselForCategory(category: string): VesselType {
   return CATEGORY_TO_VESSEL[category] ?? 'spirit'
+}
+
+// What an ingredient actually comes in, read from its slug, first match wins.
+// A shelf holds a mix of shapes because a real one does: orange juice is a
+// carton beside a mint sprig, and grenadine is a syrup bottle beside the cola
+// (Dan, 10 Dec 2026). Syrups come first so that honey syrup is a bottle and
+// honey a jar; the flower waters come before the plain waters for the same
+// reason.
+const VESSEL_BY_SLUG: [RegExp, VesselType][] = [
+  [/syrup|cordial|grenadine|orgeat|-mix$/, 'syrup'],
+  [/ice-cream|sorbet|^honey$|marmalade|preserve|sugar(?!-cane)|^salt$|^butter$|^coffee$|brine|puree/, 'jar'],
+  [/sauce|tabasco|extract|vinegar|flower-water|rose-water|saline/, 'dash'],
+  [/juice|milk|cream|tea$/, 'carton'],
+  [/red-bull/, 'can'],
+  [/alcohol-free/, 'spirit'],
+  [/mint|basil|coriander/, 'herb'],
+  [/^egg/, 'egg'],
+]
+
+export function vesselFor(slug: string, category: string): VesselType {
+  return VESSEL_BY_SLUG.find(([pattern]) => pattern.test(slug))?.[1] ?? vesselForCategory(category)
 }

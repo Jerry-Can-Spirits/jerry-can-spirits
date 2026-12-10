@@ -22,9 +22,9 @@ const barBottles: { vessel: VesselType; slug: string }[] = [
   { vessel: 'spirit', slug: 'spiced-rum' },
   { vessel: 'liqueur', slug: 'triple-sec' },
   { vessel: 'wine', slug: 'sweet-vermouth' },
-  { vessel: 'spirit', slug: 'gin' },
-  { vessel: 'dash', slug: 'bitters' },
-  { vessel: 'can', slug: 'ginger-beer' },
+  { vessel: 'mixer', slug: 'ginger-beer' },
+  { vessel: 'carton', slug: 'fresh-orange-juice' },
+  { vessel: 'herb', slug: 'fresh-mint' },
 ]
 
 // Round down to nearest 10

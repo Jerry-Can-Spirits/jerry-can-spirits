@@ -1,7 +1,7 @@
 import {
   SHELVES,
   shelfForCategory,
-  vesselForCategory,
+  vesselFor,
   ASSUMED_BASIC_SLUGS,
   INTERCHANGEABLE_PARENTS,
   INTERCHANGEABLE_FAMILIES,
@@ -86,7 +86,7 @@ export function buildBarData(cocktails: RawCocktail[], ingredients: RawIngredien
         slug: i.slug,
         category: i.category,
         shelf,
-        vessel: vesselForCategory(i.category),
+        vessel: vesselFor(i.slug, i.category),
         common: COMMON_DEFAULTS.has(i.slug),
       }
     })
