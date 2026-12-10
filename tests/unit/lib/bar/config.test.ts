@@ -3,6 +3,7 @@ import {
   SHELVES,
   shelfForCategory,
   vesselForCategory,
+  vesselFor,
   ASSUMED_BASIC_SLUGS,
   COMMON_DEFAULTS,
   FOLDED_BAR_INGREDIENTS,
@@ -42,10 +43,31 @@ describe('bar config', () => {
     expect(vesselForCategory('champagne')).toBe('wine')
     expect(vesselForCategory('fortified')).toBe('wine')
     expect(vesselForCategory('liqueurs')).toBe('liqueur')
-    expect(vesselForCategory('fresh')).toBe('carton')
-    expect(vesselForCategory('mixers')).toBe('can')
+    expect(vesselForCategory('fresh')).toBe('fruit')
+    expect(vesselForCategory('mixers')).toBe('mixer')
     expect(vesselForCategory('bitters')).toBe('dash')
     expect(vesselForCategory('unknown-x')).toBe('spirit')
+  })
+
+  it('draws an ingredient in what it comes in, whatever its shelf', () => {
+    expect(vesselFor('cola', 'mixers')).toBe('mixer')
+    expect(vesselFor('grenadine', 'mixers')).toBe('syrup')
+    expect(vesselFor('honey-syrup', 'mixers')).toBe('syrup')
+    expect(vesselFor('honey', 'mixers')).toBe('jar')
+    expect(vesselFor('vanilla-sugar-syrup', 'mixers')).toBe('syrup')
+    expect(vesselFor('caster-sugar', 'mixers')).toBe('jar')
+    expect(vesselFor('sugar-cane-juice', 'fresh')).toBe('carton')
+    expect(vesselFor('fresh-orange-juice', 'fresh')).toBe('carton')
+    expect(vesselFor('cream-of-coconut', 'mixers')).toBe('carton')
+    expect(vesselFor('vanilla-ice-cream', 'mixers')).toBe('jar')
+    expect(vesselFor('fresh-mint', 'fresh')).toBe('herb')
+    expect(vesselFor('egg-white', 'fresh')).toBe('egg')
+    expect(vesselFor('pineapple', 'fresh')).toBe('fruit')
+    expect(vesselFor('rose-water', 'aromatics')).toBe('dash')
+    expect(vesselFor('soda-water', 'mixers')).toBe('mixer')
+    expect(vesselFor('earl-grey-tea', 'mixers')).toBe('cup')
+    expect(vesselFor('coffee', 'fresh')).toBe('cup')
+    expect(vesselFor('gin', 'spirits')).toBe('spirit')
   })
 
   it('treats water and ice as assumed basics', () => {

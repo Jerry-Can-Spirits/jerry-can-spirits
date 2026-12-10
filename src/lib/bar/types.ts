@@ -1,5 +1,18 @@
 export type ShelfId = 'spirits' | 'wines-liqueurs' | 'mixers' | 'fresh' | 'bitters'
-export type VesselType = 'spirit' | 'wine' | 'liqueur' | 'carton' | 'can' | 'dash'
+export type VesselType =
+  | 'spirit'
+  | 'wine'
+  | 'liqueur'
+  | 'mixer'
+  | 'syrup'
+  | 'jar'
+  | 'carton'
+  | 'can'
+  | 'dash'
+  | 'fruit'
+  | 'herb'
+  | 'egg'
+  | 'cup'
 
 export interface CocktailIndexItem {
   slug: string
