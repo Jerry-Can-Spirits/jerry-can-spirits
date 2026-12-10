@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import { client } from '@/sanity/lib/client'
-import { fieldManualCountsQuery } from '@/sanity/queries'
+import { fieldManualHubQuery } from '@/sanity/queries'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import ScrollReveal from '@/components/ScrollReveal'
 import SectionHeading from '@/components/SectionHeading'
@@ -10,6 +10,15 @@ import ScrollRow from '@/components/ScrollRow'
 import FAQAccordion from '@/components/FAQAccordion'
 import { baseOpenGraph, OG_IMAGE } from '@/lib/og'
 import { safeJsonLd } from '@/lib/jsonLd'
+import type { VesselType } from '@/lib/bar/types'
+import BottleSilhouette from './whats-in-my-bar/BottleSilhouette'
+
+// The four doors share one tile. The classes are the cocktail index card's,
+// so a tile is the same cream panel on the dark band.
+const tile =
+  'group flex h-full overflow-hidden rounded-xl border border-gold-500/30 bg-linear-to-br from-parchment-200/10 to-parchment-400/5 backdrop-blur-sm transition-all duration-300 hover:border-gold-400/60 hover:shadow-xl'
+const tileEyebrow = 'text-gold-300 text-sm font-semibold uppercase tracking-wider mb-2'
+const barVessels: VesselType[] = ['spirit', 'liqueur', 'wine', 'spirit', 'dash', 'can']
 
 // Round down to nearest 10
 function roundDownToTen(n: number): number {
@@ -109,8 +118,14 @@ export const metadata: Metadata = {
 }
 
 export default async function FieldManualHome() {
-  // Fetch live counts from Sanity
-  const counts = await client.fetch<{ cocktails: number; ingredients: number; equipment: number }>(fieldManualCountsQuery, {}, { next: { revalidate: 3600 } })
+  // Live counts and the two tile pictures, from Sanity
+  const hub = await client.fetch<{
+    cocktails: number
+    ingredients: number
+    equipment: number
+    cocktailImage: string | null
+    equipmentImage: string | null
+  }>(fieldManualHubQuery, {}, { next: { revalidate: 3600 } })
 
   return (
     <main>
@@ -156,19 +171,19 @@ export default async function FieldManualHome() {
           <div className="grid grid-cols-3 divide-x divide-gold-500/30">
             <div className="text-center px-4">
               <div className="text-3xl sm:text-4xl font-serif font-bold text-gold-300">
-                {roundDownToTen(counts.cocktails)}+
+                {roundDownToTen(hub.cocktails)}+
               </div>
               <div className="text-parchment-300 text-sm sm:text-base mt-1">Cocktail Recipes</div>
             </div>
             <div className="text-center px-4">
               <div className="text-3xl sm:text-4xl font-serif font-bold text-gold-300">
-                {roundDownToTen(counts.ingredients)}+
+                {roundDownToTen(hub.ingredients)}+
               </div>
               <div className="text-parchment-300 text-sm sm:text-base mt-1">Ingredients</div>
             </div>
             <div className="text-center px-4">
               <div className="text-3xl sm:text-4xl font-serif font-bold text-gold-300">
-                {roundDownToTen(counts.equipment)}+
+                {roundDownToTen(hub.equipment)}+
               </div>
               <div className="text-parchment-300 text-sm sm:text-base mt-1">Equipment Guides</div>
             </div>
@@ -234,140 +249,94 @@ export default async function FieldManualHome() {
       </div>
       </section>
 
-      {/* Navigation Cards: back to dark. */}
+      {/* Navigation tiles: back to dark. Cocktails is the large tile because
+          it is where most readers are going. */}
       <section className="band-dark py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollRow
           ariaLabel="Field Manual sections"
-          cols="md:grid-cols-2"
+          cols="md:grid-cols-3 md:[&>li:first-child]:col-span-2 md:[&>li:first-child]:row-span-2 md:[&>li:last-child]:col-span-3"
           items={[
-          
+
           /* Cocktails Section */
           <ScrollReveal key="cocktails" delay={0} className="h-full">
-          <Link href="/field-manual/cocktails/" className="group block h-full">
-            <div className="bg-linear-to-br from-parchment-200/10 to-parchment-400/5 backdrop-blur-sm rounded-xl p-8 border border-gold-500/20 hover:border-gold-400/40 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl relative overflow-hidden h-full flex flex-col">
-              {/* Parchment texture */}
-              <div className="absolute inset-0 bg-linear-to-br from-amber-100/5 to-amber-200/10 opacity-50"></div>
-              
-              <div className="relative z-10">
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-serif font-bold text-white mb-2">Cocktails</h3>
-                  <div className="text-gold-300 text-sm font-semibold uppercase tracking-wider mb-4">
-                    Recipes That Work
-                  </div>
-                </div>
-
-                <p className="text-parchment-300 text-center mb-6 leading-relaxed">
-                  Classic cocktails, modern twists, and everything in between. Each recipe tested, measured properly, and written so you can actually make it at home.
-                </p>
-
-                <div className="space-y-2 text-sm text-center">
-                  <div className="text-parchment-300">
-                    • Clear measurements & methods
-                  </div>
-                  <div className="text-parchment-300">
-                    • Difficulty ratings
-                  </div>
-                  <div className="text-parchment-300">
-                    • Variations for what you have
-                  </div>
-                </div>
+          <Link href="/field-manual/cocktails/" className={`${tile} flex-col`}>
+            {hub.cocktailImage && (
+              <div className="relative aspect-[1184/864] overflow-hidden">
+                <Image
+                  src={hub.cocktailImage}
+                  alt=""
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 80vw, 740px"
+                />
               </div>
+            )}
+            <div className="p-6 sm:p-8">
+              <div className={tileEyebrow}>Recipes That Work</div>
+              <h3 className="text-2xl md:text-3xl font-serif font-bold text-white mb-3 group-hover:text-gold-300 transition-colors">Cocktails</h3>
+              <p className="text-parchment-300 leading-relaxed">
+                Classic cocktails, modern twists, and everything in between. Each recipe tested, measured properly, and written so you can actually make it at home.
+              </p>
             </div>
           </Link>
           </ScrollReveal>,
 
           /* Ingredients Section */
           <ScrollReveal key="ingredients" delay={1} className="h-full">
-          <Link href="/field-manual/ingredients/" className="group block h-full">
-            <div className="bg-linear-to-br from-parchment-200/10 to-parchment-400/5 backdrop-blur-sm rounded-xl p-8 border border-gold-500/20 hover:border-gold-400/40 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl relative overflow-hidden h-full flex flex-col">
-              {/* Parchment texture */}
-              <div className="absolute inset-0 bg-linear-to-br from-amber-100/5 to-amber-200/10 opacity-50"></div>
-              
-              <div className="relative z-10">
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-serif font-bold text-white mb-2">Ingredients</h3>
-                  <div className="text-gold-300 text-sm font-semibold uppercase tracking-wider mb-4">
-                    What Goes In
-                  </div>
-                </div>
-
-                <p className="text-parchment-300 text-center mb-6 leading-relaxed">
-                  Spirits, mixers, bitters, syrups, and garnishes explained. What they are, when to use them, and what to buy at different price points.
-                </p>
-
-                <div className="space-y-2 text-sm text-center">
-                  <div className="text-parchment-300">
-                    • Budget & premium options
-                  </div>
-                  <div className="text-parchment-300">
-                    • Substitutions that work
-                  </div>
-                  <div className="text-parchment-300">
-                    • Storage & shelf life
-                  </div>
-                </div>
-              </div>
+          <Link href="/field-manual/ingredients/" className={`${tile} flex-col`}>
+            <div className="p-6">
+              <div className={tileEyebrow}>What Goes In</div>
+              <h3 className="text-2xl font-serif font-bold text-white mb-3 group-hover:text-gold-300 transition-colors">Ingredients</h3>
+              <p className="text-parchment-300 text-sm leading-relaxed">
+                Spirits, mixers, bitters, syrups, and garnishes explained. What they are and when to use them.
+              </p>
+            </div>
+            <div className="order-first flex h-44 flex-col items-center justify-center border-b border-gold-500/20 md:h-auto md:min-h-28 md:flex-1 bg-gold-500/10 bg-[url('/images/topography-ink.svg')] bg-cover px-2 text-center">
+              <span className="font-serif text-3xl font-bold text-jerry-green-800">{roundDownToTen(hub.ingredients)}+</span>
+              <span className="text-xs uppercase tracking-wider text-jerry-green-800">guides</span>
             </div>
           </Link>
           </ScrollReveal>,
 
           /* Equipment Section */
           <ScrollReveal key="equipment" delay={2} className="h-full">
-          <Link href="/field-manual/equipment/" className="group block h-full">
-            <div className="bg-linear-to-br from-parchment-200/10 to-parchment-400/5 backdrop-blur-sm rounded-xl p-8 border border-gold-500/20 hover:border-gold-400/40 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl relative overflow-hidden h-full flex flex-col">
-              {/* Parchment texture */}
-              <div className="absolute inset-0 bg-linear-to-br from-amber-100/5 to-amber-200/10 opacity-50"></div>
-              
-              <div className="relative z-10">
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-serif font-bold text-white mb-2">Equipment</h3>
-                  <div className="text-gold-300 text-sm font-semibold uppercase tracking-wider mb-4">
-                    Tools of the Trade
-                  </div>
-                </div>
-
-                <p className="text-parchment-300 text-center mb-6 leading-relaxed">
-                  What you actually need vs what's nice to have. Honest equipment reviews, what to look for, and where you can save money without sacrificing results.
-                </p>
-
-                <div className="space-y-2 text-sm text-center">
-                  <div className="text-parchment-300">
-                    • Essential starter kit
-                  </div>
-                  <div className="text-parchment-300">
-                    • Upgrade recommendations
-                  </div>
-                  <div className="text-parchment-300">
-                    • Glassware guide
-                  </div>
-                </div>
-              </div>
+          <Link href="/field-manual/equipment/" className={`${tile} flex-col`}>
+            <div className="p-6">
+              <div className={tileEyebrow}>Tools of the Trade</div>
+              <h3 className="text-2xl font-serif font-bold text-white mb-3 group-hover:text-gold-300 transition-colors">Equipment</h3>
+              <p className="text-parchment-300 text-sm leading-relaxed">
+                What you actually need vs what&apos;s nice to have, what to look for, and where you can save money without sacrificing results.
+              </p>
             </div>
+            {hub.equipmentImage && (
+              <div className="relative order-first h-44 md:h-auto md:min-h-28 md:flex-1">
+                <Image
+                  src={hub.equipmentImage}
+                  alt=""
+                  fill
+                  className="object-contain p-2 mix-blend-multiply"
+                  sizes="(max-width: 768px) 80vw, 340px"
+                />
+              </div>
+            )}
           </Link>
           </ScrollReveal>,
 
           /* What's in my bar Section */
           <ScrollReveal key="whats-in-my-bar" delay={3} className="h-full">
-          <Link href="/field-manual/whats-in-my-bar/" className="group block h-full">
-            <div className="bg-linear-to-br from-parchment-200/10 to-parchment-400/5 backdrop-blur-sm rounded-xl p-8 border border-gold-500/20 hover:border-gold-400/40 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl relative overflow-hidden h-full flex flex-col">
-              <div className="absolute inset-0 bg-linear-to-br from-amber-100/5 to-amber-200/10 opacity-50"></div>
-              <div className="relative z-10">
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-serif font-bold text-white mb-2">What&apos;s in my bar</h3>
-                  <div className="text-gold-300 text-sm font-semibold uppercase tracking-wider mb-4">
-                    Pour What You Have
-                  </div>
-                </div>
-                <p className="text-parchment-300 text-center mb-6 leading-relaxed">
-                  Mark the bottles you own and see which cocktails you can make now, and which you are one bottle away from.
-                </p>
-                <div className="space-y-2 text-sm text-center">
-                  <div className="text-parchment-300">• Stock your backbar</div>
-                  <div className="text-parchment-300">• Live "you can make" results</div>
-                  <div className="text-parchment-300">• Saved between visits</div>
-                </div>
-              </div>
+          <Link href="/field-manual/whats-in-my-bar/" className={`${tile} flex-col md:flex-row md:items-center`}>
+            <div className="flex-1 p-6 sm:p-8">
+              <div className={tileEyebrow}>Pour What You Have</div>
+              <h3 className="text-2xl font-serif font-bold text-white mb-3 group-hover:text-gold-300 transition-colors">What&apos;s in my bar</h3>
+              <p className="text-parchment-300 text-sm leading-relaxed">
+                Mark the bottles you own and see which cocktails you can make now, and which you are one bottle away from.
+              </p>
+            </div>
+            <div aria-hidden="true" className="flex items-end justify-center gap-3 px-8 pb-6 md:pb-0">
+              {barVessels.map((vessel, i) => (
+                <BottleSilhouette key={i} vessel={vessel} lit={i % 2 === 0} />
+              ))}
             </div>
           </Link>
           </ScrollReveal>,
