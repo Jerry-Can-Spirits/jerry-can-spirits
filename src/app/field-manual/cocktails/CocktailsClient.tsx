@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useState, useEffect, ViewTransition } from 'react'
+import { Fragment, useState, useEffect, useSyncExternalStore, ViewTransition } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -90,6 +90,18 @@ const tagLabels: Record<string, string> = {
 // Pagination settings
 const ITEMS_PER_PAGE = 16
 
+// On a phone the full list is one swipe row per family, and a row stops at
+// this many cards with a "See all" card after them. Sours alone is over a
+// hundred drinks, which is no row to swipe through (Dan, 10 Dec 2026).
+const ROW_CAP = 8
+
+const PHONE_QUERY = '(max-width: 767px)'
+const subscribePhone = (onChange: () => void) => {
+  const mq = window.matchMedia(PHONE_QUERY)
+  mq.addEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
+}
+
 /** A facet page that exists for a filter value, passed down from the server. */
 export interface FacetLink {
   label: string
@@ -131,6 +143,9 @@ export default function CocktailsClient({
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [visibleCount, setVisibleCount] = useState<number>(ITEMS_PER_PAGE)
   const [sortBy, setSortBy] = useState<string>('default')
+  // The phone list and the grid are both in the page and CSS shows one. Only
+  // the one on show may name its pictures for the shared transition.
+  const isPhone = useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE_QUERY).matches, () => false)
 
   // A card remembers itself when pressed, so "Browse All Cocktails" on the
   // drink's page can bring the reader back to it (BackToCocktailsLink).
@@ -445,6 +460,60 @@ export default function CocktailsClient({
   ]
 
   // Named once: the heading over the grid and the row's own label.
+  // The phone groups by family only while nothing else is ordering the list.
+  const grouped = selectedFamily === 'all' && sortBy === 'default' && searchQuery.trim() === ''
+  const knownFamilies = new Set(families.map((family) => family.value))
+  const familyRows = families
+    .slice(1)
+    .map((family) => ({
+      ...family,
+      items: sortedCocktails.filter(
+        (c) => (c.family && knownFamilies.has(c.family) ? c.family : 'other') === family.value,
+      ),
+    }))
+    .filter((row) => row.items.length > 0)
+
+  const showFamily = (family: string) => {
+    handleFamilyChange(family)
+    document.getElementById('all-cocktails')?.scrollIntoView({ block: 'start' })
+  }
+
+  const phoneCard = (cocktail: SanityCocktail, where: 'row' | 'list') => (
+    <Link
+      href={`/field-manual/cocktails/${cocktail.slug.current}/`}
+      data-cocktail-card={`${where}:${cocktail.slug.current}`}
+      onClick={() => rememberCard(cocktail.slug.current, `${where}:${cocktail.slug.current}`)}
+      className="group block h-full bg-linear-to-br from-parchment-200/10 to-parchment-400/5 rounded-xl border border-gold-500/20 overflow-hidden"
+    >
+      {cocktail.image ? (
+        <ViewTransition name={isPhone && !cocktail.featured ? `cocktail-${cocktail.slug.current}` : 'auto'} share="morph" default="none">
+          <div className="relative aspect-4/3 bg-jerry-green-800/20">
+            <Image
+              src={cocktail.image}
+              alt={cocktail.imageAlt || cocktail.name}
+              fill
+              className="object-cover"
+              sizes="45vw"
+            />
+          </div>
+        </ViewTransition>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="flex aspect-4/3 items-center justify-center border-b border-gold-500/20 bg-gold-500/10 bg-[url('/images/topography-ink.svg')] bg-cover px-2"
+        >
+          <span className="text-center font-serif text-xs uppercase tracking-[0.2em] text-jerry-green-800">
+            {families.find((family) => family.value === cocktail.family)?.label ?? 'Cocktail'}
+          </span>
+        </div>
+      )}
+      <div className="space-y-1 p-3">
+        <p className="font-serif text-base font-bold leading-snug text-white">{cocktail.name}</p>
+        <p className="text-xs text-parchment-300">{getDifficultyLabel(cocktail.difficulty)}</p>
+      </div>
+    </Link>
+  )
+
   const listHeading = selectedFamily === 'all' && selectedSpirit === 'all'
     ? 'All Cocktails'
     : selectedFamily !== 'all'
@@ -621,7 +690,7 @@ export default function CocktailsClient({
             {/* Results count and Sort */}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="text-parchment-300 text-sm">
-                Showing <span className="text-gold-300 font-semibold">{Math.min(visibleCount, sortedCocktails.length)}</span> of <span className="text-gold-300 font-semibold">{sortedCocktails.length}</span> {sortedCocktails.length === 1 ? 'cocktail' : 'cocktails'}
+                <span className={grouped ? 'hidden md:inline' : ''}>Showing <span className="text-gold-300 font-semibold">{Math.min(visibleCount, sortedCocktails.length)}</span> of </span><span className="text-gold-300 font-semibold">{sortedCocktails.length}</span> {sortedCocktails.length === 1 ? 'cocktail' : 'cocktails'}
               </div>
 
               {/* Sort Options */}
@@ -761,7 +830,7 @@ export default function CocktailsClient({
       )}
 
       {/* All Cocktails Grid */}
-      <section className="band-dark py-12">
+      <section id="all-cocktails" className="band-dark py-12 scroll-mt-24">
        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-serif font-bold text-white mb-6">
           {listHeading}
@@ -786,6 +855,58 @@ export default function CocktailsClient({
             </button>
           </div>
         ) : (
+          <>
+          <div className="md:hidden">
+            {grouped ? (
+              <div className="space-y-8">
+                {familyRows.map((row) => (
+                  <section key={row.value} aria-labelledby={`family-row-${row.value}`}>
+                    <div className="mb-3 flex items-baseline justify-between gap-3">
+                      <h3 id={`family-row-${row.value}`} className="font-serif text-xl font-bold text-white">
+                        {row.label}
+                      </h3>
+                      {row.items.length > ROW_CAP ? (
+                        <button
+                          type="button"
+                          onClick={() => showFamily(row.value)}
+                          className="text-sm font-semibold text-gold-300 underline decoration-dotted underline-offset-4"
+                        >
+                          See all {row.items.length}
+                        </button>
+                      ) : (
+                        <span className="text-sm text-parchment-300">{row.items.length}</span>
+                      )}
+                    </div>
+                    <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6">
+                      {row.items.slice(0, ROW_CAP).map((cocktail) => (
+                        <li key={cocktail._id} className="w-[42vw] shrink-0 snap-start sm:w-[30vw]">
+                          {phoneCard(cocktail, 'row')}
+                        </li>
+                      ))}
+                      {row.items.length > ROW_CAP && (
+                        <li className="w-[42vw] shrink-0 snap-start sm:w-[30vw]">
+                          <button
+                            type="button"
+                            onClick={() => showFamily(row.value)}
+                            className="flex h-full w-full items-center justify-center rounded-xl border border-gold-500/40 bg-linear-to-r from-gold-500/20 to-gold-600/20 p-4 text-center text-sm font-semibold text-gold-300"
+                          >
+                            See all {row.items.length} {row.label}
+                          </button>
+                        </li>
+                      )}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            ) : (
+              <ul className="grid grid-cols-2 gap-3">
+                {visibleCocktails.map((cocktail) => (
+                  <li key={cocktail._id}>{phoneCard(cocktail, 'list')}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div className="hidden md:block">
           <ScrollRow
             ariaLabel={listHeading}
             cols="md:grid-cols-2 lg:grid-cols-4"
@@ -799,7 +920,7 @@ export default function CocktailsClient({
               >
                 {/* Image */}
                 {cocktail.image ? (
-                  <ViewTransition name={cocktail.featured ? 'auto' : `cocktail-${cocktail.slug.current}`} share="morph" default="none">
+                  <ViewTransition name={cocktail.featured || isPhone ? 'auto' : `cocktail-${cocktail.slug.current}`} share="morph" default="none">
                   <div className="relative aspect-4/3 bg-jerry-green-800/20">
                     <Image
                       src={cocktail.image}
@@ -880,11 +1001,13 @@ export default function CocktailsClient({
               </ScrollReveal>
             ))}
           />
+          </div>
+          </>
         )}
 
         {/* Show More Button */}
         {hasMoreCocktails && sortedCocktails.length > 0 && (
-          <div className="mt-10 text-center">
+          <div className={`mt-10 text-center ${grouped ? 'hidden md:block' : ''}`}>
             <button
               onClick={handleShowMore}
               className="inline-flex items-center gap-2 px-8 py-4 bg-linear-to-r from-gold-500/20 to-gold-600/20 border border-gold-500/40 text-gold-300 rounded-xl hover:from-gold-500/30 hover:to-gold-600/30 hover:border-gold-400/60 transition-all duration-300 font-semibold"
