@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { client } from '@/sanity/lib/client'
 import { cocktailBySlugQuery, cocktailsSitemapQuery } from '@/sanity/queries'
 import BackToTop from '@/components/BackToTop'
+import BackToCocktailsLink from '@/components/BackToCocktailsLink'
 import StructuredData from '@/components/StructuredData'
 import CocktailRecipeDisplay from '@/components/CocktailRecipeDisplay'
 import CocktailVideo from '@/components/CocktailVideo'
@@ -423,15 +424,15 @@ export default async function CocktailPage({ params }: PageProps) {
         {/* Back to Collection Button + Share */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <Link
-              href="/field-manual/cocktails/"
+            <BackToCocktailsLink
+              slug={slug}
               className="inline-flex items-center gap-2 px-6 py-3 bg-jerry-green-800/40 border border-gold-500/20 text-gold-300 rounded-lg hover:bg-jerry-green-800/60 hover:border-gold-400/40 transition-all duration-300"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
               Browse All Cocktails
-            </Link>
+            </BackToCocktailsLink>
 
             <ShareButton
               title={`${cocktail.name} Recipe | Jerry Can Spirits`}
