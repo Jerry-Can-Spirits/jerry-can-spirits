@@ -76,3 +76,27 @@ export function searchStaticPages(tokens: string[]): SearchResult[] {
     return tokens.every(token => text.includes(token))
   })
 }
+
+// How well a result's title answers the query: 0 is the thing itself.
+function titleTier(title: string, query: string, tokens: string[]): number {
+  const words = title.toLowerCase().trim().split(/[^a-z0-9]+/).filter(Boolean)
+  const t = words.join(' ')
+  if (t === query) return 0
+  if (t.startsWith(`${query} `)) return 1
+  if (` ${t} `.includes(` ${query} `)) return 2
+  if (tokens.every((token) => t.includes(token))) return 3
+  return 4
+}
+
+// Results arrive grouped by source: pages, products, cocktails, equipment,
+// ingredients, guides. A result named for the query belongs above one that
+// only mentions it, whichever group it came from. Within a tier the incoming
+// order stands, so each source's own ranking is kept.
+export function rankByTitle(results: SearchResult[], query: string): SearchResult[] {
+  const tokens = query.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)
+  const q = tokens.join(' ')
+  return results
+    .map((result, index) => ({ result, index, tier: titleTier(result.title, q, tokens) }))
+    .sort((a, b) => a.tier - b.tier || a.index - b.index)
+    .map(({ result }) => result)
+}

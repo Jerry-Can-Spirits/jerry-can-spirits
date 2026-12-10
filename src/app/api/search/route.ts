@@ -3,7 +3,7 @@ import { getCloudflareContext } from '@opennextjs/cloudflare'
 import { isRateLimited } from '@/lib/kv'
 import { getProducts } from '@/lib/shopify'
 import { client } from '@/sanity/lib/client'
-import { searchStaticPages, type SearchResult } from '@/lib/search-content'
+import { rankByTitle, searchStaticPages, type SearchResult } from '@/lib/search-content'
 import { matchClause } from '@/lib/search-fields'
 
 const SEARCH_RATE_LIMIT = 20
@@ -58,7 +58,15 @@ interface SanityGuide {
 //
 // The projections are unchanged: only the filter widened, so each result still
 // carries exactly the fields the UI renders.
-const cocktailsSearchQuery = `*[_type == "cocktail" && (${matchClause('cocktail')})] | order(_createdAt desc) [0...10] {
+// Each type returns its ten best matches, not its ten newest. The match is
+// made across the whole document, so ordering by date put a drink that only
+// mentions the word ahead of the drink named for it, and with more than ten
+// matches could drop the named drink altogether (Dan searched "zombie" and
+// found the Zombie seventh, 10 Dec 2026).
+const relevance = (titleField: string) =>
+  `score(boost(lower(${titleField}) == $exact, 20), boost(${titleField} match $searchTerm, 8), boost(description match $searchTerm, 2)) | order(_score desc, _createdAt desc)`
+
+const cocktailsSearchQuery = `*[_type == "cocktail" && (${matchClause('cocktail')})] | ${relevance('name')} [0...10] {
   _id,
   name,
   slug,
@@ -67,7 +75,7 @@ const cocktailsSearchQuery = `*[_type == "cocktail" && (${matchClause('cocktail'
   "image": image.asset->url
 }`
 
-const equipmentSearchQuery = `*[_type == "equipment" && (${matchClause('equipment')})] | order(_createdAt desc) [0...10] {
+const equipmentSearchQuery = `*[_type == "equipment" && (${matchClause('equipment')})] | ${relevance('name')} [0...10] {
   _id,
   name,
   slug,
@@ -77,7 +85,7 @@ const equipmentSearchQuery = `*[_type == "equipment" && (${matchClause('equipmen
   "image": image.asset->url
 }`
 
-const ingredientsSearchQuery = `*[_type == "ingredient" && (${matchClause('ingredient')})] | order(_createdAt desc) [0...10] {
+const ingredientsSearchQuery = `*[_type == "ingredient" && (${matchClause('ingredient')})] | ${relevance('name')} [0...10] {
   _id,
   name,
   slug,
@@ -87,7 +95,7 @@ const ingredientsSearchQuery = `*[_type == "ingredient" && (${matchClause('ingre
   "image": image.asset->url
 }`
 
-const guidesSearchQuery = `*[_type == "guide" && (${matchClause('guide')})] | order(publishedAt desc) [0...10] {
+const guidesSearchQuery = `*[_type == "guide" && (${matchClause('guide')})] | ${relevance('title')} [0...10] {
   _id,
   title,
   slug,
@@ -155,7 +163,8 @@ export async function GET(request: NextRequest) {
     // Search Sanity cocktails
     try {
       const cocktails = await client.fetch(cocktailsSearchQuery, {
-        searchTerm: sanitySearchTerm
+        searchTerm: sanitySearchTerm,
+        exact: searchQuery,
       })
 
       const cocktailMatches = cocktails.map((cocktail: SanityCocktail) => ({
@@ -174,7 +183,8 @@ export async function GET(request: NextRequest) {
     // Search Sanity equipment
     try {
       const equipment = await client.fetch(equipmentSearchQuery, {
-        searchTerm: sanitySearchTerm
+        searchTerm: sanitySearchTerm,
+        exact: searchQuery,
       })
 
       const equipmentMatches = equipment.map((item: SanityEquipment) => ({
@@ -193,7 +203,8 @@ export async function GET(request: NextRequest) {
     // Search Sanity ingredients
     try {
       const ingredients = await client.fetch(ingredientsSearchQuery, {
-        searchTerm: sanitySearchTerm
+        searchTerm: sanitySearchTerm,
+        exact: searchQuery,
       })
 
       const ingredientMatches = ingredients.map((item: SanityIngredient) => ({
@@ -212,7 +223,8 @@ export async function GET(request: NextRequest) {
     // Search Sanity guides
     try {
       const guides = await client.fetch(guidesSearchQuery, {
-        searchTerm: sanitySearchTerm
+        searchTerm: sanitySearchTerm,
+        exact: searchQuery,
       })
 
       const guideMatches = guides.map((item: SanityGuide) => ({
@@ -231,7 +243,7 @@ export async function GET(request: NextRequest) {
     // Limit total results and return. Cache identical queries briefly in
     // the user's browser to absorb the inevitable double-search spam.
     return NextResponse.json(
-      { results: results.slice(0, 12) },
+      { results: rankByTitle(results, searchQuery).slice(0, 12) },
       { headers: { 'Cache-Control': 'private, max-age=30' } }
     )
   } catch (error) {
