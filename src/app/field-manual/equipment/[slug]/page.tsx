@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { PortableTextBlock } from 'next-sanity'
 import Link from 'next/link'
 import Image from 'next/image'
+import ZoomableImage from '@/components/ZoomableImage'
 import { notFound } from 'next/navigation'
 import { client } from '@/sanity/lib/client'
 import { equipmentBySlugQuery, equipmentSitemapQuery } from '@/sanity/queries'
@@ -376,6 +377,7 @@ export default async function EquipmentDetailPage({ params }: { params: Promise<
                 <div className="order-1 bg-linear-to-br from-parchment-200/10 to-parchment-400/5 backdrop-blur-sm rounded-xl p-8 border border-gold-500/20">
                   {equipment.image && (
                     <figure>
+                      <ZoomableImage url={urlFor(equipment.image).url()} alt={equipment.image?.alt} title={equipment.name} credit={equipment.image.credit}>
                       <div className="relative aspect-4/3 bg-jerry-green-800/20 rounded-lg overflow-hidden">
                         <Image
                           src={urlFor(equipment.image).url()}
@@ -386,6 +388,7 @@ export default async function EquipmentDetailPage({ params }: { params: Promise<
                           priority
                         />
                       </div>
+                      </ZoomableImage>
                       <ImageCredit credit={equipment.image.credit} />
                     </figure>
                   )}

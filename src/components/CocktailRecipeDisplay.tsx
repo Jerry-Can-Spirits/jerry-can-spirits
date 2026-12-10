@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import ZoomableImage from '@/components/ZoomableImage'
 import Link from 'next/link'
 import type { PortableTextBlock } from 'next-sanity'
 import { recipeSourceLine } from '@/lib/recipe-source'
@@ -220,6 +221,7 @@ export default function CocktailRecipeDisplay({ cocktail }: Props) {
         <div className="relative z-10">
           {cocktail?.image && (
             <figure className="mb-6">
+              <ZoomableImage url={cocktail.image} alt={cocktail.imageAlt} title={cocktail.name} credit={cocktail.imageCredit}>
               <Image
                 src={cocktail.image}
                 alt={cocktail.imageAlt || `${cocktail.name} cocktail recipe - Jerry Can Spirits`}
@@ -229,6 +231,7 @@ export default function CocktailRecipeDisplay({ cocktail }: Props) {
                 sizes="(max-width: 768px) 100vw, 800px"
                 priority
               />
+              </ZoomableImage>
               <ImageCredit credit={cocktail.imageCredit} />
             </figure>
           )}

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { PortableTextBlock } from 'next-sanity'
 import Link from 'next/link'
 import Image from 'next/image'
+import ZoomableImage from '@/components/ZoomableImage'
 import { notFound } from 'next/navigation'
 import { client } from '@/sanity/lib/client'
 import { guideBySlugQuery, adjacentGuidesQuery, guidesSitemapQuery } from '@/sanity/queries'
@@ -250,6 +251,7 @@ export default async function GuidePage({ params }: PageProps) {
         <header className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
           {guide.heroImage && (
             <figure className="mb-8">
+              <ZoomableImage url={guide.heroImage} alt={guide.heroImageAlt} title={guide.title} credit={guide.heroImageCredit} className="block w-full rounded-xl">
               <div className="relative aspect-video sm:aspect-2/1 lg:aspect-21/9 rounded-xl overflow-hidden">
                 <Image
                   src={guide.heroImage}
@@ -261,6 +263,7 @@ export default async function GuidePage({ params }: PageProps) {
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-jerry-green-900/80 via-jerry-green-900/20 to-transparent" />
               </div>
+              </ZoomableImage>
               <ImageCredit credit={guide.heroImageCredit} />
             </figure>
           )}
