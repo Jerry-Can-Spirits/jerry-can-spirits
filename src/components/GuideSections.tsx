@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import type { PortableTextBlock } from 'next-sanity'
 import Image from 'next/image'
+import ZoomableImage from '@/components/ZoomableImage'
 import GuidePortableText from './GuidePortableText'
 import ImageCredit from './ImageCredit'
 
@@ -81,6 +82,7 @@ export default function GuideSections({ sections, initialVisibleCount = 4 }: Gui
           </h2>
           {section.image?.url && (
             <figure className="mb-6">
+              <ZoomableImage url={section.image.url} alt={section.image.alt} title={section.heading} credit={section.image.credit} className="inline-block max-w-full rounded-xl">
               <Image
                 src={section.image.url}
                 alt={section.image.alt || section.heading}
@@ -90,6 +92,7 @@ export default function GuideSections({ sections, initialVisibleCount = 4 }: Gui
                 sizes="(max-width: 896px) 100vw, 896px"
                 loading="lazy"
               />
+              </ZoomableImage>
               <ImageCredit credit={section.image.credit} />
             </figure>
           )}

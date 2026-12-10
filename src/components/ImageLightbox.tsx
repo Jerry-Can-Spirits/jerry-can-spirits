@@ -7,6 +7,8 @@ import { Dialog, DialogPanel } from '@headlessui/react'
 export interface LightboxImage {
   url: string
   altText: string | null
+  /** Shown under the enlarged image, where the picture carries one. */
+  credit?: string | null
 }
 
 interface ImageLightboxProps {
@@ -264,6 +266,11 @@ function Viewer({ images, startIndex, onClose, productTitle }: Omit<ImageLightbo
         {zoomed ? 'Drag to look around. Tap to zoom out.' : 'Tap or pinch to zoom in.'}
         {many ? ` ${index + 1} of ${images.length}.` : ''}
       </p>
+      {image.credit && (
+        <p className="absolute bottom-8 left-1/2 z-20 max-w-full -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 text-center text-xs text-[#f5efe0]">
+          {image.credit}
+        </p>
+      )}
     </DialogPanel>
   )
 }
