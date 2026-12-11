@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import SectionHeading from '@/components/SectionHeading'
 import { baseOpenGraph } from '@/lib/og'
@@ -63,6 +65,60 @@ export default function Careers() {
                   However, if you think you could contribute something, we'd like to hear from you.
                 </p>
               </div>
+            </section>
+
+            <section className="bg-jerry-green-800/40 backdrop-blur-sm rounded-lg p-6 border border-gold-500/20">
+              <h2 className="text-2xl font-serif font-bold text-white mb-4 pb-2 border-b border-gold-500/20">
+                Armed Forces Community Recruitment Statement
+              </h2>
+              <p className="text-white mb-4 leading-relaxed">
+                No member of the Armed Forces community will be unfairly disadvantaged in our recruitment and selection. That community includes serving personnel, Reservists, veterans, Service leavers, Service spouses and partners, and Cadet Force Adult Volunteers.
+              </p>
+              <p className="text-white mb-6 leading-relaxed">
+                We go further. We actively recruit from the Armed Forces community. The company is veteran founded, and the directors know first-hand what service builds.
+              </p>
+              <div className="grid grid-cols-2 gap-3 max-w-md mb-4">
+                <Link
+                  href="/armed-forces-covenant/"
+                  className="flex h-20 items-center justify-center rounded-lg bg-white px-3 transition-shadow hover:shadow-lg"
+                  aria-label="Armed Forces Covenant signatory"
+                >
+                  <Image src="/images/AFC_POSITIVE_RGB.png" alt="Armed Forces Covenant signatory" width={150} height={100} className="h-14 w-auto object-contain" loading="lazy" />
+                </Link>
+                <Link
+                  href="/armed-forces-covenant/"
+                  className="flex h-20 items-center justify-center rounded-lg bg-white px-3 transition-shadow hover:shadow-lg"
+                  aria-label="Defence Employer Recognition Scheme Bronze Award"
+                >
+                  <Image src="/images/ERS_Bronze_Banner.webp" alt="Defence Employer Recognition Scheme Bronze Award" width={300} height={100} className="h-14 w-auto object-contain" loading="lazy" />
+                </Link>
+              </div>
+              <p className="text-white mb-6 leading-relaxed">
+                We signed the Armed Forces Covenant in September 2025 and hold the Defence Employer Recognition Scheme Bronze award.{' '}
+                <Link href="/armed-forces-covenant/" className="text-gold-300 hover:text-gold-200 underline">Read our Covenant pledge</Link>.
+              </p>
+              <div className="bg-gold-900/20 backdrop-blur-sm rounded-lg p-6 border border-gold-500/30 mb-6">
+                <h3 className="text-lg font-semibold text-gold-300 mb-3">What It Means in Practice</h3>
+                <ul className="list-disc list-inside text-white space-y-2">
+                  <li>Any veteran or Reservist who meets the essential criteria for a role is guaranteed an interview.</li>
+                  <li>Every application form asks whether the applicant is a veteran or a Reservist, so the guarantee can be applied.</li>
+                  <li>Military experience is treated as relevant experience. We assess CVs on transferable skills, not on civilian job titles alone.</li>
+                  <li>Career gaps or non-linear histories that come from Service life, including a partner&apos;s postings, are never marked down.</li>
+                  <li>Reserve service or Cadet Force Adult Volunteer commitments declared at application are welcomed. They have no negative bearing on selection.</li>
+                  <li>
+                    Our{' '}
+                    <Link href="/about/team/danny-hughes/" className="text-gold-300 hover:text-gold-200 underline">Armed Forces Champion</Link>{' '}
+                    can advise on any recruitment and may sit on an interview panel.
+                  </li>
+                </ul>
+              </div>
+              <h3 className="text-lg font-semibold text-gold-300 mb-3">Where We Advertise</h3>
+              <p className="text-white mb-4 leading-relaxed">
+                Every role we recruit for is registered and advertised with the Career Transition Partnership, advertised on Forces Families Jobs, and carries the Armed Forces Covenant and Employer Recognition Scheme marks on the advert and on this page.
+              </p>
+              <p className="text-parchment-300 leading-relaxed">
+                Questions go to our Armed Forces Champion, Danny Hughes, or to any director.
+              </p>
             </section>
 
             <section className="bg-jerry-green-800/40 backdrop-blur-sm rounded-lg p-6 border border-gold-500/20">
