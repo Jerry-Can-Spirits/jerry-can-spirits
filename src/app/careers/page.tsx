@@ -100,8 +100,8 @@ export default function Careers() {
               <div className="bg-gold-900/20 backdrop-blur-sm rounded-lg p-6 border border-gold-500/30 mb-6">
                 <h3 className="text-lg font-semibold text-gold-300 mb-3">What It Means in Practice</h3>
                 <ul className="list-disc list-inside text-white space-y-2">
-                  <li>Any veteran or Reservist who meets the essential criteria for a role is guaranteed an interview.</li>
-                  <li>Every application form asks whether the applicant is a veteran or a Reservist, so the guarantee can be applied.</li>
+                  <li>Any serving member of the Armed Forces, Reservist, veteran, or Service spouse or partner who meets the essential criteria for a role is guaranteed an interview.</li>
+                  <li>Every application form asks whether the applicant is serving, a Reservist, a veteran, or a Service spouse or partner, so the guarantee can be applied.</li>
                   <li>Military experience is treated as relevant experience. We assess CVs on transferable skills, not on civilian job titles alone.</li>
                   <li>Career gaps or non-linear histories that come from Service life, including a partner&apos;s postings, are never marked down.</li>
                   <li>Reserve service or Cadet Force Adult Volunteer commitments declared at application are welcomed. They have no negative bearing on selection.</li>
@@ -162,7 +162,7 @@ export default function Careers() {
                 <div className="bg-jerry-green-800/40 backdrop-blur-sm rounded-lg p-4 border border-gold-500/20">
                   <h3 className="text-lg font-semibold text-gold-300 mb-2">Product Development</h3>
                   <p className="text-white text-sm">
-                    Master blenders and product developers to create new expressions.
+                    Spirits product developers to create new expressions.
                   </p>
                 </div>
                 <div className="bg-jerry-green-800/40 backdrop-blur-sm rounded-lg p-4 border border-gold-500/20">
