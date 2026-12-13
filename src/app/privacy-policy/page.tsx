@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 }
 
 export default function PrivacyPolicy() {
-  const lastUpdated = new Date('2026-11-16').toLocaleDateString('en-GB', {
+  const lastUpdated = new Date('2026-12-13').toLocaleDateString('en-GB', {
     year: 'numeric',
     month: 'long',
     day: 'numeric'
@@ -78,6 +78,8 @@ export default function PrivacyPolicy() {
                   2. Data Controller
                 </h2>
                 <p className="text-gold-300 font-semibold mb-2">Jerry Can Spirits Ltd</p>
+                  <p className="text-gold-300 font-semibold mb-2">Company number 16618770, registered in England and Wales</p>
+                  <p className="text-gold-300 font-semibold mb-2">Registered office: 167-169 Great Portland Street, London, W1W 5PF</p>
                 <p className="text-white mb-2">
                   Email: <a href="mailto:support@jerrycanspirits.co.uk" className="text-gold-300 hover:text-gold-200 underline">support@jerrycanspirits.co.uk</a>
                 </p>
@@ -147,7 +149,7 @@ export default function PrivacyPolicy() {
                   <strong className="text-gold-300">Retention.</strong> Photo identification and premises licence copies are deleted from our systems 30 days after submission. Application details and verification records are retained for the life of the trade account and for six years after closure, in line with HMRC record-keeping requirements.
                 </p>
                 <p className="text-white mb-4 leading-relaxed">
-                  <strong className="text-gold-300">Recipients.</strong> This data is accessible only to Jerry Can Spirits directors. It is stored in Cloudflare R2 (United Kingdom and European Union regions) and Cloudflare D1.
+                  <strong className="text-gold-300">Recipients.</strong> This data is accessible only to Jerry Can Spirits directors. It is stored in Cloudflare R2 (United Kingdom and European Union regions) and Cloudflare D1, and a record of each application is kept in our Microsoft 365 account. To verify a business we look up its company number at Companies House and its postcode with postcodes.io.
                 </p>
                 <p className="text-white leading-relaxed">
                   <strong className="text-gold-300">Your rights.</strong> You can request access, correction, or deletion of your data by emailing <a href="mailto:hello@jerrycanspirits.co.uk" className="text-gold-300 underline hover:text-gold-200">hello@jerrycanspirits.co.uk</a>. Deletion requests for active trade accounts will close the account.
@@ -229,8 +231,8 @@ export default function PrivacyPolicy() {
                 </h3>
                 <ul className="list-disc list-inside text-white space-y-2 mb-6">
                   <li><strong className="text-gold-300">Necessary Cookies:</strong> Essential for website functionality and age verification (no consent required)</li>
-                  <li><strong className="text-gold-300">Analytics Cookies:</strong> Google Analytics and Google Ads for usage statistics and conversion tracking (requires consent)</li>
-                  <li><strong className="text-gold-300">Marketing Cookies:</strong> Meta Pixel, Klaviyo, and Metricool for advertising, email marketing, and content analytics (requires consent)</li>
+                  <li><strong className="text-gold-300">Analytics Cookies:</strong> Google Analytics, Ahrefs Analytics, Metricool and Mapbox for usage statistics and maps (requires consent)</li>
+                  <li><strong className="text-gold-300">Marketing Cookies:</strong> Meta Pixel, Google Ads, Klaviyo and the Google customer reviews badge for advertising, conversion tracking and email marketing (requires consent)</li>
                   <li><strong className="text-gold-300">Third-Party Cookies:</strong> Trustpilot for customer reviews (requires consent), Cookiebot for consent management</li>
                 </ul>
 
@@ -257,8 +259,12 @@ export default function PrivacyPolicy() {
                   <li><strong className="text-gold-300">Resend:</strong> Transactional email delivery for trade application notifications (United States, with EU sending region) &mdash; Standard Contractual Clauses</li>
                   <li><strong className="text-gold-300">Sanity:</strong> Headless CMS hosting Field Manual content (United States with EU regions) &mdash; Standard Contractual Clauses</li>
                   <li><strong className="text-gold-300">Google Analytics / Google Ads:</strong> Website analytics and conversion tracking (USA) &mdash; UK-US Data Bridge and Google Ads Data Processing Terms</li>
-                  <li><strong className="text-gold-300">Meta (Facebook) Pixel and Conversions API:</strong> Advertising and conversion tracking (USA) &mdash; UK-US Data Bridge and Standard Contractual Clauses</li>
+                  <li><strong className="text-gold-300">Meta (Facebook) Pixel and Conversions API:</strong> Advertising and conversion tracking (USA) &mdash; UK-US Data Bridge and Standard Contractual Clauses. If you have accepted marketing cookies and then sign up or send us a message, a hashed copy of your email address is sent to Meta so it can match the visit to an account. It is never sent unhashed</li>
                   <li><strong className="text-gold-300">Metricool:</strong> Social media and content analytics (Spain/EU) &mdash; GDPR-compliant</li>
+                  <li><strong className="text-gold-300">Ahrefs Analytics:</strong> Website analytics, loaded only with your consent to analytics cookies</li>
+                  <li><strong className="text-gold-300">YouTube (Google):</strong> Videos on Field Manual pages. Nothing loads from YouTube until you press play, and it then plays from YouTube&apos;s privacy-enhanced player</li>
+                  <li><strong className="text-gold-300">Ecologi:</strong> The impact badge is an image loaded from Ecologi, which receives your IP address as any web server does</li>
+                  <li><strong className="text-gold-300">Microsoft 365:</strong> Email, and the record of trade account applications</li>
                   <li><strong className="text-gold-300">Mapbox:</strong> Map rendering for the Expedition Log (USA) &mdash; Standard Contractual Clauses</li>
                   <li><strong className="text-gold-300">Cloudflare:</strong> Website hosting, CDN, R2 file storage, D1 database, Turnstile bot protection (United Kingdom and European Union edge regions for our services) &mdash; GDPR-compliant with Data Processing Addendum</li>
                   <li><strong className="text-gold-300">Trustpilot:</strong> Customer review platform (Denmark/USA) &mdash; Standard Contractual Clauses</li>
@@ -411,6 +417,12 @@ export default function PrivacyPolicy() {
                   </ul>
                 </div>
 
+                <p className="text-white mt-4 mb-4">
+                  If you are unhappy with how we have handled your personal data, tell us first at{' '}
+                  <a href="mailto:compliance@jerrycanspirits.co.uk" className="text-gold-300 hover:text-gold-200 underline">compliance@jerrycanspirits.co.uk</a>.
+                  We will acknowledge your complaint within 30 days and reply without undue delay.
+                </p>
+
                 <h3 className="text-xl font-serif font-semibold text-white mt-6 mb-3">
                   13.2 Supervisory Authority
                 </h3>
@@ -429,7 +441,7 @@ export default function PrivacyPolicy() {
             <div className="mt-12 p-8 bg-jerry-green-800/40 backdrop-blur-sm rounded-xl border border-gold-500/20 text-center">
               <p className="text-parchment-300 text-sm">
                 <strong className="text-gold-300">
-                  This privacy policy was last updated on {lastUpdated} and is compliant with GDPR, UK GDPR, and applicable data protection laws.
+                  This privacy policy was last updated on {lastUpdated}.
                 </strong>
               </p>
             </div>
