@@ -112,7 +112,7 @@ export default async function ClothingPage() {
 
   // Success state - products loaded from Shopify
   return (
-    <main>
+    <div>
       <ViewItemListTracker listId="clothing" listName="Expedition Gear" currency={currency} items={trackerItems} />
       <StructuredData data={breadcrumbSchema} id="clothing-breadcrumb-schema" />
       <script
@@ -262,6 +262,6 @@ export default async function ClothingPage() {
         </div>
        </div>
       </section>
-    </main>
+    </div>
   )
 }

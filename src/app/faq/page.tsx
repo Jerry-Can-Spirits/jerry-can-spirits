@@ -140,7 +140,7 @@ export default function FAQPage() {
   return (
     <>
       <StructuredData data={faqSchema} />
-      <main>
+      <div>
         {/* The one page the band rollout missed (Jade, 25 Sep 2026: the
             questions looked a different green). Header on dark, the questions
             on light, the contact panel on dark, like every other page. */}
@@ -189,7 +189,7 @@ export default function FAQPage() {
           </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   )
 }

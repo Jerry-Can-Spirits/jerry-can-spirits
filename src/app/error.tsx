@@ -22,7 +22,7 @@ export default function Error({
   }, [error])
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-6 py-20 bg-jerry-green-900">
+    <div className="min-h-screen flex items-center justify-center px-6 py-20 bg-jerry-green-900">
       <div className="max-w-md w-full text-center">
         <p className="text-gold-300 text-sm font-semibold uppercase tracking-widest mb-4">
           Off Course
@@ -49,6 +49,6 @@ export default function Error({
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

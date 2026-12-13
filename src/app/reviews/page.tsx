@@ -46,7 +46,7 @@ export default async function ReviewsPage() {
   ])
 
   return (
-    <main className="text-parchment-100">
+    <div className="text-parchment-100">
       {/* Google seller-rating badge (consent-gated, injected by Google) */}
       <GoogleReviewBadge />
       <script
@@ -217,6 +217,6 @@ export default async function ReviewsPage() {
         </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -124,7 +124,7 @@ export default function EquipmentClient({ equipment }: EquipmentClientProps) {
 
   if (equipment.length === 0) {
     return (
-      <main className="min-h-screen py-20">
+      <div className="min-h-screen py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-3xl font-serif font-bold text-white mb-4">Coming Soon</h1>
@@ -139,12 +139,12 @@ export default function EquipmentClient({ equipment }: EquipmentClientProps) {
             </Link>
           </div>
         </div>
-      </main>
+      </div>
     )
   }
 
   return (
-    <main>
+    <div>
       {/* Filters Section. Continues the hero's dark band; the essentials row
           below is the page's light band and the category grids return to
           dark, so a long listing has somewhere to mark progress against. */}
@@ -370,6 +370,6 @@ export default function EquipmentClient({ equipment }: EquipmentClientProps) {
 
       {/* Back to Top Button */}
       <BackToTop />
-    </main>
+    </div>
   )
 }

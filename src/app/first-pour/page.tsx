@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function FirstPourPage() {
   return (
-    <main>
+    <div>
       {/* Hero, with the cover and the signup form. The form reports its
           errors in text-red-400, so it stays on the dark ground. */}
       <section className="band-dark pt-20 pb-16">
@@ -126,6 +126,6 @@ export default function FirstPourPage() {
           </ScrollReveal>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

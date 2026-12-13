@@ -109,7 +109,7 @@ export default async function BottleDetailPage({ params }: PageProps) {
   const pageUrl = `https://jerrycanspirits.co.uk/batch/${batchNumber}/${bottleId}/`
 
   return (
-    <main>
+    <div>
       {/* The certificate's status badge is amber for an ageing batch, which
           has no light-band token, so the certificate stays on dark. */}
       <section className="band-dark pt-20 pb-16">
@@ -181,6 +181,6 @@ export default async function BottleDetailPage({ params }: PageProps) {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

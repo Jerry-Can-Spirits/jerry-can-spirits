@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 
 export default function Ethos() {
   return (
-    <main>
+    <div>
       {/* Hero Section - Compass & Copper */}
       <section className="band-dark pt-20 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -465,6 +465,6 @@ export default function Ethos() {
 
       {/* Back to Top Button */}
       <BackToTop />
-    </main>
+    </div>
   )
 }

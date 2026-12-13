@@ -408,7 +408,7 @@ export default async function CocktailPage({ params }: PageProps) {
     <>
       <StructuredData data={recipeSchema} />
       {faqSchema && <StructuredData data={faqSchema} id="cocktail-faq-schema" />}
-      <main>
+      <div>
        <section className="band-dark pt-20 pb-12">
         {/* Breadcrumb */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
@@ -707,7 +707,7 @@ export default async function CocktailPage({ params }: PageProps) {
 
         {/* Back to Top Button */}
         <BackToTop />
-      </main>
+      </div>
     </>
   )
 }

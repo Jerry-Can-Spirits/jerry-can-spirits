@@ -45,7 +45,7 @@ export default function ArmedForcesCovenant() {
   const lastUpdated = '16 September 2025'
 
   return (
-    <main>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(articleSchema) }}
@@ -323,6 +323,6 @@ export default function ArmedForcesCovenant() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

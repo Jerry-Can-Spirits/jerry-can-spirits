@@ -70,7 +70,7 @@ export default async function BarwarePage() {
 
   if (products.length === 0) {
     return (
-      <main className="min-h-screen py-20">
+      <div className="min-h-screen py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center space-y-6">
             <h1 className="text-4xl sm:text-5xl font-serif font-bold text-white mb-6">Bar Accessories</h1>
@@ -80,7 +80,7 @@ export default async function BarwarePage() {
             </Link>
           </div>
         </div>
-      </main>
+      </div>
     )
   }
 
@@ -127,7 +127,7 @@ export default async function BarwarePage() {
   const currency = products[0]?.priceRange.minVariantPrice.currencyCode ?? 'GBP'
 
   return (
-    <main>
+    <div>
       <ViewItemListTracker listId="barware" listName="Barware" currency={currency} items={trackerItems} />
       <StructuredData data={breadcrumbSchema} id="barware-breadcrumb-schema" />
       <StructuredData data={itemListSchema} id="barware-itemlist-schema" />
@@ -318,6 +318,6 @@ export default async function BarwarePage() {
         </div>
        </div>
       </section>
-    </main>
+    </div>
   )
 }

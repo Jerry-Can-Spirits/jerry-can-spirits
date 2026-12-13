@@ -110,7 +110,7 @@ export default async function SpiritsPage() {
   // Empty state
   if (products.length === 0) {
     return (
-      <main className="min-h-screen py-20">
+      <div className="min-h-screen py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center space-y-6">
             <div className="inline-block px-4 py-2 bg-jerry-green-800/60 backdrop-blur-sm rounded-full border border-gold-500/30 mb-6">
@@ -135,7 +135,7 @@ export default async function SpiritsPage() {
             </Link>
           </div>
         </div>
-      </main>
+      </div>
     )
   }
 
@@ -184,7 +184,7 @@ export default async function SpiritsPage() {
   const currency = products[0]?.priceRange.minVariantPrice.currencyCode ?? 'GBP'
 
   return (
-    <main>
+    <div>
       <ViewItemListTracker listId="spirits" listName="Spirits" currency={currency} items={trackerItems} />
       <StructuredData data={breadcrumbSchema} id="spirits-breadcrumb-schema" />
       <StructuredData data={itemListSchema} id="spirits-itemlist-schema" />
@@ -420,6 +420,6 @@ export default async function SpiritsPage() {
         </div>
        </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -59,7 +59,7 @@ export default function Contact() {
   }, [])
 
   return (
-    <main>
+    <div>
       <section className="band-dark pt-20 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: 'Contact' }]} className="mb-8" />
@@ -180,6 +180,6 @@ export default function Contact() {
           </div>
         </section>
       )}
-    </main>
+    </div>
   )
 }

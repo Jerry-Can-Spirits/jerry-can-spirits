@@ -35,7 +35,7 @@ export default async function ExpeditionLogPage() {
   }
   const headline = bottleMapHeadline(CURRENT_BATCH_ID.replace('batch-', 'Batch '), bottleMap)
   return (
-    <main>
+    <div>
       <section className="band-dark pt-20 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -70,6 +70,6 @@ export default async function ExpeditionLogPage() {
           )}
         </div>
       </section>
-    </main>
+    </div>
   )
 }

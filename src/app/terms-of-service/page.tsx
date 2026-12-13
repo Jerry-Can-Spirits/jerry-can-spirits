@@ -45,7 +45,7 @@ export default function TermsOfService() {
   return (
     <>
       <StructuredData data={webPageSchema} id="terms-of-service-webpage-schema" />
-      <main>
+      <div>
         {/* Header */}
         <section className="band-dark pt-20 pb-12">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -486,7 +486,7 @@ export default function TermsOfService() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   )
 }

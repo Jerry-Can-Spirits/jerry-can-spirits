@@ -39,7 +39,7 @@ export default async function ReferralLandingPage({
   }
 
   return (
-    <main>
+    <div>
       <section className="band-dark pt-20 pb-16">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -87,7 +87,7 @@ export default async function ReferralLandingPage({
           </p>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
 

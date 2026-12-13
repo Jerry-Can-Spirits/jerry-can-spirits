@@ -55,7 +55,7 @@ const stockistSchema = featuredStockists.map((stockist) => ({
 
 export default function StockistsPage() {
   return (
-    <main>
+    <div>
       <StructuredData data={stockistSchema} />
 
       {/* Header */}
@@ -158,6 +158,6 @@ export default function StockistsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

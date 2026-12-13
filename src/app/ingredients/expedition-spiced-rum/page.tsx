@@ -122,7 +122,7 @@ const articleSchema = {
 
 export default function ExpeditionSpicedRumIngredients() {
   return (
-    <main>
+    <div>
       <StructuredData data={faqSchema} id="ingredients-faq-schema" />
       <script
         type="application/ld+json"
@@ -408,6 +408,6 @@ export default function ExpeditionSpicedRumIngredients() {
       </section>
 
       <BackToTop />
-    </main>
+    </div>
   )
 }

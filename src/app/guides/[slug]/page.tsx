@@ -235,7 +235,7 @@ export default async function GuidePage({ params }: PageProps) {
       <StructuredData data={articleSchema} id="article-schema" />
       {faqSchema && <StructuredData data={faqSchema} id="faq-schema" />}
 
-      <main>
+      <div>
        <section className="band-dark pt-20 pb-12">
         {/* Breadcrumb */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
@@ -627,7 +627,7 @@ export default async function GuidePage({ params }: PageProps) {
        </section>
 
         <BackToTop />
-      </main>
+      </div>
     </>
   )
 }

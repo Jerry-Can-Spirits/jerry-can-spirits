@@ -83,7 +83,7 @@ export default function GuidesClient({ guides }: GuidesClientProps) {
 
   if (guides.length === 0) {
     return (
-      <main className="min-h-screen py-20">
+      <div className="min-h-screen py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-3xl font-serif font-bold text-white mb-4">Coming Soon</h1>
@@ -98,12 +98,12 @@ export default function GuidesClient({ guides }: GuidesClientProps) {
             </Link>
           </div>
         </div>
-      </main>
+      </div>
     )
   }
 
   return (
-    <main>
+    <div>
       {/* Hero (with the page <h1>) is rendered server-side in page.tsx so it
           appears in the static HTML; only the interactive filters/grid live
           in this client component. */}
@@ -357,6 +357,6 @@ export default function GuidesClient({ guides }: GuidesClientProps) {
       </section>
 
       <BackToTop />
-    </main>
+    </div>
   )
 }

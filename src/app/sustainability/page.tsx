@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 
 export default function Sustainability() {
   return (
-    <main>
+    <div>
       {/* Hero Section */}
       <section className="band-dark pt-20 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
@@ -213,6 +213,6 @@ export default function Sustainability() {
       </section>
 
       <BackToTop />
-    </main>
+    </div>
   )
 }

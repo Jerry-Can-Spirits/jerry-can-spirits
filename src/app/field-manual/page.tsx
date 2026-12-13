@@ -135,7 +135,7 @@ export default async function FieldManualHome() {
   }>(fieldManualHubQuery, {}, { next: { revalidate: 3600 } })
 
   return (
-    <main>
+    <div>
       {/* Hero Section. Breadcrumbs, title, image and the stats strip share
           the page's first dark band; the strip overlaps the image's foot. */}
       <section className="band-dark pt-20 pb-12">
@@ -512,6 +512,6 @@ export default async function FieldManualHome() {
         />
       </div>
       </section>
-    </main>
+    </div>
   )
 }

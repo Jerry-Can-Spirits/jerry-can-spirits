@@ -311,7 +311,7 @@ export default async function IngredientDetailPage({ params }: { params: Promise
   ].filter((item): item is Extract<typeof item, { question: string }> => Boolean(item))
 
   return (
-    <main>
+    <div>
       <StructuredData data={articleSchema} />
       {faqSchema && <StructuredData data={faqSchema} id="ingredient-faq-schema" />}
       <section className="band-dark pt-20 pb-12">
@@ -708,6 +708,6 @@ export default async function IngredientDetailPage({ params }: { params: Promise
 
       {/* Back to Top Button */}
       <BackToTop />
-    </main>
+    </div>
   )
 }

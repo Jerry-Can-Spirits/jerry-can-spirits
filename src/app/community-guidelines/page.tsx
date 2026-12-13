@@ -43,7 +43,7 @@ export default function CommunityGuidelines() {
   return (
     <>
       <StructuredData data={webPageSchema} id="community-guidelines-webpage-schema" />
-      <main>
+      <div>
         <section className="band-dark pt-20 pb-12">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeading as="h1" eyebrow="Legal">
@@ -169,7 +169,7 @@ export default function CommunityGuidelines() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   )
 }

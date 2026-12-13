@@ -105,7 +105,7 @@ export default async function BatchDetailPage({ params }: PageProps) {
   const pageUrl = `https://jerrycanspirits.co.uk/batch/${batchNumber}/`
 
   return (
-    <main>
+    <div>
       {/* The passport on dark: the status pill's amber, emerald and red have
           no light-band tokens, and the bottle lookup's field is a green panel
           inside a green panel, which only reads on the dark ground. */}
@@ -237,6 +237,6 @@ export default async function BatchDetailPage({ params }: PageProps) {
           </section>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

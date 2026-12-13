@@ -150,7 +150,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
   const results = query ? await runSearch(query) : []
 
   return (
-    <main>
+    <div>
       {query && <SearchResultsTracker query={query} resultCount={results.length} />}
       <section className="band-dark pt-20 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -259,6 +259,6 @@ export default async function SearchPage({ searchParams }: PageProps) {
           )}
         </div>
       </section>
-    </main>
+    </div>
   )
 }

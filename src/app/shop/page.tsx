@@ -97,7 +97,7 @@ export default function ShopPage() {
   }
 
   return (
-    <main>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }}
@@ -153,6 +153,6 @@ export default function ShopPage() {
         </ul>
        </div>
       </section>
-    </main>
+    </div>
   )
 }

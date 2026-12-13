@@ -82,7 +82,7 @@ export default function ShippingReturns() {
   }
 
   return (
-    <main>
+    <div>
       <StructuredData data={faqSchema} id="shipping-faq-schema" />
 
       {/* Header */}
@@ -366,6 +366,6 @@ export default function ShippingReturns() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -158,7 +158,7 @@ export default async function EventsPage() {
   const ticketed = upcoming.filter(ev => ev.ticketed && ev.ticketUrl)
 
   return (
-    <main className="min-h-screen py-20">
+    <div className="min-h-screen py-20">
       {ticketed.map(ev => (
         <StructuredData key={ev._id} id={`event-${ev._id}`} data={eventSchema(ev)} />
       ))}
@@ -190,6 +190,6 @@ export default async function EventsPage() {
           </section>
         )}
       </div>
-    </main>
+    </div>
   )
 }
