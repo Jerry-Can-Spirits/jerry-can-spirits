@@ -183,7 +183,7 @@ export default async function CollectionPage({
 
   if (products.length === 0) {
     return (
-      <main className="min-h-screen py-20">
+      <div className="min-h-screen py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center space-y-6">
             <div className="mb-8">
@@ -199,7 +199,7 @@ export default async function CollectionPage({
             </Link>
           </div>
         </div>
-      </main>
+      </div>
     )
   }
 
@@ -212,7 +212,7 @@ export default async function CollectionPage({
   const currency = products[0]?.priceRange.minVariantPrice.currencyCode ?? 'GBP'
 
   return (
-    <main>
+    <div>
       <ViewItemListTracker listId={collection} listName={h1} currency={currency} items={trackerItems} />
       <script
         type="application/ld+json"
@@ -466,6 +466,6 @@ export default async function CollectionPage({
         </div>
        </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -108,7 +108,7 @@ export const metadata: Metadata = {
 
 export default function OurStory() {
   return (
-    <main>
+    <div>
       <StructuredData data={articleSchema} id="story-article-schema" />
 
       {/* Hero Section */}
@@ -740,6 +740,6 @@ export default function OurStory() {
 
       {/* Back to Top Button */}
       <BackToTop />
-    </main>
+    </div>
   )
 }

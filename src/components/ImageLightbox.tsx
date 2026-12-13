@@ -64,7 +64,7 @@ function zoomAt(v: View, p: Point, scale: number, w: number, h: number): View {
 // closed. The browser never sees a page gesture while this is open.
 export default function ImageLightbox({ images, startIndex, open, onClose, productTitle }: ImageLightboxProps) {
   return (
-    <Dialog open={open} onClose={onClose} className="relative z-[100]">
+    <Dialog open={open} onClose={onClose} aria-label={`${productTitle} images`} className="relative z-[100]">
       <div className="fixed inset-0 bg-jerry-green-900/95 backdrop-blur-sm" aria-hidden="true" />
       <div className="fixed inset-0 flex items-center justify-center p-3 sm:p-6 touch-none">
         {/* Keyed so the index and zoom reset every time the lightbox opens. */}

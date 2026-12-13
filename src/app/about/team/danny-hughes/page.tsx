@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 
 export default function DannyHughesPage() {
   return (
-    <main>
+    <div>
       <StructuredData data={personSchema} id="danny-hughes-person-schema" />
 
       {/* Who he is: header, photo slot, quick facts and the bio. */}
@@ -117,6 +117,6 @@ export default function DannyHughesPage() {
       </section>
 
       <TeamMeetRow current="danny-hughes" />
-    </main>
+    </div>
   )
 }

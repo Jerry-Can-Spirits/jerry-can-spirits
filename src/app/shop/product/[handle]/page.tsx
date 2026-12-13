@@ -570,7 +570,7 @@ export default async function ProductPage({
   }
 
   return (
-    <main>
+    <div>
       {/* Hoisted into <head> by React. See generateMetadata for why og:type
           cannot be set through the Metadata API for a value outside Next's
           OpenGraph union. */}
@@ -1082,6 +1082,6 @@ export default async function ProductPage({
           />
         ) : null
       })()}
-    </main>
+    </div>
   )
 }

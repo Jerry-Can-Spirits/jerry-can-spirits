@@ -82,7 +82,7 @@ export default function Complaints() {
   }
 
   return (
-    <main>
+    <div>
       {/* Page Hero */}
       <section className="band-dark pt-20 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -352,6 +352,6 @@ export default function Complaints() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

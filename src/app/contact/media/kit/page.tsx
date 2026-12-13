@@ -42,7 +42,7 @@ export default function MediaKitPage() {
         }
       `}</style>
 
-      <main className="min-h-screen bg-parchment-50 print:bg-white">
+      <div className="min-h-screen bg-parchment-50 print:bg-white">
         {/* Screen-only back link and print button */}
         <div data-hide-print className="max-w-4xl mx-auto px-6 pt-8 pb-4 flex items-center justify-between">
           <a
@@ -267,7 +267,7 @@ export default function MediaKitPage() {
             </div>
           </section>
         </div>
-      </main>
+      </div>
     </>
   )
 }

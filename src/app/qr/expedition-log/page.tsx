@@ -26,7 +26,7 @@ export default async function QrExpeditionLogPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#1a2e1a] px-4 py-5">
+    <div className="min-h-screen bg-[#1a2e1a] px-4 py-5">
       <div className="max-w-md mx-auto text-center">
         {headline && (
           <p className="text-gold-400 text-xs font-bold mb-2 tracking-wide">{headline}</p>
@@ -43,6 +43,6 @@ export default async function QrExpeditionLogPage() {
           See the map
         </a>
       </div>
-    </main>
+    </div>
   )
 }

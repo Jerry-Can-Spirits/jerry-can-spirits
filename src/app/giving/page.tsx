@@ -41,7 +41,7 @@ export default async function GivingPage() {
   }]
 
   return (
-    <main>
+    <div>
       {/* 1. Header */}
       <section className="band-dark pt-20 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -107,6 +107,6 @@ export default async function GivingPage() {
           </div>
         </section>
       )}
-    </main>
+    </div>
   )
 }

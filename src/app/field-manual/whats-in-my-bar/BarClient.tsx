@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Dialog, DialogPanel } from '@headlessui/react'
 import type { BarData, BarIngredient, ShelfId } from '@/lib/bar/types'
 import { match } from '@/lib/bar/match-engine'
 import { foldedTo } from '@/lib/bar/config'
@@ -228,8 +229,10 @@ export default function BarClient({ data }: { data: BarData }) {
       </div>
 
       {picker && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 p-4 pt-24" onClick={() => setPicker(null)}>
-          <div className="w-full max-w-md rounded-xl border border-gold-500/30 bg-jerry-green-900 p-4" onClick={(e) => e.stopPropagation()}>
+        <Dialog open onClose={() => setPicker(null)} aria-label="Add an ingredient" className="relative z-50">
+          <div className="fixed inset-0 bg-black/60" aria-hidden="true" />
+          <div className="fixed inset-0 flex items-start justify-center p-4 pt-24">
+          <DialogPanel className="w-full max-w-md rounded-xl border border-gold-500/30 bg-jerry-green-900 p-4">
             <label htmlFor="bar-add-search" className="sr-only">Search ingredients</label>
             <input
               id="bar-add-search"
@@ -254,8 +257,16 @@ export default function BarClient({ data }: { data: BarData }) {
               ))}
               {pickerMatches.length === 0 && <li className="px-2 py-3 text-sm text-parchment-400/60">No matches.</li>}
             </ul>
+            <button
+              type="button"
+              onClick={() => setPicker(null)}
+              className="mt-3 w-full rounded-md border border-white/15 px-3 py-2 text-sm text-parchment-200 hover:bg-white/5"
+            >
+              Close
+            </button>
+          </DialogPanel>
           </div>
-        </div>
+        </Dialog>
       )}
     </div>
   )

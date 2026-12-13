@@ -90,7 +90,7 @@ export default async function CocktailFacetPage({
   }
 
   return (
-    <main>
+    <div>
       {/* ItemList only when the page is indexable: describing a page to a
           crawler that has been told not to index it is a mixed signal. */}
       {indexable && <StructuredData data={itemListSchema} id="facet-itemlist" />}
@@ -266,6 +266,6 @@ export default async function CocktailFacetPage({
       </section>
 
       <BackToTop />
-    </main>
+    </div>
   )
 }

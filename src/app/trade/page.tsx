@@ -43,7 +43,7 @@ const tradeSchema = {
 export default function TradePage() {
 
   return (
-    <main>
+    <div>
       <StructuredData data={tradeSchema} id="trade-page-schema" />
 
       {/* ── Section 1: Hero, with the numbers a bar manager asks for first ── */}
@@ -229,6 +229,6 @@ export default function TradePage() {
         </div>
       </section>
 
-    </main>
+    </div>
   )
 }

@@ -44,7 +44,7 @@ export default function Accessibility() {
   return (
     <>
       <StructuredData data={webPageSchema} id="accessibility-webpage-schema" />
-      <main>
+      <div>
         {/* Header */}
         <section className="band-dark pt-20 pb-12">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -333,7 +333,7 @@ export default function Accessibility() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   )
 }

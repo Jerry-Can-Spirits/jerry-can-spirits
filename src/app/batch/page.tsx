@@ -48,7 +48,7 @@ export default async function BatchIndexPage() {
   }
 
   return (
-    <main>
+    <div>
       <StructuredData data={itemListSchema} id="batch-list-schema" />
 
       {/* One band. The batch cards carry the amber, emerald and red status
@@ -89,6 +89,6 @@ export default async function BatchIndexPage() {
           )}
         </div>
       </section>
-    </main>
+    </div>
   )
 }

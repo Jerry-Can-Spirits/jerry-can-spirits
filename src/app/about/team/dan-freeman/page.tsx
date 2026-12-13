@@ -151,7 +151,7 @@ const askDan: { group: string; items: FAQAccordionItem[] }[] = [
 
 export default function DanFreemanPage() {
   return (
-    <main>
+    <div>
       <StructuredData data={personSchema} id="dan-freeman-person-schema" />
 
       {/* Who he is: header, photo, quick facts and where the story starts. */}
@@ -333,6 +333,6 @@ export default function DanFreemanPage() {
       </section>
 
       <TeamMeetRow current="dan-freeman" />
-    </main>
+    </div>
   )
 }

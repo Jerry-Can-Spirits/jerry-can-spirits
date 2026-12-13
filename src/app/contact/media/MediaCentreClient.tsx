@@ -171,7 +171,7 @@ Based in the UK, Jerry Can Spirits® is a small operation run by two mates who c
   const socialResponsibilityStatement = `Jerry Can Spirits commits 5% of profits to Combat Stress, a registered charity in England and Wales (206002) and Scotland (SC038828). This isn't marketing. It's who we are.`
 
   return (
-    <main>
+    <div>
       {/* Page Hero. The quick links and the brand section share its band. */}
       <section className="band-dark pt-20 pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1239,6 +1239,6 @@ Based in the UK, Jerry Can Spirits® is a small operation run by two mates who c
           </section>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

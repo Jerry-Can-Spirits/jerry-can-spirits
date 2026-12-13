@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function Careers() {
   return (
-    <main>
+    <div>
       {/* Header */}
       <section className="band-dark pt-20 pb-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -242,6 +242,6 @@ export default function Careers() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -8,7 +8,7 @@ import { useRouter } from 'next/navigation'
 export default function ShopError() {
   const router = useRouter()
   return (
-    <main className="min-h-screen py-20">
+    <div className="min-h-screen py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center space-y-6">
           <h1 className="text-4xl sm:text-5xl font-serif font-bold text-white">
@@ -25,6 +25,6 @@ export default function ShopError() {
           </button>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

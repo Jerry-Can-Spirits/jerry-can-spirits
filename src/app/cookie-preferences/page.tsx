@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function CookiePreferencesPage() {
   return (
-    <main>
+    <div>
       <section className="band-dark pt-20 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
@@ -70,6 +70,6 @@ export default function CookiePreferencesPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

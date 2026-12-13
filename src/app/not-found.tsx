@@ -47,7 +47,7 @@ const suggestedPages = [
 
 export default function NotFound() {
   return (
-    <main>
+    <div>
       {/* Hero */}
       <section className="band-dark pt-20 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -114,6 +114,6 @@ export default function NotFound() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

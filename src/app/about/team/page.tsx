@@ -174,7 +174,7 @@ function TeamCard({ member }: { member: TeamMember }) {
 
 export default function TeamPage() {
   return (
-    <main>
+    <div>
       {/* Header */}
       <section className="band-dark pt-20 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -229,6 +229,6 @@ export default function TeamPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

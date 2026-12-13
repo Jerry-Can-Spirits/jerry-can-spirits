@@ -84,7 +84,7 @@ const cardClass =
 
 export default function CorporateGiftsPage() {
   return (
-    <main>
+    <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }} />
 
       <section className="band-dark pt-20 pb-12">
@@ -160,6 +160,6 @@ export default function CorporateGiftsPage() {
           <FAQAccordion items={FAQS.map(({ question, answer }) => ({ question, answer }))} />
         </div>
       </section>
-    </main>
+    </div>
   )
 }
