@@ -158,11 +158,11 @@ export default function SecurityPolicy() {
                   <li>Act in good faith to avoid privacy violations, data destruction, or service disruption</li>
                 </ul>
 
-                <div className="bg-red-900/40 backdrop-blur-sm rounded-lg p-6 border border-red-600/30">
-                  <h3 className="text-xl font-serif font-semibold text-red-200 mb-3">
+                <div className="bg-red-900 rounded-lg p-6 border border-red-600/30">
+                  <h3 className="text-xl font-serif font-semibold text-[#fecaca] mb-3">
                     Please Do Not:
                   </h3>
-                  <ul className="list-disc list-inside text-red-100 space-y-2">
+                  <ul className="list-disc list-inside text-[#fee2e2] space-y-2">
                     <li>Access or modify data that does not belong to you</li>
                     <li>Perform actions that could harm our systems or users</li>
                     <li>Publicly disclose the vulnerability before we have had time to address it</li>

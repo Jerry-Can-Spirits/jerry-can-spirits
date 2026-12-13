@@ -49,7 +49,7 @@ export default function ProductSpecifications({
       </h2>
 
       {/* Specifications Grid */}
-      <div className="grid sm:grid-cols-2 gap-4">
+      <dl className="grid sm:grid-cols-2 gap-4">
           {ageStatement && (
             <div className="bg-jerry-green-800/40 rounded-lg p-4 border border-gold-500/10">
               <dt className="text-sm font-semibold text-gold-400 uppercase tracking-wide mb-1">
@@ -121,7 +121,7 @@ export default function ProductSpecifications({
               <dd className="text-parchment-100 font-medium whitespace-pre-line">{awards}</dd>
             </div>
           )}
-      </div>
+      </dl>
     </section>
   )
 }
