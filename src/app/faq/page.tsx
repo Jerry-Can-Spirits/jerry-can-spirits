@@ -4,6 +4,7 @@ import Link from 'next/link'
 import StructuredData from '@/components/StructuredData'
 import { baseOpenGraph, OG_IMAGE } from '@/lib/og'
 import { DELIVERY_PROMISE_SENTENCE } from '@/lib/delivery'
+import { FREE_SHIPPING_THRESHOLD_GBP, STANDARD_SHIPPING_LABEL } from '@/lib/pricing'
 import FAQAccordion from '@/components/FAQAccordion'
 import SectionHeading from '@/components/SectionHeading'
 import type { ReactNode } from 'react'
@@ -62,7 +63,7 @@ const faqs = [
   },
   {
     question: "What are your shipping costs?",
-    answer: "UK standard shipping is calculated at checkout based on your order. We offer free UK shipping on orders over a certain value - check our shop for current promotions."
+    answer: `Standard UK shipping costs ${STANDARD_SHIPPING_LABEL}. Orders over £${FREE_SHIPPING_THRESHOLD_GBP} ship free.`
   },
   {
     question: "How do you verify age for alcohol purchases?",

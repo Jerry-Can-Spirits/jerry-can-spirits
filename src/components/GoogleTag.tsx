@@ -24,10 +24,27 @@ export default function GoogleTag() {
   useEffect(() => {
     loadGoogleTag();
     window.addEventListener('CookiebotOnAccept', loadGoogleTag);
-    return () => window.removeEventListener('CookiebotOnAccept', loadGoogleTag);
+    window.addEventListener('CookiebotOnDecline', reloadIfConsentWithdrawn);
+    return () => {
+      window.removeEventListener('CookiebotOnAccept', loadGoogleTag);
+      window.removeEventListener('CookiebotOnDecline', reloadIfConsentWithdrawn);
+    };
   }, []);
 
   return null;
+}
+
+/**
+ * gtag.js cannot be unloaded once it is on the page. When consent is withdrawn
+ * for a tag already configured in this page view, reload so the page comes
+ * back with nothing loaded. After the reload nothing is configured, so this
+ * cannot loop.
+ */
+function reloadIfConsentWithdrawn(): void {
+  const consent = window.Cookiebot?.consent;
+  const withdrawn =
+    (configured.has(GA4_ID) && !consent?.statistics) || (configured.has(ADS_ID) && !consent?.marketing);
+  if (withdrawn) window.location.reload();
 }
 
 export function loadGoogleTag(): void {

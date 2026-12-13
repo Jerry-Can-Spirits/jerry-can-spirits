@@ -467,6 +467,8 @@ export default function CartDrawer() {
                       type="text"
                       id="discount-code"
                       name="discount-code"
+                      aria-invalid={discountError ? true : undefined}
+                      aria-describedby={discountError ? 'discount-code-error' : undefined}
                       value={discountCode}
                       onChange={(e) => setDiscountCode(e.target.value)}
                       placeholder="Discount code"
@@ -493,7 +495,7 @@ export default function CartDrawer() {
                   </div>
 
                   {discountError && (
-                    <p className="mt-2 text-sm text-red-400">{discountError}</p>
+                    <p id="discount-code-error" role="alert" className="mt-2 text-sm text-red-400">{discountError}</p>
                   )}
 
                   {/* Show applied discounts */}

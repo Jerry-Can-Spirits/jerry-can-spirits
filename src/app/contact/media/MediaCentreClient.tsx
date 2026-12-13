@@ -8,6 +8,7 @@ import ScrollReveal from '@/components/ScrollReveal'
 import ScrollRow from '@/components/ScrollRow'
 import SectionHeading from '@/components/SectionHeading'
 import { LOGO_DOWNLOADS, PRODUCT_PHOTOS } from '@/lib/media-assets'
+import PrivacyNote from '@/components/PrivacyNote'
 
 export default function MediaCentreClient({ rrp }: { rrp: string | null }) {
   const [formData, setFormData] = useState({
@@ -1128,6 +1129,7 @@ Based in the UK, Jerry Can Spirits® is a small operation run by two mates who c
                     )}
                   </button>
                 </div>
+                <PrivacyNote className="mt-4" />
               </form>
             </div>
           </section>

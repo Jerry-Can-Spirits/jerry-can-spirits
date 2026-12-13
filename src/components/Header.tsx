@@ -28,6 +28,7 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [showHeader, setShowHeader] = useState(true)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null)
   const [mobileOpenSections, setMobileOpenSections] = useState<string[]>([])
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false)
@@ -318,6 +319,7 @@ export default function Header() {
       </div>
 
       <header
+        onFocus={() => setShowHeader(true)}
         style={{ top: 'var(--announcement-height, 0px)' }}
         className={`fixed w-full z-50 transition-all duration-300 ease-out ${
           showHeader ? 'translate-y-0' : '-translate-y-full'
@@ -500,7 +502,7 @@ export default function Header() {
                   openCart()
                 }}
                 className="relative text-parchment-100 hover:text-parchment-50 p-3 transition-all duration-200 hover:scale-110"
-                aria-label="Open basket"
+                aria-label={itemCount > 0 ? `Open basket, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}` : 'Open basket'}
               >
                 <ShoppingCartIcon className="w-5 h-5" />
                 {itemCount > 0 && (
@@ -548,6 +550,7 @@ export default function Header() {
               {/* Mobile Menu Button */}
               <div className="md:hidden">
                 <button
+                  ref={mobileMenuButtonRef}
                   onClick={() => {
                     const opening = !isMobileMenuOpen
                     setIsMobileMenuOpen(opening)
@@ -556,6 +559,7 @@ export default function Header() {
                   className="text-parchment-100 hover:text-parchment-50 p-3 transition-all duration-200"
                   aria-label="Toggle menu"
                   aria-expanded={isMobileMenuOpen}
+                  aria-controls="mobile-menu"
                 >
                   {isMobileMenuOpen ? (
                     <XMarkIcon className="w-6 h-6" />
@@ -570,6 +574,15 @@ export default function Header() {
 
         {/* Mobile Menu */}
         <div
+          id="mobile-menu"
+          inert={!isMobileMenuOpen || undefined}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              setIsMobileMenuOpen(false)
+              setMobileOpenSections([])
+              mobileMenuButtonRef.current?.focus()
+            }
+          }}
           className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ${
             isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
           }`}

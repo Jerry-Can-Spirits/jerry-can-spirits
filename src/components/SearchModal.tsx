@@ -118,6 +118,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     type="text"
                     id="site-search"
                     name="site-search"
+                    aria-label="Search"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     onKeyDown={(e) => {
@@ -127,11 +128,11 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       }
                     }}
                     placeholder="Search products, guides, cocktails, equipment..."
-                    className="w-full pl-12 pr-12 py-4 bg-transparent text-parchment-50 text-lg placeholder:text-parchment-400 focus:outline-hidden"
+                    className="w-full pl-12 pr-12 py-4 bg-transparent text-parchment-50 text-lg placeholder:text-parchment-400 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-400"
                   />
                   <button
                     onClick={handleClose}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-parchment-300 hover:text-parchment-50 transition-colors"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-parchment-300 hover:text-parchment-50 transition-colors"
                     aria-label="Close search"
                   >
                     <XMarkIcon className="w-5 h-5" />
@@ -139,6 +140,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 </div>
 
                 {/* Results */}
+                <div role="status" className="sr-only">
+                  {isLoading ? 'Searching' : query && results.length > 0 ? `${results.length} results` : query ? 'No results' : ''}
+                </div>
                 <div className="max-h-[60vh] overflow-y-auto">
                   {isLoading ? (
                     <div className="p-8 text-center text-parchment-300">

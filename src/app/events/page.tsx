@@ -106,7 +106,7 @@ function eventSchema(ev: EventDoc) {
       },
     },
     organizer: ORG_REF,
-    ...(ev.ticketUrl ? { offers: { '@type': 'Offer', url: ev.ticketUrl, availability: 'https://schema.org/InStock' } } : {}),
+    ...(ev.ticketUrl ? { offers: { '@type': 'Offer', url: ev.ticketUrl } } : {}),
   }
 }
 

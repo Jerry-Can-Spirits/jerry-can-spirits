@@ -50,7 +50,7 @@ export default function TradeLoginPage() {
               id="pin"
               type="password"
               inputMode="numeric"
-              autoComplete="off"
+              autoComplete="current-password"
               autoFocus
               required
               value={pin}

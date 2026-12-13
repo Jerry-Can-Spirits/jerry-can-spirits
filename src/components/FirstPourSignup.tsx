@@ -96,7 +96,7 @@ export default function FirstPourSignup({ list = 'first-pour' }: { list?: Signup
 
   if (status === 'success') {
     return (
-      <div className="text-center py-6 animate-fade-in">
+      <div role="status" className="text-center py-6 animate-fade-in">
         <p className="text-white font-semibold text-lg mb-2">{copy.successTitle}</p>
         <p className="text-parchment-400 text-sm">{copy.successBody}</p>
       </div>

@@ -44,13 +44,13 @@ async function fetchAndStoreGoogle(env: RatingsEnv): Promise<void> {
     return
   }
   const data = await res.json() as { rating?: number; userRatingCount?: number }
-  if (data.rating == null) {
+  if (data.rating == null || !data.userRatingCount) {
     console.error('Google Places response unusable')
     return
   }
   await writeRating(env.SITE_OPS, 'google', {
     rating: Math.round(data.rating * 10) / 10,
-    count: data.userRatingCount ?? 0,
+    count: data.userRatingCount,
   })
 }
 

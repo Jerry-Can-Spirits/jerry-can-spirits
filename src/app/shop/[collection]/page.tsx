@@ -372,7 +372,6 @@ export default async function CollectionPage({
               ))}
             </blockquote>
             <figcaption className="mt-6 text-xs uppercase tracking-widest text-gold-300 font-semibold">
-              <span aria-hidden="true" className="text-gold-400 mr-2 tracking-widest">★★★★★</span>
               {category.testimonial.attribution}
             </figcaption>
           </figure>

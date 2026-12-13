@@ -44,6 +44,7 @@ export default function AgeGate({ onVerified }: AgeGateProps) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const enterButtonRef = useRef<HTMLButtonElement>(null)
   const rejectionButtonRef = useRef<HTMLButtonElement>(null)
+  const noButtonRef = useRef<HTMLButtonElement>(null)
 
   // Already decided before paint: verified visitor or listed crawler. Read the
   // window flag, not the <html> attribute — React has just stripped that while
@@ -152,7 +153,7 @@ export default function AgeGate({ onVerified }: AgeGateProps) {
       aria-labelledby="agegate-heading"
       aria-describedby="agegate-desc"
       tabIndex={-1}
-      className="age-gate fixed inset-0 z-9999 bg-jerry-green-900 overflow-hidden focus:outline-hidden"
+      className="age-gate fixed inset-0 z-9999 bg-jerry-green-900 overflow-y-auto focus:outline-hidden"
       style={{ height: '100vh', width: '100vw' }}
     >
       {/* Real Cartographic Background */}
@@ -234,6 +235,7 @@ export default function AgeGate({ onVerified }: AgeGateProps) {
               Yes, Enter
             </button>
             <button
+              ref={noButtonRef}
               onClick={() => handleAgeVerification(false)}
               className="border-2 border-jerry-green-600 hover:border-jerry-green-500 bg-transparent hover:bg-jerry-green-800/50 text-parchment-300 hover:text-parchment-100 font-bold py-3 sm:py-4 px-4 sm:px-6 rounded-lg transition-all duration-200 text-base sm:text-lg"
             >
@@ -274,7 +276,10 @@ export default function AgeGate({ onVerified }: AgeGateProps) {
             </p>
             <button
               ref={rejectionButtonRef}
-              onClick={() => setShowRejectionMessage(false)}
+              onClick={() => {
+                setShowRejectionMessage(false)
+                noButtonRef.current?.focus()
+              }}
               className="bg-gold-500 hover:bg-gold-400 text-jerry-green-900 font-bold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105"
             >
               Understood, Explorer

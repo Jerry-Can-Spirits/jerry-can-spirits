@@ -2,6 +2,7 @@
 
 import type { ApplicationFormState } from './types'
 import { VOLUMES } from './types'
+import PrivacyNote from '@/components/PrivacyNote'
 
 interface Props {
   data: ApplicationFormState
@@ -62,9 +63,10 @@ export function StepOrderIntent({ data, errors, onChange }: Props) {
           checked={data.marketing_opt_in}
           onChange={(e) => onChange('marketing_opt_in', e.target.checked)} />
         <span className="text-sm text-parchment-200">
-          Add me to trade updates and new product notifications.
+          Email me trade updates and new product notifications from Jerry Can Spirits. Optional.
         </span>
       </label>
+      <PrivacyNote />
 
       {/* Honeypot - visually hidden but reachable */}
       <div className="sr-only" aria-hidden="true">
