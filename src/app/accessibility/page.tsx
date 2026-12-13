@@ -208,7 +208,6 @@ export default function Accessibility() {
                 <ul className="list-disc list-inside text-white space-y-2 mb-4">
                   <li>Some text does not have enough colour contrast: error messages, muted text on light sections, and text on some gold buttons</li>
                   <li>Zooming and panning product photos needs a mouse or touch screen</li>
-                  <li>The ingredient picker on the What's In My Bar page cannot be closed from the keyboard</li>
                   <li>Submenus in the desktop navigation may be hard to reach with a screen reader.</li>
                   <li>The moving text strip can only be paused by hovering over it</li>
                   <li>On phones the cookie banner shows a shortened explanation</li>

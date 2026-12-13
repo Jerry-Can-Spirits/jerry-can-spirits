@@ -112,7 +112,7 @@ export default function TermsOfService() {
                 <h2 className="text-2xl font-serif font-bold text-white mb-4 pb-2 border-b border-gold-500/20">
                   3. Age Restrictions
                 </h2>
-                <div className="bg-red-900/40 backdrop-blur-sm rounded-lg p-6 border border-red-600/30">
+                <div className="bg-red-900 rounded-lg p-6 border border-red-600/30">
                   <div className="flex items-center gap-3 mb-2">
                     {/* Portman Group 18+ symbol, reversed-out version for the dark panel. Licensed artwork, hosted with the other logos. */}
                     <Image
@@ -122,12 +122,12 @@ export default function TermsOfService() {
                       height={40}
                       className="w-10 h-10 shrink-0"
                     />
-                    <h3 className="text-lg font-semibold text-red-200">18+ Only</h3>
+                    <h3 className="text-lg font-semibold text-[#fecaca]">18+ Only</h3>
                   </div>
-                  <p className="text-red-100 mb-2">
+                  <p className="text-[#fee2e2] mb-2">
                     You must be 18 years or older to access this website and purchase our products. By using this site, you warrant that you are of legal drinking age in your jurisdiction.
                   </p>
-                  <p className="text-red-100">
+                  <p className="text-[#fee2e2]">
                     We reserve the right to request proof of age at any time and may refuse service or cancel orders if adequate proof cannot be provided.
                   </p>
                 </div>
