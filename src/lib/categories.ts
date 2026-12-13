@@ -250,7 +250,7 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
         "This is the best spiced rum I have tried (and I have tried a lot!), and in the top 10 of my favourite rums. It doesn't have the sweetness of most spiced rum drinks and is more like a rum with spice rather than spiced rum.",
         "There's no burn like you get with most spirits, Expedition is silky smooth. Fantastic quality, fantastic customer service.",
       ],
-      attribution: 'Verified customer · Trustpilot',
+      attribution: 'Customer review · Trustpilot',
     },
     faqs: [
       {
@@ -350,7 +350,7 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
       quote: [
         "A lovely gesture for a broken bottle. One of my 6 didn't survive transit. That was replaced immediately. Nice one chaps.",
       ],
-      attribution: 'Verified customer · Trustpilot',
+      attribution: 'Customer review · Trustpilot',
     },
     faqs: [FAQ_BREAKAGE, FAQ_RETURNS, FAQ_DELIVERY_TIME],
   },
@@ -394,7 +394,7 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
       quote: [
         'Ordered for hubbys birthday, and he is over the moon with it. Kept everyone in the loop with any issues they had.',
       ],
-      attribution: 'Verified customer · Trustpilot',
+      attribution: 'Customer review · Trustpilot',
     },
     faqs: GIFT_FAQS,
     relatedLinks: GIFT_CLUSTER_LINKS,
@@ -516,7 +516,7 @@ export const CATEGORIES: Record<string, CategoryConfig> = {
     ],
     testimonial: {
       quote: ['Great for cocktails. Nice Jerrycan logo too!'],
-      attribution: 'Verified customer · Trustpilot',
+      attribution: 'Customer review · Trustpilot',
     },
     faqs: [
       {
