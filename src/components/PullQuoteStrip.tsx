@@ -22,9 +22,9 @@ interface PullQuote {
 
 // Verbatim from Trustpilot, chosen one per theme the reviews actually praise:
 // quality, the bottle, service, and repeat purchase (behaviour, not opinion).
-// Attribution is honest to the source: reviews from purchase invitations carry
-// Trustpilot's own "verified" status; organic reviews do not, so they are
-// captioned as customer reviews rather than borrowing the label.
+// Every quote is captioned "Customer review". "Verified" is Trustpilot's own
+// status for invited reviews and we cannot check it per quote without their
+// API, so the caption claims only what is true of all of them.
 const QUOTES: PullQuote[] = [
   {
     // Was "A cut above. Don't discuss top end rum without mentioning
@@ -38,17 +38,17 @@ const QUOTES: PullQuote[] = [
   },
   {
     text: 'A wonderfully designed bottle, with quality rum.',
-    attribution: 'Verified customer · Trustpilot',
+    attribution: 'Customer review · Trustpilot',
     stars: 4,
   },
   {
     text: 'Great product and excellent communication when I had a question about delivery.',
-    attribution: 'Verified customer · Trustpilot',
+    attribution: 'Customer review · Trustpilot',
     stars: 4,
   },
   {
     text: 'Really smooth with a great taste. Bought another two bottles immediately.',
-    attribution: 'Verified customer · Trustpilot',
+    attribution: 'Customer review · Trustpilot',
     stars: 5,
   },
 ]
