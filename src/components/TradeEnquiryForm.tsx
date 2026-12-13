@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { identifyKlaviyo } from '@/lib/klaviyo-onsite'
+import PrivacyNote from '@/components/PrivacyNote'
 
 interface TradeFormData {
   name: string
@@ -247,6 +248,7 @@ export default function TradeEnquiryForm() {
       ) : 'Send Enquiry'}
         </button>
       </div>
+      <PrivacyNote className="mt-4" />
     </form>
   )
 }

@@ -17,7 +17,17 @@ import { youtubeId, youtubeThumbnail, youtubeEmbedUrl } from '@/lib/youtube'
  * youtube-nocookie.com, so nobody is tracked for merely reading a recipe —
  * the same posture as every other third-party surface on this site.
  */
-export default function CocktailVideo({ url, name }: { url: string; name: string }) {
+export default function CocktailVideo({
+  url,
+  name,
+  heading = 'Watch it made',
+  title = `How to make ${name}`,
+}: {
+  url: string
+  name: string
+  heading?: string
+  title?: string
+}) {
   const [playing, setPlaying] = useState(false)
   const id = youtubeId(url)
 
@@ -27,12 +37,12 @@ export default function CocktailVideo({ url, name }: { url: string; name: string
 
   return (
     <div className="mt-6 sm:mt-8 bg-linear-to-br from-parchment-200/10 to-parchment-400/5 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-gold-500/20">
-      <h3 className="text-xl font-serif font-bold text-gold-300 mb-4">Watch it made</h3>
+      <h3 className="text-xl font-serif font-bold text-gold-300 mb-4">{heading}</h3>
       <div className="relative aspect-video rounded-lg overflow-hidden bg-jerry-green-900">
         {playing ? (
           <iframe
             src={`${youtubeEmbedUrl(id)}?autoplay=1`}
-            title={`How to make ${name}`}
+            title={title}
             className="absolute inset-0 h-full w-full border-0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
@@ -41,12 +51,12 @@ export default function CocktailVideo({ url, name }: { url: string; name: string
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            aria-label={`Play video: how to make ${name}`}
+            aria-label={`Play video: ${title}`}
             className="group absolute inset-0 h-full w-full"
           >
             <Image
               src={youtubeThumbnail(id)}
-              alt={`How to make ${name} — video`}
+              alt=""
               fill
               className="object-cover"
               sizes="(max-width: 896px) 100vw, 896px"

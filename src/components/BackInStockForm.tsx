@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import PrivacyNote from '@/components/PrivacyNote'
 
 interface Variant {
   id: string
@@ -45,7 +46,7 @@ export default function BackInStockForm({ variants }: { variants: Variant[] }) {
 
   if (status === 'success') {
     return (
-      <div className="rounded-lg border border-gold-500/30 p-5 text-center">
+      <div role="status" className="rounded-lg border border-gold-500/30 p-5 text-center">
         <p className="text-white font-semibold mb-1">You are on the list.</p>
         <p className="text-parchment-400 text-sm">We will email you once, when it is back in stock.</p>
       </div>
@@ -115,6 +116,7 @@ export default function BackInStockForm({ variants }: { variants: Variant[] }) {
           )}
         </p>
       )}
+      <PrivacyNote className="mt-4" />
     </form>
   )
 }

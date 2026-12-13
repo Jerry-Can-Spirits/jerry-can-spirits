@@ -149,7 +149,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://cdn.shopify.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://imagedelivery.net" crossOrigin="anonymous" />
         {/* Non-Critical Third-Party Connections - DNS Prefetch only */}
-        <link rel="preconnect" href="https://static.klaviyo.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://static.klaviyo.com" />
         <link rel="dns-prefetch" href="https://connect.facebook.net" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />

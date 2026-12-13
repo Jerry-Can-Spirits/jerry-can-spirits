@@ -16,6 +16,7 @@ import {
   type GiftCardDelivery,
   type GiftCardErrors,
 } from '@/lib/gift-card'
+import PrivacyNote from '@/components/PrivacyNote'
 
 interface GiftCardFormProps {
   variants: ShopifyProductVariant[]
@@ -233,6 +234,7 @@ export default function GiftCardForm({ variants, productTitle, productId, curren
       >
         {isLoading ? 'Adding...' : 'Add to basket'}
       </button>
+      <PrivacyNote className="mt-4" />
     </form>
   )
 }
