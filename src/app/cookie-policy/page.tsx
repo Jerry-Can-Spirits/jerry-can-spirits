@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 }
 
 export default function CookiePolicy() {
-  const lastUpdated = '9 November 2026'
+  const lastUpdated = '13 December 2026'
 
   return (
     <>
@@ -97,6 +97,8 @@ export default function CookiePolicy() {
                   <h4 className="text-lg font-semibold text-gold-300 mb-3">Examples include:</h4>
                   <ul className="list-disc list-inside text-white space-y-1">
                     <li><code className="bg-jerry-green-700 px-2 py-1 rounded-sm text-gold-200">ageVerified</code> - Remembers age verification status (12 months)</li>
+                    <li><code className="bg-jerry-green-700 px-2 py-1 rounded-sm text-gold-200">jcs_trade_sid</code> - Keeps a trade customer signed in to the trade portal (30 days)</li>
+                    <li><code className="bg-jerry-green-700 px-2 py-1 rounded-sm text-gold-200">isBot</code> - Set only for known search engine crawlers, so they are not shown the age check (1 hour)</li>
                     <li>Session cookies for site functionality and security</li>
                   </ul>
                 </div>
@@ -111,9 +113,10 @@ export default function CookiePolicy() {
                   </div>
                   <h4 className="text-lg font-semibold text-gold-300 mb-3">Examples include:</h4>
                   <ul className="list-disc list-inside text-white space-y-1">
-                    <li><strong className="text-gold-300">Meta (Facebook) Pixel:</strong> Advertising attribution and retargeting</li>
+                    <li><strong className="text-gold-300">Meta (Facebook) Pixel:</strong> Advertising attribution and retargeting (cookies _fbp and _fbc)</li>
+                    <li><strong className="text-gold-300">Google Ads:</strong> Conversion tracking for advertising campaigns</li>
+                    <li><strong className="text-gold-300">Google customer reviews badge:</strong> Shows our Google seller rating</li>
                     <li><strong className="text-gold-300">Klaviyo:</strong> Email marketing and customer segmentation</li>
-                    <li><strong className="text-gold-300">Metricool:</strong> Social media and content analytics</li>
                   </ul>
                 </div>
 
@@ -128,7 +131,9 @@ export default function CookiePolicy() {
                   <h4 className="text-lg font-semibold text-gold-300 mb-3">Examples include:</h4>
                   <ul className="list-disc list-inside text-white space-y-1">
                     <li><strong className="text-gold-300">Google Analytics:</strong> Website traffic and user behaviour analysis</li>
-                    <li><strong className="text-gold-300">Google Ads:</strong> Conversion tracking for advertising campaigns</li>
+                    <li><strong className="text-gold-300">Metricool:</strong> Social media and content analytics</li>
+                    <li><strong className="text-gold-300">Ahrefs Analytics:</strong> Website traffic analysis</li>
+                    <li><strong className="text-gold-300">Mapbox:</strong> Maps on the Expedition Log and the stockist finder</li>
                   </ul>
                 </div>
               </section>
@@ -208,7 +213,7 @@ export default function CookiePolicy() {
                       </a>
                     </p>
                     <p className="text-white mt-2">
-                      When you accept marketing cookies we also set a first-party cookie, jcs_eid, holding a random identifier. We send it to Meta only in hashed form, so that Meta can match the visits it records in your browser with the same visits our server reports. It expires after one year, and we delete it if you withdraw consent.
+                      When you accept marketing cookies we also set a first-party cookie, jcs_eid, holding a random identifier. We send it to Meta only in hashed form, so that Meta can match the visits it records in your browser with the same visits our server reports. It expires after one year, and we delete it if you withdraw consent. If you then sign up or send us a message, a second cookie, jcs_em, holds a hashed copy of your email address for 90 days for the same purpose. It is deleted if you withdraw consent.
                     </p>
                   </div>
 

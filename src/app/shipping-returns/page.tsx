@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 }
 
 export default function ShippingReturns() {
-  const lastUpdated = '8 October 2026'
+  const lastUpdated = '13 December 2026'
 
   // FAQ Schema for SEO
   const faqSchema = {
@@ -59,7 +59,7 @@ export default function ShippingReturns() {
         "name": "Can I return alcohol products?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "We accept returns of unopened, unused products within 14 days of delivery if you change your mind, with return postage at your own expense. We also accept returns for products damaged in transit, incorrect items, or manufacturing defects. For safety reasons, opened or consumed products cannot be returned. Contact us within 14 days of delivery."
+          "text": "Yes. If you change your mind you can cancel within 14 days of delivery and return unopened bottles, with return postage at your own expense. If an item is faulty, damaged or wrong, you can reject it for a full refund within 30 days of delivery, opened or not, and we pay the return cost."
         }
       },
       {
@@ -67,7 +67,7 @@ export default function ShippingReturns() {
         "name": "How long do refunds take?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Once we receive your returned items, refunds are processed within 5-7 business days. Credit/debit cards take 3-5 business days, PayPal takes 1-2 business days, and bank transfers take 3-5 business days to appear."
+          "text": "Once we receive your returned items, refunds are processed within 5-7 business days, and in any case within 14 days. Credit/debit cards take 3-5 business days, PayPal takes 1-2 business days, and bank transfers take 3-5 business days to appear."
         }
       },
       {
@@ -190,32 +190,28 @@ export default function ShippingReturns() {
                 Returns Policy
               </h2>
               <div className="bg-jerry-green-800/40 backdrop-blur-sm rounded-lg p-6 border border-gold-500/20">
-                <p className="text-white mb-4">
-                  Returns are accepted on these conditions:
-                </p>
-
-                <h3 className="text-lg font-semibold text-white mb-3">Eligible for Return:</h3>
+                <h3 className="text-lg font-semibold text-white mb-3">If you change your mind</h3>
                 <ul className="list-disc list-inside text-white space-y-2 mb-6">
-                  <li>Unopened, unused products returned within 14 days (change of mind), at your own expense</li>
-                  <li>Products damaged during shipping (with photographic evidence)</li>
-                  <li>Incorrect items sent in error</li>
-                  <li>Defective products (manufacturing defects)</li>
+                  <li>You can cancel an order for any reason up to 14 days after the day it is delivered</li>
+                  <li>Tell us by email at support@jerrycanspirits.co.uk, or use the cancellation form below. We will reply with the return address</li>
+                  <li>You then have 14 days from the day you tell us to send the items back. Return postage is at your own expense</li>
+                  <li>We refund the price you paid and the standard delivery charge</li>
+                  <li>This right does not cover a bottle that has been opened</li>
                 </ul>
 
-                <h3 className="text-lg font-semibold text-white mb-3">Not Eligible for Return:</h3>
+                <h3 className="text-lg font-semibold text-white mb-3">If an item is faulty, damaged or wrong</h3>
                 <ul className="list-disc list-inside text-white space-y-2 mb-6">
-                  <li>Opened or consumed products, including change-of-mind returns</li>
-                  <li>Items damaged by customer mishandling</li>
+                  <li>Contact us with your order number. A photo of the problem helps us put it right quickly</li>
+                  <li>Within 30 days of delivery you can reject the item for a full refund</li>
+                  <li>After 30 days you are entitled to a replacement, and to a refund or a price reduction if a replacement is not possible</li>
+                  <li>We pay the cost of sending the item back</li>
+                  <li>These rights apply to a bottle you have opened, where opening it is how the fault was found</li>
                 </ul>
 
-                <h3 className="text-lg font-semibold text-white mb-3">Return Process:</h3>
-                <ol className="list-decimal list-inside text-white space-y-2">
-                  <li>Contact us within 14 days of delivery</li>
-                  <li>Provide order number and reason for return</li>
-                  <li>Await return authorisation. Return shipping is at the customer's expense</li>
-                  <li>Return items in original, unopened condition</li>
-                  <li>Refunds processed within 5-7 business days after receipt</li>
-                </ol>
+                <h3 className="text-lg font-semibold text-white mb-3">Not covered</h3>
+                <ul className="list-disc list-inside text-white space-y-2">
+                  <li>Damage caused after delivery</li>
+                </ul>
               </div>
             </section>
 
@@ -225,8 +221,8 @@ export default function ShippingReturns() {
               </h2>
               <div className="space-y-4">
                 <p className="text-white">
-                  Approved refunds will be processed to the original payment method within 5-7 business days 
-                  after we receive the returned items.
+                  Refunds go to the original payment method within 5-7 business days of our receiving the
+                  returned items, and in any case within 14 days.
                 </p>
                 <div className="bg-jerry-green-800/40 backdrop-blur-sm rounded-lg p-6 border border-gold-500/20">
                   <h3 className="text-lg font-semibold text-white mb-3">Refund Timeline:</h3>
@@ -245,6 +241,30 @@ export default function ShippingReturns() {
       <section className="band-dark py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-8">
+            <section id="cancellation-form" className="bg-jerry-green-800/40 backdrop-blur-sm rounded-lg p-6 border border-gold-500/20">
+              <h2 className="text-2xl font-serif font-bold text-white mb-4 pb-2 border-b border-gold-500/20">
+                Cancellation Form
+              </h2>
+              <p className="text-white mb-4">
+                You can use this form to cancel an order within 14 days of delivery. You do not have to use it:
+                any clear statement that you want to cancel will do. Copy it into an email to{' '}
+                <a href="mailto:support@jerrycanspirits.co.uk" className="text-gold-300 hover:text-gold-200 underline">
+                  support@jerrycanspirits.co.uk
+                </a>
+                .
+              </p>
+              <div className="bg-jerry-green-800/40 backdrop-blur-sm rounded-lg p-6 border border-gold-500/20 text-white space-y-2">
+                <p>To: Jerry Can Spirits Ltd, 167-169 Great Portland Street, London, W1W 5PF, support@jerrycanspirits.co.uk</p>
+                <p>I give notice that I cancel my contract of sale of the following goods:</p>
+                <p>Order number:</p>
+                <p>Ordered on:</p>
+                <p>Received on:</p>
+                <p>Name:</p>
+                <p>Address:</p>
+                <p>Date:</p>
+              </div>
+            </section>
+
             <section className="bg-jerry-green-800/40 backdrop-blur-sm rounded-lg p-6 border border-gold-500/20">
               <h2 className="text-2xl font-serif font-bold text-white mb-4 pb-2 border-b border-gold-500/20">
                 Exchange Policy
@@ -312,14 +332,14 @@ export default function ShippingReturns() {
                 <div className="border-b border-gold-500/10 pb-6">
                   <h3 className="text-lg font-semibold text-gold-300 mb-3">Can I return alcohol products?</h3>
                   <p className="text-parchment-200 leading-relaxed">
-                    We accept returns of unopened, unused products within 14 days of delivery if you change your mind, with return postage at your own expense. We also accept returns for products damaged in transit, incorrect items, or manufacturing defects. For safety reasons, opened or consumed products cannot be returned. Contact us within 14 days of delivery.
+                    Yes. If you change your mind you can cancel within 14 days of delivery and return unopened bottles, with return postage at your own expense. If an item is faulty, damaged or wrong, you can reject it for a full refund within 30 days of delivery, opened or not, and we pay the return cost.
                   </p>
                 </div>
 
                 <div className="border-b border-gold-500/10 pb-6">
                   <h3 className="text-lg font-semibold text-gold-300 mb-3">How long do refunds take?</h3>
                   <p className="text-parchment-200 leading-relaxed">
-                    Once we receive your returned items, refunds are processed within 5-7 business days. Credit/debit cards take 3-5 business days, PayPal takes 1-2 business days, and bank transfers take 3-5 business days to appear.
+                    Once we receive your returned items, refunds are processed within 5-7 business days, and in any case within 14 days. Credit/debit cards take 3-5 business days, PayPal takes 1-2 business days, and bank transfers take 3-5 business days to appear.
                   </p>
                 </div>
 

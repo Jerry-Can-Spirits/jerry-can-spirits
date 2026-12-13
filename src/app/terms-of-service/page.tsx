@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 }
 
 export default function TermsOfService() {
-  const lastUpdated = '9 November 2026'
+  const lastUpdated = '13 December 2026'
 
   return (
     <>
@@ -194,7 +194,7 @@ export default function TermsOfService() {
                   5.3 Delivery
                 </h3>
                 <p className="text-white mb-4">
-                  Delivery times are estimates and not guaranteed. Risk of loss and title pass to you upon delivery.
+                  Delivery times are estimates. This does not affect your right under the Consumer Rights Act 2015 to delivery within 30 days of your order unless we agree otherwise. Risk of loss and title pass to you upon delivery.
                   See our <a href="/shipping-returns/" className="text-gold-300 hover:text-gold-200 underline">Shipping & Returns</a> policy for full details.
                 </p>
 
@@ -202,7 +202,7 @@ export default function TermsOfService() {
                   5.4 Consumer Contracts Regulations 2013
                 </h3>
                 <p className="text-white mb-4">
-                  As a UK consumer purchasing online, you have rights under the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013. If you change your mind, you can return unopened, unused products within 14 days of delivery, with return postage at your own expense. See our <a href="/shipping-returns/" className="text-gold-300 hover:text-gold-200 underline">Shipping & Returns</a> policy for how to return an item.
+                  As a UK consumer purchasing online, you have rights under the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013. If you change your mind, you can cancel within 14 days of delivery and then have 14 days to return unopened products, with return postage at your own expense. We refund the price and the standard delivery charge. See our <a href="/shipping-returns/" className="text-gold-300 hover:text-gold-200 underline">Shipping & Returns</a> policy for how to return an item and for a <a href="/shipping-returns/#cancellation-form" className="text-gold-300 hover:text-gold-200 underline">cancellation form</a>.
                 </p>
                 <p className="text-white">
                   This does not affect your statutory rights in respect of faulty, damaged, or incorrectly dispatched goods, which are covered under the Consumer Rights Act 2015.
@@ -288,8 +288,11 @@ export default function TermsOfService() {
                   <li>Unauthorized access to or alteration of your data</li>
                   <li>Any other matter relating to the website or service</li>
                 </ul>
-                <p className="text-white text-sm">
+                <p className="text-white text-sm mb-4">
                   This limitation applies whether the alleged liability is based on contract, tort, negligence, strict liability, or any other basis.
+                </p>
+                <p className="text-white text-sm">
+                  Nothing in these terms limits or excludes our liability for death or personal injury caused by our negligence, for fraud, or for any right you have as a consumer that cannot be limited by law.
                 </p>
               </section>
 

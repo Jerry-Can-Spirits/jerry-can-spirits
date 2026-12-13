@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 }
 
 export default function Accessibility() {
-  const lastUpdated = '4 September 2025'
+  const lastUpdated = '13 December 2026'
 
   return (
     <>
@@ -72,8 +72,7 @@ export default function Accessibility() {
                 <div className="bg-jerry-green-800/40 backdrop-blur-sm rounded-lg p-6 border border-gold-500/20">
                   <p className="text-gold-300 font-semibold mb-2">Our Goal:</p>
                   <p className="text-white">
-                    To ensure our website meets or exceeds the Web Content Accessibility Guidelines (WCAG) 2.1 
-                    Level AA standards, making it accessible and usable for people with diverse abilities and disabilities.
+                    To meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA. The site is partially compliant today. The gaps we know about are listed under Known Limitations.
                   </p>
                 </div>
               </section>
@@ -83,12 +82,11 @@ export default function Accessibility() {
                   Accessibility Standards
                 </h2>
                 <p className="text-white mb-4">
-                  We strive to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA. 
-                  These guidelines explain how to make web content accessible to people with disabilities.
+                  We work to the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA. Our last review was a review of the site's code in December 2026. It was not a test with assistive technology or with disabled users.
                 </p>
 
                 <h3 className="text-xl font-serif font-semibold text-gold-300 mt-6 mb-3">
-                  WCAG 2.1 Principles
+                  WCAG Principles
                 </h3>
                 <div className="grid md:grid-cols-2 gap-6 mb-6">
                   <div className="bg-jerry-green-800/40 backdrop-blur-sm rounded-lg p-6 border border-gold-500/20">
@@ -151,8 +149,7 @@ export default function Accessibility() {
                     Visual Design
                   </h3>
                   <ul className="list-disc list-inside text-white space-y-2 mb-6">
-                    <li>High contrast colour scheme for readability</li>
-                    <li>Scalable text that can be enlarged up to 200%</li>
+                    <li>Text that can be enlarged with browser zoom</li>
                     <li>Alternative text for all informative images</li>
                     <li>Colour is not the sole means of conveying information</li>
                     <li>Readable fonts and appropriate font sizes</li>
@@ -162,11 +159,10 @@ export default function Accessibility() {
                     Interaction & Forms
                   </h3>
                   <ul className="list-disc list-inside text-white space-y-2 mb-6">
-                    <li>Keyboard navigation for all interactive elements</li>
-                    <li>Clear focus indicators</li>
-                    <li>Form labels properly associated with inputs</li>
-                    <li>Error messages clearly described</li>
-                    <li>Sufficient time limits for form completion</li>
+                    <li>Keyboard access to the age check, menus, search, basket and forms</li>
+                    <li>Visible focus indicators</li>
+                    <li>Labels on form fields</li>
+                    <li>Form errors and confirmations announced to screen readers</li>
                   </ul>
 
                   <h3 className="text-xl font-serif font-semibold text-white mt-6 mb-3">
@@ -175,8 +171,6 @@ export default function Accessibility() {
                   <ul className="list-disc list-inside text-white space-y-2">
                     <li>Semantic HTML markup</li>
                     <li>ARIA labels and descriptions where needed</li>
-                    <li>Valid HTML and CSS code</li>
-                    <li>Compatible with screen readers and assistive technologies</li>
                     <li>Responsive design for various devices and screen sizes</li>
                   </ul>
                 </div>
@@ -187,15 +181,13 @@ export default function Accessibility() {
                   Ongoing Improvements
                 </h2>
                 <p className="text-white mb-4">
-                  We are continuously working to improve the accessibility of our website. Current initiatives include:
+                  How we work on accessibility:
                 </p>
                 <div className="bg-jerry-green-800/40 backdrop-blur-sm rounded-lg p-6 border border-gold-500/20">
                   <ul className="list-disc list-inside text-white space-y-2">
-                    <li>Regular accessibility audits and testing with real users</li>
-                    <li>Staff training on accessibility best practices</li>
-                    <li>Updates to ensure compatibility with the latest assistive technologies</li>
-                    <li>User feedback integration for continuous improvement</li>
-                    <li>Third-party accessibility testing and certification</li>
+                    <li>We review the site's code against WCAG 2.2 Level AA and fix what we find</li>
+                    <li>We act on accessibility problems that visitors report to us</li>
+                    <li>We update this statement when the known limitations change</li>
                   </ul>
                 </div>
               </section>
@@ -211,14 +203,17 @@ export default function Accessibility() {
                   Known Limitations
                 </h2>
                 <p className="text-white mb-4">
-                  We acknowledge that some areas of our website may not yet be fully accessible. 
-                  We are actively working to address these limitations:
+                  These parts of the website do not yet meet the standard:
                 </p>
                 <ul className="list-disc list-inside text-white space-y-2 mb-4">
-                  <li>Some decorative background elements may not be optimally described</li>
-                  <li>Complex interactive components are being enhanced for better screen reader support</li>
-                  <li>Video content accessibility features are being implemented</li>
-                  <li>PDF documents are being reviewed for accessibility compliance</li>
+                  <li>Some text does not have enough colour contrast: error messages, muted text on light sections, and text on some gold buttons</li>
+                  <li>Zooming and panning product photos needs a mouse or touch screen</li>
+                  <li>The ingredient picker on the What's In My Bar page cannot be closed from the keyboard</li>
+                  <li>Submenus in the desktop navigation may be hard to reach with a screen reader.</li>
+                  <li>The moving text strip can only be paused by hovering over it</li>
+                  <li>On phones the cookie banner shows a shortened explanation</li>
+                  <li>The site has not yet been tested with a screen reader</li>
+                  <li>Checkout is provided by Shopify, and we do not control its accessibility</li>
                 </ul>
               </section>
 
@@ -227,12 +222,11 @@ export default function Accessibility() {
                   Assistive Technology Compatibility
                 </h2>
                 <p className="text-white mb-4">
-                  Our website is designed to be compatible with common assistive technologies and browsers.
-                  We are currently conducting comprehensive testing with:
+                  We have not yet tested the website with assistive technology. We intend to test with:
                 </p>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <h3 className="text-lg font-semibold text-gold-300 mb-3">Screen Readers (Testing in Progress)</h3>
+                    <h3 className="text-lg font-semibold text-gold-300 mb-3">Screen Readers (not yet tested)</h3>
                     <ul className="list-disc list-inside text-white space-y-1 text-sm">
                       <li>NVDA (Windows)</li>
                       <li>JAWS (Windows)</li>
@@ -245,15 +239,12 @@ export default function Accessibility() {
                     <ul className="list-disc list-inside text-white space-y-1 text-sm">
                       <li>Chrome, Firefox, Safari, Edge</li>
                       <li>Mobile browsers on iOS and Android</li>
-                      <li>High contrast mode support</li>
-                      <li>Zoom functionality up to 200%</li>
                     </ul>
                   </div>
                 </div>
                 <div className="mt-4 p-4 bg-jerry-green-800/40 border-l-4 border-gold-500">
                   <p className="text-white text-sm">
-                    <strong className="text-gold-300">Note:</strong> We are actively testing with real users and assistive technology.
-                    If you experience any accessibility issues, please report them to help us improve.
+                    <strong className="text-gold-300">Note:</strong> If you experience any accessibility issues, please report them to help us improve.
                   </p>
                 </div>
               </section>
@@ -303,15 +294,14 @@ export default function Accessibility() {
                 </p>
                 <div className="space-y-4">
                   <div className="border-l-4 border-gold-500 pl-6 py-2">
-                    <h4 className="text-lg font-semibold text-gold-300 mb-2">Equality and Human Rights Commission (EHRC)</h4>
+                    <h4 className="text-lg font-semibold text-gold-300 mb-2">Equality Advisory and Support Service (EASS)</h4>
                     <p className="text-white text-sm mb-2">
-                      The EHRC is responsible for enforcing the Public Sector Bodies (Websites and Mobile Applications) 
-                      Accessibility Regulations 2018 (the 'accessibility regulations').
+                      The EASS gives free advice on discrimination and on your rights under the Equality Act 2010.
                     </p>
                     <p className="text-white text-sm">
-                      Website: <a href="https://www.equalityhumanrights.com/" target="_blank" rel="noopener noreferrer" 
+                      Website: <a href="https://www.equalityadvisoryservice.com/" target="_blank" rel="noopener noreferrer" 
                                  className="text-gold-300 hover:text-gold-200 underline">
-                        equalityhumanrights.com
+                        equalityadvisoryservice.com
                       </a>
                     </p>
                   </div>

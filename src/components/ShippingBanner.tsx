@@ -44,7 +44,7 @@ function getShippingMessage(country: string | null): ShippingMessage | null {
   // Only show for non-UK international visitors
   if (country !== 'GB') {
     return {
-      text: 'International shipping availability varies by region',
+      text: 'We currently deliver to UK addresses only',
       cta: { label: 'Contact Us', href: '/contact/' },
     }
   }
