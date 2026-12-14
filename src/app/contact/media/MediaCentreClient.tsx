@@ -334,7 +334,7 @@ Based in the UK, Jerry Can Spirits® is a small operation run by two mates who c
                   <div>
                     <h4 className="text-gold-300 font-semibold mb-2">Palate</h4>
                     <p className="text-parchment-200 text-sm leading-relaxed">
-                      Silky and naturally sweet on entry thanks to agave, with ginger heat and cassia bark developing into layered baking spices.
+                      Silky on entry, with a light natural sweetness from agave, then ginger heat and cassia bark developing into layered baking spices.
                     </p>
                   </div>
                   <div>

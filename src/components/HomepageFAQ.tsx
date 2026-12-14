@@ -7,7 +7,7 @@ import SectionHeading from '@/components/SectionHeading'
 const faqs = [
   {
     question: "What does spiced rum taste like?",
-    answer: "Madagascan vanilla hits you first, rich and sweet, then Ceylon cinnamon and ginger warm through the middle with hints of orange peel. The finish is smooth with cassia and clove undertones - none of that harsh burn you get from cheaper bottles. It's sweet enough to sip neat, but has enough backbone to stand up in cocktails without getting lost."
+    answer: "Madagascan vanilla hits you first, then Ceylon cinnamon and ginger warm through the middle with hints of orange peel. The finish is smooth with cassia and clove undertones - none of that harsh burn you get from cheaper bottles. It's on the dry side for a spiced rum, smooth enough to sip neat, with enough backbone to stand up in cocktails without getting lost."
   },
   {
     question: "Is spiced rum good for beginners?",

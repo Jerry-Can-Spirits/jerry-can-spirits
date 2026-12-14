@@ -63,7 +63,7 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
       },
       {
         scenario: 'If they ask what it tastes like',
-        response: '"Vanilla, cinnamon, clove, orange. Warm spice over a natural sweetness. Try it with ginger, or neat if you want the full picture."',
+        response: '"Vanilla, cinnamon, clove, orange. Warm spice, on the dry side for a spiced rum. Try it with ginger, or neat if you want the full picture."',
       },
     ],
     about:
@@ -111,7 +111,7 @@ export const BARTENDER_GUIDES: Record<VenueSlug, BartenderGuide> = {
       },
       {
         scenario: 'If they ask what it tastes like',
-        response: '"Warm spice over a natural sweetness. Vanilla, cinnamon, clove, orange. Bourbon oak underneath. I’d serve it over a large cube with peel, or neat if you want to read it properly."',
+        response: '"Warm spice, on the dry side for a spiced rum. Vanilla, cinnamon, clove, orange. Bourbon oak underneath. I’d serve it over a large cube with peel, or neat if you want to read it properly."',
       },
       {
         scenario: 'If they want a long drink',

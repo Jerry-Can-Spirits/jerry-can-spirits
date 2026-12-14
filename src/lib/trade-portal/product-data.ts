@@ -73,9 +73,9 @@ export const EXPEDITION_SPICED = {
     nose:
       'Warm Madagascan vanilla leads with a rich, creamy softness, followed by Ceylon cinnamon and toasted oak, lifted by bright orange peel with clove and allspice in the background.',
     palate:
-      'Silky and naturally sweet on entry thanks to agave, with ginger heat and cassia bark developing into layered baking spices.',
+      'Silky on entry, with a light natural sweetness from agave, then ginger heat and cassia bark developing into layered baking spices.',
     finish: 'Long, warming, and elegantly dry with oak tannins, vanilla, and a flicker of ginger.',
-    character: 'Warm spice over a natural sweetness. Designed for slow sipping.',
+    character: 'Warm spice, on the dry side for a spiced rum. Designed for slow sipping.',
     // The IWSC judges' own note, 2026. Quote it whole and credit it.
     judges_note: 'A hint of coconut leads to vibrant ginger and citrus, with gingerbread and winter spices.',
     pairs_with: 'Dark chocolate, ginger beer, apple cider and citrus.',
