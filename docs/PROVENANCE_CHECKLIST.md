@@ -33,9 +33,11 @@ without founder sign-off.
   country is never narrower than "United Kingdom" or "British", and never
   appears without the Caribbean base in the same line.
 - distilled, distilled in, pot still, pot-distilled, column still
-- molasses as a claim about our rum. The Caribbean rum base is fermented
-  upstream, before our process begins, so a molasses claim describes work we
-  do not do.
+- a source for the molasses: "Welsh molasses" or any other named origin.
+  Molasses itself is not banned (founder decision, December 2026): rum is a
+  sugar cane spirit and most of it starts as molasses, so copy may say so. The
+  rule exists because a Welsh molasses source was promised and never
+  evidenced.
 - British-made
 - A Welsh location: "distilled in Wales", "Welsh-distilled", "Welsh water",
   "Welsh-made"
@@ -247,7 +249,7 @@ Sweep all of these, every time:
 ## Sources of recurrence
 
 `CLAUDE.md` and `docs/VOICE.md` carry the brand's product facts. If either
-lists molasses, a Welsh provenance, or a botanical count other than seven as a
+lists a molasses source, a Welsh provenance, or a botanical count other than seven as a
 fact, every new copy task will reintroduce it. Keep both aligned with this
 checklist.
 
