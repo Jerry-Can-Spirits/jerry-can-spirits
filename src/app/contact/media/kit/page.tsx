@@ -171,7 +171,7 @@ export default function MediaKitPage() {
                   <div>
                     <h4 className="text-xs font-bold text-gold-600 uppercase tracking-wider">Palate</h4>
                     <p className="text-xs text-jerry-green-700 leading-relaxed">
-                      Silky and naturally sweet on entry thanks to agave, with ginger heat and cassia bark developing into layered baking spices.
+                      Silky on entry, with a light natural sweetness from agave, then ginger heat and cassia bark developing into layered baking spices.
                     </p>
                   </div>
                   <div>

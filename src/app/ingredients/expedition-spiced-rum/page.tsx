@@ -41,7 +41,7 @@ const faqSchema = {
       name: 'What does Expedition Spiced Rum taste like?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'On the nose, warm Madagascan vanilla leads with a rich, creamy softness, followed by Ceylon cinnamon and toasted oak, lifted by bright orange peel with clove and allspice in the background. The palate is silky and naturally sweet on entry thanks to agave, with ginger heat and cassia bark developing into layered baking spices. The finish is long, warming, and elegantly dry with oak tannins, vanilla, and a flicker of ginger.',
+        text: 'On the nose, warm Madagascan vanilla leads with a rich, creamy softness, followed by Ceylon cinnamon and toasted oak, lifted by bright orange peel with clove and allspice in the background. The palate is silky on entry, with a light natural sweetness from agave, then ginger heat and cassia bark developing into layered baking spices. The finish is long, warming, and elegantly dry with oak tannins, vanilla, and a flicker of ginger.',
       },
     },
     {
@@ -330,7 +330,7 @@ export default function ExpeditionSpicedRumIngredients() {
               <div>
                 <h3 className="text-gold-300 font-semibold text-lg mb-2">Palate</h3>
                 <p className="text-parchment-300 leading-relaxed">
-                  Silky and naturally sweet on entry thanks to agave. Ginger heat and cassia bark develop into layered baking spices, while subtle citrus returns mid&#8209;palate to balance the richness with a gentle zesty edge.
+                  Silky on entry, with a light natural sweetness from agave. Ginger heat and cassia bark develop into layered baking spices, while subtle citrus returns mid&#8209;palate to balance the richness with a gentle zesty edge.
                 </p>
               </div>
               <div>
