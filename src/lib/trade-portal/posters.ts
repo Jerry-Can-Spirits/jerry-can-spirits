@@ -92,7 +92,92 @@ const MEDAL_SERVE: PosterFace = {
   details: ['With Franklin and Sons cola'],
 }
 
+// The five house serves, each worded once and used on both the menus and the
+// single-serve posters, so a venue can pick the ones it pours.
+const SERVES = {
+  cola: {
+    label: 'With cola',
+    text: 'Over plenty of ice. The judges had it without, and gave it Silver at the IWSC 2026.',
+  },
+  storm: { label: 'Storm & Spice', text: 'Ginger beer, fresh lime and bitters, over ice.' },
+  gold: {
+    label: 'Explorers Gold',
+    text: 'Shaken with honey, fresh lemon and bitters, with a soft foam on top. Contains egg.',
+  },
+  oldStandard: { label: 'The Old Standard', text: 'Stirred with demerara and bitters, over one large cube. Orange peel.' },
+  julep: { label: 'Jerry Can Julep', text: 'Fresh mint, a little sugar and a dash of bitters, over crushed ice.' },
+} satisfies Record<string, PosterRow>
+
+const MENU_DETAILS = ['Jerry Can Spirits · A British spirits house · Veteran-owned']
+
+function servePoster(slug: string, title: string, face: Omit<PosterFace, 'product' | 'call' | 'writeIn'>): Poster {
+  return {
+    slug,
+    title: `Serve Poster: ${title}`,
+    description: `${title} on its own, with a box for your price. Put up the serves you pour.`,
+    format: 'a4',
+    faces: [{ ...face, product: 'Expedition Spiced', writeIn: 'Price', call: 'Ask at the bar' }],
+    foot: PLAIN,
+  }
+}
+
 export const POSTERS: Poster[] = [
+  // Menus and single serves
+  {
+    slug: 'menu-five-serves',
+    title: 'Menu: Five Serves',
+    description: 'The five house serves, with a box beside each for your price. Frame it, clip it into a menu or stand it on the bar.',
+    format: 'a4',
+    faces: [
+      {
+        headline: ['Expedition Spiced'],
+        strap: ['Five ways to have it.'],
+        rows: Object.values(SERVES).map((s) => ({ ...s, priceBox: true })),
+        details: MENU_DETAILS,
+        call: 'Ask at the bar',
+      },
+    ],
+    foot: PLAIN,
+  },
+  {
+    slug: 'menu-two-serves',
+    title: 'Menu: Two Quick Serves',
+    description: 'Cola and Storm & Spice only, with your prices. For bars where the pour has to be quick.',
+    format: 'a4',
+    faces: [
+      {
+        headline: ['Expedition Spiced'],
+        strap: ['Two ways to have it.'],
+        rows: [SERVES.cola, SERVES.storm].map((s) => ({ ...s, priceBox: true })),
+        details: MENU_DETAILS,
+        call: 'Ask at the bar',
+      },
+    ],
+    foot: PLAIN,
+  },
+  servePoster('serve-cola', 'With Cola', {
+    headline: ['Expedition and cola.'],
+    strap: ['Over plenty of ice.', 'The judges had it without, and gave it Silver.'],
+    details: ['IWSC 2026 Silver, with Franklin and Sons cola'],
+  }),
+  servePoster('serve-storm-and-spice', 'Storm & Spice', {
+    headline: ['Storm & Spice'],
+    strap: ['Expedition Spiced, ginger beer,', 'fresh lime and bitters, over ice.'],
+  }),
+  servePoster('serve-explorers-gold', 'Explorers Gold', {
+    headline: ['Explorers Gold'],
+    strap: ['Shaken with honey, fresh lemon and bitters.', 'A soft foam on top.'],
+    details: ['Contains egg.'],
+  }),
+  servePoster('serve-old-standard', 'The Old Standard', {
+    headline: ['The Old Standard'],
+    strap: ['Stirred with demerara and bitters.', 'One large cube. Orange peel.'],
+  }),
+  servePoster('serve-julep', 'Jerry Can Julep', {
+    headline: ['Jerry Can Julep'],
+    strap: ['Fresh mint, a little sugar and a dash of bitters.', 'Over crushed ice.'],
+  }),
+
   // Behind and above the bar
   {
     slug: 'ingredients',
@@ -339,6 +424,30 @@ export const POSTERS: Poster[] = [
           { label: 'IWSC 2026: Bronze for the rum, Silver for the serve with cola.' },
           { label: 'Veteran-owned. 5% of profits to Combat Stress.' },
         ],
+      },
+    ],
+    foot: WITH_CHARITY,
+  },
+  {
+    slug: 'veterans-card',
+    title: 'Bar Card: Built By Veterans',
+    description: 'Who is behind the bottle, for the bar top, by the till or in a small stand. Four to a sheet.',
+    format: 'a6',
+    faces: [
+      {
+        headline: ['Built by veterans.'],
+        strap: [
+          'Jerry Can Spirits was founded by two Royal Signals veterans.',
+          'We back Combat Stress, the veterans’ mental health charity.',
+        ],
+        rows: [
+          {
+            label:
+              'Expedition Spiced is our first spirit. Seven real spices, two natural sweeteners and bourbon oak, on a Caribbean rum base.',
+          },
+        ],
+        details: ['Jerry Can Spirits · A British spirits house'],
+        call: 'Ask for it at the bar',
       },
     ],
     foot: WITH_CHARITY,
