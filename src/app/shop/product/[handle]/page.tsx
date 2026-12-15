@@ -409,7 +409,7 @@ export default async function ProductPage({
   const storyHtml = sizeGuideAt > 0 ? descriptionHtml.slice(0, sizeGuideAt) : descriptionHtml
   // Gelato pads the tables apart with empty <p><br><br></p> paragraphs; drop them.
   const sizeGuideHtml =
-    sizeGuideAt > 0 ? descriptionHtml.slice(sizeGuideAt).replace(/<p>(?:\s*<br\s*\/?>\s*)+<\/p>/gi, '') : null
+    sizeGuideAt > 0 ? descriptionHtml.slice(sizeGuideAt).replace(/<p>\s*(?:<br\s*\/?>\s*)+<\/p>/gi, '') : null
 
   // Curated review quotes from Sanity (empty = placeholder).
   const productReviews = sanityReviews
