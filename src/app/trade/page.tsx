@@ -54,9 +54,9 @@ export default function TradePage() {
           <SectionHeading
             as="h1"
             eyebrow="Trade"
-            intro="Expedition Spiced Rum is the first expression from a British spirits house: a Caribbean rum base, seven real spices, two natural sweeteners and bourbon oak. This page is for bars, restaurants and hotels who want to know what stocking it looks like in practice."
+            intro="Expedition Spiced Rum is the first expression from a British spirits house: a Caribbean rum base, seven real spices, two natural sweeteners and bourbon oak. We give you the serve, the line for your menu and the numbers behind it. Then we show your team how to make it."
           >
-            For Venues That Hold Themselves to a Higher Standard
+            A named serve for your menu, and a founder behind the bottle
           </SectionHeading>
 
           <div className="max-w-2xl mx-auto mt-8">
@@ -164,21 +164,29 @@ export default function TradePage() {
         </div>
       </section>
 
-      {/* ── Section 5: What Works Well for Both Sides ── */}
+      {/* ── Section 5: What you get from us. Replaces "What works well for both
+          sides" (16 Dec 2026), which said the same in prose and limited visits
+          to local venues; visits now go anywhere, planned in advance. ── */}
       <section className="band-dark py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading>
-            What works well for both sides
+          <SectionHeading intro="We do not send bottles out to sit on a back shelf. When it works, it works because both sides are invested in it.">
+            What you get from us
           </SectionHeading>
-          <div className="max-w-2xl mx-auto">
-            <p className="text-parchment-300 text-sm leading-relaxed mb-4">
-              We do not send bottles out to sit on a back shelf. When it works, it works because both sides are invested in it.
-            </p>
-            <p className="text-parchment-300 text-sm leading-relaxed mb-4">
-              What we have found helps: listing Expedition Spiced Rum by name on your menu, building one serve around it, and letting us know honestly how it lands. We are not looking for a checklist. We are looking for venues that back what they stock.
+          <div className="max-w-2xl mx-auto space-y-4">
+            <p className="text-parchment-300 text-sm leading-relaxed">
+              <span className="text-white font-semibold">The serves.</span> Five house serves, from a 30-second cola to a stirred Old Standard, each with its build, its timing and where it sits on your bar.
             </p>
             <p className="text-parchment-300 text-sm leading-relaxed">
-              We are happy to help with serve suggestions, menu wording, or a visit from the founders if you are local. The people who built this are reachable. That is not something you get from a distributor.
+              <span className="text-white font-semibold">The line for your menu.</span> Each serve comes with a menu line written for you, naming the rum. Guests order what the menu names.
+            </p>
+            <p className="text-parchment-300 text-sm leading-relaxed">
+              <span className="text-white font-semibold">The numbers.</span> Every serve costed at your own trade price, with the gross profit at £8 to £11, and a seasonal twist priced to earn more than the classic.
+            </p>
+            <p className="text-parchment-300 text-sm leading-relaxed">
+              <span className="text-white font-semibold">The posters.</span> Menus, serve posters with a box for your price, and the Built By Veterans bar card, ready to print.
+            </p>
+            <p className="text-parchment-300 text-sm leading-relaxed">
+              <span className="text-white font-semibold">Your team.</span> A short session on the serves for the people behind your bar.
             </p>
           </div>
 
