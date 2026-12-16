@@ -10,7 +10,7 @@ export const POUR_ML = 50
 export const SERVES_PER_BOTTLE = BOTTLE_ML / POUR_ML
 
 /** Menu prices a venue is likely to charge, inc VAT, in pence. */
-export const MENU_PRICES_P = [800, 900, 1000] as const
+export const MENU_PRICES_P = [800, 900, 1000, 1100] as const
 
 export interface Serve {
   slug: string
@@ -29,6 +29,11 @@ export interface Serve {
   placement: string
   /** An allergen a venue must carry onto its menu. */
   contains?: string
+  /** Ready-written menu lines that name the rum: one for a short list, one for a cocktail list. */
+  menuShort: string
+  menuLong: string
+  /** When the long line can only be used under a condition, what it is. */
+  menuNote?: string
 }
 
 // Ingredient figures are estimates built from UK catering and drinks wholesaler
@@ -46,6 +51,9 @@ export const SERVES: Serve[] = [
     ingredientsP: 77,
     assumes: 'one 200ml bottle of cola at 77p',
     placement: 'Speed rail. The serve the IWSC gave Silver.',
+    menuShort: 'Expedition Spiced Rum and cola, over ice.',
+    menuLong: 'Expedition Spiced Rum and Franklin and Sons cola over ice. The IWSC judges gave this serve Silver in 2026.',
+    menuNote: 'Use the long line only if you pour Franklin and Sons cola: the Silver was for that serve.',
   },
   {
     slug: 'storm-and-spice',
@@ -57,6 +65,8 @@ export const SERVES: Serve[] = [
     ingredientsP: 117,
     assumes: 'one 200ml bottle of ginger beer at 89p, half a lime for the juice 14p, a wedge 3p, bitters 8p, ice 3p',
     placement: 'Speed rail. The ginger beer sets the margin.',
+    menuShort: 'Storm & Spice: Expedition Spiced Rum, ginger beer, fresh lime.',
+    menuLong: 'Storm & Spice. Expedition Spiced Rum, ginger beer, fresh lime and Angostura bitters, built tall over ice. Vanilla and clove first, ginger to finish.',
   },
   {
     slug: 'the-old-standard',
@@ -68,6 +78,8 @@ export const SERVES: Serve[] = [
     ingredientsP: 24,
     assumes: 'syrup 3p, Angostura 8p, orange bitters 6p, ice 3p, orange peel 4p',
     placement: 'Speed rail at the limit. The highest margin of the five.',
+    menuShort: 'The Old Standard: Expedition Spiced Rum, demerara, bitters, orange.',
+    menuLong: 'The Old Standard. Expedition Spiced Rum stirred with demerara and bitters over one large cube, finished with orange peel. Warm, slow and on the dry side.',
   },
   {
     slug: 'explorers-gold',
@@ -79,6 +91,8 @@ export const SERVES: Serve[] = [
     ingredientsP: 60,
     assumes: 'honey syrup 10p, lemon 12p, bitters 10p, one egg 25p, ice 3p',
     placement: 'Cocktail list, not the speed rail.',
+    menuShort: 'Explorers Gold: Expedition Spiced Rum, honey, lemon, a soft foam.',
+    menuLong: 'Explorers Gold. Expedition Spiced Rum shaken with honey, fresh lemon and bitters under a soft egg-white foam. Contains egg.',
     contains: 'Contains egg.',
   },
   {
@@ -91,6 +105,8 @@ export const SERVES: Serve[] = [
     ingredientsP: 30,
     assumes: 'mint 20p, syrup 1p, bitters 4p, crushed ice 5p',
     placement: 'Cocktail list. The mint and the crushed ice are the work.',
+    menuShort: 'Jerry Can Julep: Expedition Spiced Rum, fresh mint, crushed ice.',
+    menuLong: 'Jerry Can Julep. Expedition Spiced Rum, fresh mint, a little sugar and a dash of bitters over crushed ice. Mint first, then the spice comes through.',
   },
 ]
 

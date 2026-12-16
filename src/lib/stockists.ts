@@ -21,6 +21,8 @@ export type StockistRecord = {
   lat: number
   lng: number
   mapType: 'independent' | 'bar' | 'restaurant' | 'online'
+  /** The Expedition serve the venue lists, so a guest knows what to order by name. Only what the venue has confirmed. */
+  ask?: string
 }
 
 export const STOCKISTS: StockistRecord[] = [
