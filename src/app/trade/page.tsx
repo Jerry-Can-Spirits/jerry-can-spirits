@@ -4,6 +4,8 @@ import ScrollRow from '@/components/ScrollRow'
 import SectionHeading from '@/components/SectionHeading'
 import StructuredData from '@/components/StructuredData'
 import { baseOpenGraph } from '@/lib/og'
+import { DELIVERY_WINDOW_LABEL, DISPATCH_CUTOFF_LABEL } from '@/lib/delivery'
+import { FREE_SHIPPING_THRESHOLD_LABEL } from '@/lib/pricing'
 
 // The first screen answers the questions a bar manager asks first, without
 // publishing the trade price: on 5 Oct 2026 Dan took the figures off the
@@ -62,7 +64,7 @@ export default function TradePage() {
               {[
                 { label: 'Trade pricing', value: 'On request', note: 'ask through the form below; we reply within two working days' },
                 { label: 'By the case', value: '6 bottles', note: '700ml, 40% ABV, single bottles too' },
-                { label: 'Dispatch', value: '3 to 5 days', note: 'working days from payment, carriage at cost' },
+                { label: 'Delivery', value: DELIVERY_WINDOW_LABEL, note: `order by ${DISPATCH_CUTOFF_LABEL} for same-day dispatch, free over ${FREE_SHIPPING_THRESHOLD_LABEL}` },
               ].map((stat) => (
                 <div key={stat.label} className="bg-jerry-green-800/40 border border-gold-500/30 rounded-xl p-5">
                   <p className="text-parchment-500 text-xs uppercase tracking-widest mb-2">{stat.label}</p>
