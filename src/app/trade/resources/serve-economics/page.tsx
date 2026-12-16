@@ -16,12 +16,14 @@ import {
 import {
   MENU_PRICES_P,
   POUR_ML,
+  SEASONAL_TWIST,
   SERVES,
   SERVES_PER_BOTTLE,
   buildCostP,
   grossProfitPct,
   rumPerServeP,
   servesPerCase,
+  twistUpliftP,
 } from '@/lib/trade-portal/serve-economics'
 
 export const dynamic = 'force-dynamic'
@@ -75,6 +77,12 @@ export default async function ServeEconomicsPage() {
   })
   const stormCase = example(storm, 900)
   const oldStandardCase = example(oldStandard, 1000)
+
+  const twistBase = SERVES.find((s) => s.slug === SEASONAL_TWIST.baseSlug)!
+  const twistMenuP = SEASONAL_TWIST.baseMenuP + SEASONAL_TWIST.premiumP
+  const classicBuildP = buildCostP(twistBase, rumCaseP)
+  const twistBuildP = classicBuildP + SEASONAL_TWIST.extraIngredientsP
+  const upliftP = twistUpliftP(SEASONAL_TWIST.baseMenuP, SEASONAL_TWIST.premiumP, SEASONAL_TWIST.extraIngredientsP)
 
   return (
     <TradeSheetShell
@@ -163,6 +171,46 @@ export default async function ServeEconomicsPage() {
         </p>
       </TradeSheetSection>
 
+      <TradeSheetSection title="The seasonal twist">
+        <p className="text-sm leading-relaxed">
+          Change one thing in a house serve for the season, a different bitters or a seasonal syrup, and give it its own
+          line on the menu. It costs about {formatPence(SEASONAL_TWIST.extraIngredientsP)} more to build. A twist is easy to
+          underprice: the guest is paying for a drink they cannot get anywhere else, so price it above the classic, not
+          beside it.
+        </p>
+        <div className="overflow-x-auto mt-3">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left text-parchment-400 print:text-black/70 border-b border-gold-500/30 print:border-black/40">
+                <th className="py-2 pr-3 font-medium">By the case</th>
+                <th className={HEAD}>Menu price</th>
+                <th className={HEAD}>Build</th>
+                <th className={HEAD}>GP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-gold-500/15 print:border-black/30">
+                <td className="py-2 pr-3">{twistBase.name}</td>
+                <td className={CELL}>{formatPence(SEASONAL_TWIST.baseMenuP)}</td>
+                <td className={CELL}>{formatPence(classicBuildP)}</td>
+                <td className={`${CELL} font-medium`}>{grossProfitPct(SEASONAL_TWIST.baseMenuP, classicBuildP)}%</td>
+              </tr>
+              <tr className="border-b border-gold-500/15 print:border-black/30">
+                <td className="py-2 pr-3">The same serve, twisted for the season</td>
+                <td className={CELL}>{formatPence(twistMenuP)}</td>
+                <td className={CELL}>{formatPence(twistBuildP)}</td>
+                <td className={`${CELL} font-medium`}>{grossProfitPct(twistMenuP, twistBuildP)}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm leading-relaxed mt-3">
+          The extra {formatPence(SEASONAL_TWIST.premiumP)} on the menu is {formatPence(upliftP)} more profit on every glass
+          after VAT and the extra ingredients, or about {formatPence(upliftP * caseServes)} across a case. Name the rum and
+          the season on the line, and change it when the season does.
+        </p>
+      </TradeSheetSection>
+
       <TradeSheetSection title="What the figures assume">
         <ul className="space-y-1 text-sm leading-relaxed text-parchment-300 print:text-black/70">
           {SERVES.map((serve) => (
@@ -173,7 +221,7 @@ export default async function ServeEconomicsPage() {
         </ul>
         <p className="text-sm leading-relaxed mt-3 text-parchment-300 print:text-black/70">
           Ingredient costs are our estimates, ex VAT, from UK wholesale list prices checked in December 2026. A lime is
-          costed by the part used: half for the juice, an eighth for a wedge. No allowance is made for wastage. Put your own
+          costed by the part used: half for the juice, an eighth for a wedge. No allowance is made for wastage. The seasonal twist adds an allowance for one changed ingredient, not a costed recipe. Put your own
           figures in and the rum figure still holds: it is read from the shop at your trade rate, so it matches what checkout
           charges.
         </p>
