@@ -121,3 +121,21 @@ export function grossProfitPct(menuIncVatP: number, buildP: number): number {
 export function servesPerCase(bottlesPerCase: number): number {
   return bottlesPerCase * SERVES_PER_BOTTLE
 }
+
+/**
+ * The seasonal twist: a house serve with one thing changed for the season,
+ * named on the menu and priced above the classic it is built on. The extra
+ * ingredient cost is an allowance for a different bitters or a seasonal
+ * syrup, not a costed recipe.
+ */
+export const SEASONAL_TWIST = {
+  baseSlug: 'the-old-standard',
+  baseMenuP: 1000,
+  premiumP: 100,
+  extraIngredientsP: 10,
+} as const
+
+/** Extra profit on each serve, ex VAT, when a twist sells at a premium over the classic. */
+export function twistUpliftP(baseMenuP: number, premiumP: number, extraIngredientsP: number): number {
+  return exVatP(baseMenuP + premiumP) - exVatP(baseMenuP) - extraIngredientsP
+}

@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   MENU_PRICES_P,
+  SEASONAL_TWIST,
   SERVES,
   SERVES_PER_BOTTLE,
   buildCostP,
@@ -13,6 +14,7 @@ import {
   grossProfitPct,
   rumPerServeP,
   servesPerCase,
+  twistUpliftP,
 } from '@/lib/trade-portal/serve-economics'
 
 describe('serve economics', () => {
@@ -64,5 +66,15 @@ describe('serve economics', () => {
       expect(serve.touches).toBeGreaterThan(0)
       expect(serve.seconds).toBeGreaterThan(0)
     }
+  })
+
+  it('earns more on a seasonal twist priced a pound over the classic', () => {
+    // £11 is £9.17 ex VAT, £10 is £8.33: 84p more, less 10p of extra ingredients.
+    expect(twistUpliftP(1000, 100, 10)).toBe(74)
+    const base = SERVES.find((s) => s.slug === SEASONAL_TWIST.baseSlug)!
+    const classic = buildCostP(base, 214)
+    const twist = classic + SEASONAL_TWIST.extraIngredientsP
+    const premium = SEASONAL_TWIST.baseMenuP + SEASONAL_TWIST.premiumP
+    expect(grossProfitPct(premium, twist)).toBeGreaterThan(grossProfitPct(SEASONAL_TWIST.baseMenuP, classic))
   })
 })
