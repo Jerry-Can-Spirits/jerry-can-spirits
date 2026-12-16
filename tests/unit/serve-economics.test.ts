@@ -65,6 +65,11 @@ describe('serve economics', () => {
       expect(serve.placement.length).toBeGreaterThan(10)
       expect(serve.touches).toBeGreaterThan(0)
       expect(serve.seconds).toBeGreaterThan(0)
+      // Every menu line names the rum in full, and none uses a dash the voice rules ban.
+      for (const line of [serve.menuShort, serve.menuLong]) {
+        expect(line).toContain('Expedition Spiced Rum')
+        expect(line).not.toMatch(/[–—!]/)
+      }
     }
   })
 

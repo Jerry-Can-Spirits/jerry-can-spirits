@@ -162,6 +162,22 @@ export default async function ServeEconomicsPage() {
         </ul>
       </TradeSheetSection>
 
+      <TradeSheetSection title="Lines for your menu">
+        <p className="text-sm leading-relaxed">
+          Guests order what the menu names, so name the rum. Copy these as they are, or change them to suit your list.
+        </p>
+        <ul className="space-y-4 text-sm leading-relaxed mt-3">
+          {SERVES.map((serve) => (
+            <li key={serve.slug}>
+              <p className="font-medium">{serve.name}</p>
+              <p className="mt-1">Short list: <span className="select-all">{serve.menuShort}</span></p>
+              <p className="mt-1">Cocktail list: <span className="select-all">{serve.menuLong}</span></p>
+              {serve.menuNote ? <p className="mt-1 text-parchment-300 print:text-black/70">{serve.menuNote}</p> : null}
+            </li>
+          ))}
+        </ul>
+      </TradeSheetSection>
+
       <TradeSheetSection title="One case">
         <p className="text-sm leading-relaxed">
           A case is {caseServes} serves. Sold through as Storm & Spice at £9 it takes {formatPence(stormCase.takingsP)} at the
