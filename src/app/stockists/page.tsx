@@ -108,6 +108,11 @@ export default function StockistsPage() {
                 <p className="text-parchment-300 text-sm leading-relaxed mb-5">
                   {stockist.description}
                 </p>
+                {stockist.ask ? (
+                  <p className="text-parchment-200 text-sm mb-5">
+                    <span className="text-gold-400 font-medium">Ask for:</span> {stockist.ask}
+                  </p>
+                ) : null}
 
                 <div className="flex flex-col gap-2">
                   <p className="text-parchment-500 text-xs">
