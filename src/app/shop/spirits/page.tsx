@@ -225,6 +225,9 @@ export default async function SpiritsPage() {
                 <div className="group bg-linear-to-br from-parchment-200/10 to-parchment-400/5 backdrop-blur-sm rounded-xl border border-gold-500/20 overflow-hidden hover:border-gold-400/40 transition-all duration-300 flex flex-col h-full">
                   <Link href={productUrl} className="flex-1 flex flex-col">
                     <div className="relative aspect-square bg-jerry-green-800/20 flex items-center justify-center p-4">
+                      {!variants.some(v => v.availableForSale) && (
+                        <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-jerry-green-900/90 text-parchment-100 text-xs font-semibold uppercase tracking-wider">Sold out</span>
+                      )}
                       {product.images && product.images.length > 0 ? (
                         <Image
                           src={product.images[0].url}
