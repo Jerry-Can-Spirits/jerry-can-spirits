@@ -14,6 +14,7 @@ interface CocktailIngredient {
   name: string
   amount: string
   description?: string
+  abvPercent?: number | null
   ingredientRef?: {
     _id: string
     name: string

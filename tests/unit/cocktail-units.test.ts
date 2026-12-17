@@ -43,6 +43,9 @@ describe('ukUnitsPerServe', () => {
     ]
     expect(ukUnitsPerServe(zombie)).toBeCloseTo(5.01, 1)
   })
+  it('takes the line’s own strength over the ingredient’s, for a named bottle such as cask-strength bourbon', () => {
+    expect(ukUnitsPerServe([{ ...ing('22.5ml', 40), abvPercent: 60 }, ing('45ml', 28, 'liqueur')])).toBeCloseTo(2.61)
+  })
   it('treats a food or other ingredient with no ABV as zero, and ignores its amount', () => {
     expect(ukUnitsPerServe([ing('50ml', 40), ing('1 egg white', null, 'food'), ing('1', null, 'other')])).toBeCloseTo(2)
   })

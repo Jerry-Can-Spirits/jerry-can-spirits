@@ -56,6 +56,7 @@ export const cocktailsQuery = `*[_type == "cocktail"] | order(_createdAt desc) {
     name,
     amount,
     description,
+    abvPercent,
     "ingredientRef": ingredientRef->{ _id, name, slug, abvPercent, legalCategory }
   },
   instructions,
@@ -120,6 +121,7 @@ export const cocktailBySlugQuery = `*[_type == "cocktail" && slug.current == $sl
     name,
     amount,
     description,
+    abvPercent,
     "ingredientRef": ingredientRef->{ _id, name, slug, abvPercent, legalCategory }
   },
   instructions,
