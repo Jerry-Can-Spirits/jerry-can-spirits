@@ -219,7 +219,7 @@ export default async function BarwarePage() {
                         href={productUrl}
                         className="block w-full mt-1 px-4 py-2 border border-gold-500/40 hover:border-gold-400 text-gold-300 hover:text-gold-200 text-sm font-semibold rounded-lg text-center transition-all duration-200"
                       >
-                        {variants.length > 1 ? 'View Options' : 'View'}
+                        {variants.some(v => v.availableForSale) ? (variants.length > 1 ? 'View Options' : 'View') : 'Sold out for now'}
                       </Link>
                     )}
                   </div>
