@@ -78,6 +78,7 @@ interface SanityCocktail {
     note?: string
   }
   houseVariation?: string
+  servings?: string
   sourceCheckedAt?: string
   difficulty: 'novice' | 'wayfinder' | 'trailblazer'
   ingredients: CocktailIngredient[]
@@ -187,7 +188,7 @@ interface Props {
 export default function CocktailRecipeDisplay({ cocktail }: Props) {
   const [activeVariant, setActiveVariant] = useState<number>(-1) // -1 for original, 0+ for variants
   const [serves, setServes] = useState(1)
-  const units = ukUnitsPerServe(cocktail.ingredients ?? [])
+  const units = ukUnitsPerServe(cocktail.ingredients ?? [], cocktail.servings)
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty.toLowerCase()) {
