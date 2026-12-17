@@ -6,6 +6,7 @@ import ZoomableImage from '@/components/ZoomableImage'
 import Link from 'next/link'
 import type { PortableTextBlock } from 'next-sanity'
 import { recipeSourceLine } from '@/lib/recipe-source'
+import { formatUnitsPerServe, ukUnitsPerServe } from '@/lib/cocktail-units'
 import ImageCredit from './ImageCredit'
 
 // Types for cocktail data
@@ -17,6 +18,8 @@ interface CocktailIngredient {
     _id: string
     name: string
     slug: { current: string }
+    abvPercent?: number | null
+    legalCategory?: string | null
   }
 }
 
@@ -184,6 +187,7 @@ interface Props {
 export default function CocktailRecipeDisplay({ cocktail }: Props) {
   const [activeVariant, setActiveVariant] = useState<number>(-1) // -1 for original, 0+ for variants
   const [serves, setServes] = useState(1)
+  const units = ukUnitsPerServe(cocktail.ingredients ?? [])
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty.toLowerCase()) {
@@ -338,6 +342,16 @@ export default function CocktailRecipeDisplay({ cocktail }: Props) {
                   ? renderGarnishes(cocktail.garnishes)
                   : cocktail?.garnish}
               </p>
+              {units != null && activeVariant === -1 && (
+                <>
+                  <p className="text-parchment-300">
+                    <strong className="text-gold-300">Strength:</strong> {formatUnitsPerServe(units)}
+                  </p>
+                  <p className="text-parchment-400 text-sm">
+                    Worked out from the measures below at each bottle’s usual strength. A free pour or a different bottle will change it.
+                  </p>
+                </>
+              )}
             </div>
           </div>
         </div>
