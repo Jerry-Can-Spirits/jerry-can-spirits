@@ -33,7 +33,9 @@ export function amountToMl(amount: string): number | null {
   return null
 }
 
-export function ukUnitsPerServe(ingredients: UnitsIngredient[]): number | null {
+export function ukUnitsPerServe(ingredients: UnitsIngredient[], servings?: string | null): number | null {
+  const serves = servingsCount(servings)
+  if (serves == null) return null
   let units = 0
   for (const i of ingredients) {
     const ref = i.ingredientRef
@@ -45,7 +47,19 @@ export function ukUnitsPerServe(ingredients: UnitsIngredient[]): number | null {
     if (ml == null) return null
     units += (ml * abv) / 1000
   }
-  return units > 0 ? units : null
+  return units > 0 ? units / serves : null
+}
+
+// How many serves the listed measures make, read from the recipe's servings
+// line. A recipe that names one serve ("1 cocktail, scales to a bowl", "2
+// shots, one serve") counts as one. A range ("6-8 servings") has no single
+// count, so the caller shows no figure rather than guess.
+export function servingsCount(servings?: string | null): number | null {
+  const s = (servings ?? '').toLowerCase().trim()
+  if (!s || /\bone serve\b/.test(s)) return 1
+  if (/\d\s*(?:-|–|to)\s*\d/.test(s)) return null
+  const m = s.match(/^(?:about )?(\d+)\b/)
+  return m && Number(m[1]) > 0 ? Number(m[1]) : null
 }
 
 export function formatUnitsPerServe(units: number): string {

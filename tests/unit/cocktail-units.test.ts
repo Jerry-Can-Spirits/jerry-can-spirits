@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { amountToMl, formatUnitsPerServe, ukUnitsPerServe } from '@/lib/cocktail-units'
+import { amountToMl, formatUnitsPerServe, servingsCount, ukUnitsPerServe } from '@/lib/cocktail-units'
 
 const ing = (amount: string, abvPercent: number | null, legalCategory: string | null = 'spirit', ref = true) => ({
   amount,
@@ -54,6 +54,34 @@ describe('ukUnitsPerServe', () => {
     expect(ukUnitsPerServe([ing('50ml', 40), ing('2 slices', null, null, false)])).toBeNull()
     expect(ukUnitsPerServe([ing('100ml', 0, 'non-alcoholic')])).toBeNull()
     expect(ukUnitsPerServe([])).toBeNull()
+  })
+})
+
+describe('servingsCount', () => {
+  it('reads one serve from a single-drink line, even one that scales up', () => {
+    expect(servingsCount('1 cocktail')).toBe(1)
+    expect(servingsCount('1 cocktail, scales to the bowl')).toBe(1)
+    expect(servingsCount('1 drink, or about 12 cups from the bowl')).toBe(1)
+    expect(servingsCount('2 shots, one serve')).toBe(1)
+    expect(servingsCount(undefined)).toBe(1)
+  })
+  it('reads a batch count', () => {
+    expect(servingsCount('8 cocktails')).toBe(8)
+    expect(servingsCount('About 12 servings')).toBe(12)
+    expect(servingsCount('15 as punch')).toBe(15)
+  })
+  it('gives no count for a range', () => {
+    expect(servingsCount('6-8 servings')).toBeNull()
+    expect(servingsCount('8 to 10 cocktails')).toBeNull()
+  })
+})
+
+describe('ukUnitsPerServe for a batch', () => {
+  it('divides the batch by its serves, so a 15-serve punch is not 24 units a glass', () => {
+    expect(ukUnitsPerServe([ing('700ml', 35)], '15 as punch')).toBeCloseTo(24.5 / 15)
+  })
+  it('gives no figure when the serves are a range, rather than the whole pan', () => {
+    expect(ukUnitsPerServe([ing('750ml', 13, 'wine'), ing('150ml', 40)], '6-8 servings')).toBeNull()
   })
 })
 
