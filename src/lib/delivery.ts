@@ -68,9 +68,11 @@ export function christmasGiftCardLine(now = new Date()): string | null {
 // starts; nothing shows before the first phase or from `normalFrom`. The
 // table shows from the first phase to `normalFrom`. Instants are UTC, which
 // is London time outside British Summer Time (use +01:00 offsets in BST).
-// 2026: last dispatch Thursday 24 December, back Tuesday 29 December, closed
-// Friday 1 January (Dan, 17 Dec 2026). No Christmas Eve cut-off time is
-// stated because the partner has not given one.
+// 2026, from Callum (Custom Spirit Co, 17 Dec 2026): last dispatch 3pm
+// Wednesday 23 December; closed to Saturday 26th; open and dispatching
+// Sunday 27 and Monday 28 December; closed to Monday 4 January. Closed on
+// bank holidays; no other closures planned. We offer Tracked 48 only, so his
+// Tracked 24 Christmas date does not appear.
 export interface HolidayClosure {
   heading: string
   normalFrom: string
@@ -84,17 +86,17 @@ export const HOLIDAY_CLOSURES: HolidayClosure[] = [
     normalFrom: '2027-01-04T00:00:00Z',
     phases: [
       { from: '2026-11-16T00:00:00Z', line: 'Order by 3pm Friday 18 December for delivery before Christmas.' },
-      { from: '2026-12-18T15:00:00Z', line: 'Too late for Christmas by post. We dispatch until Thursday 24 December, then from Tuesday 29 December.' },
-      { from: '2026-12-25T00:00:00Z', line: 'We are closed until Tuesday 29 December. Orders placed now go out that day.' },
-      { from: '2026-12-29T00:00:00Z', line: 'Closed Friday 1 January. Orders after 3pm on Thursday 31 December go out Monday 4 January.' },
-      { from: '2027-01-01T00:00:00Z', line: 'We are closed until Monday 4 January. Orders placed now go out that day.' },
+      { from: '2026-12-18T15:00:00Z', line: 'Too late for Christmas by post. Orders placed by 3pm on Wednesday 23 December go out that day.' },
+      { from: '2026-12-23T15:00:00Z', line: 'We are closed until Sunday 27 December. Orders placed now go out that day.' },
+      { from: '2026-12-27T00:00:00Z', line: 'Dispatching Sunday 27 and Monday 28 December. Orders after 3pm on Monday 28 December go out Monday 4 January.' },
+      { from: '2026-12-28T15:00:00Z', line: 'We are closed until Monday 4 January. Orders placed now go out that day.' },
     ],
     rows: [
       { when: 'Friday 18 December, 3pm', what: 'Last order for delivery before Christmas' },
-      { when: 'Thursday 24 December', what: 'Last dispatch before Christmas' },
-      { when: 'Friday 25 to Monday 28 December', what: 'Closed' },
-      { when: 'Tuesday 29 to Thursday 31 December', what: 'Dispatching as normal' },
-      { when: 'Friday 1 January', what: 'Closed' },
+      { when: 'Wednesday 23 December, 3pm', what: 'Last dispatch before Christmas' },
+      { when: 'Thursday 24 to Saturday 26 December', what: 'Closed' },
+      { when: 'Sunday 27 and Monday 28 December', what: 'Dispatching, orders by 3pm go out the same day' },
+      { when: 'Tuesday 29 December to Sunday 3 January', what: 'Closed' },
       { when: 'Monday 4 January', what: 'Normal service' },
     ],
   },
