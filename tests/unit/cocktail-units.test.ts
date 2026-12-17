@@ -83,6 +83,9 @@ describe('ukUnitsPerServe for a batch', () => {
   it('divides the batch by its serves, so a 15-serve punch is not 24 units a glass', () => {
     expect(ukUnitsPerServe([ing('700ml', 35)], '15 as punch')).toBeCloseTo(24.5 / 15)
   })
+  it('does not divide an amount already given per glass', () => {
+    expect(ukUnitsPerServe([ing('1.2 litres', 0, 'non-alcoholic'), ing('50ml per mug', 40)], '8 servings')).toBeCloseTo(2)
+  })
   it('gives no figure when the serves are a range, rather than the whole pan', () => {
     expect(ukUnitsPerServe([ing('750ml', 13, 'wine'), ing('150ml', 40)], '6-8 servings')).toBeNull()
   })
