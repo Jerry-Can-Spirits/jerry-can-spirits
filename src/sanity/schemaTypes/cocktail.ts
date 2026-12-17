@@ -212,6 +212,13 @@ export default defineType({
               description: 'Optional: Link this ingredient to the Field Manual ingredient guide'
             }),
             defineField({
+              name: 'abvPercent',
+              title: 'Strength of this bottle (% ABV)',
+              type: 'number',
+              description: 'Only when the recipe names a bottle stronger or weaker than the linked ingredient’s usual strength, such as cask-strength bourbon. Leave blank to use the ingredient’s figure.',
+              validation: Rule => Rule.min(0).max(100)
+            }),
+            defineField({
               name: 'amount',
               title: 'Amount',
               type: 'string',

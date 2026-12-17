@@ -1,5 +1,6 @@
 // UK units in one serve of a cocktail, from the recipe's measures and each
-// linked ingredient's abvPercent: ml x ABV / 1000, the NHS formula. Small
+// linked ingredient's abvPercent (or the line's own, where the recipe names a
+// stronger or weaker bottle): ml x ABV / 1000, the NHS formula. Small
 // measures use fixed conventions: a dash 0.8ml (the glossary's "a little under
 // 1ml"), a drop 0.05ml, a barspoon or teaspoon 5ml. A rinse is poured out, so it
 // counts as nothing. When any alcoholic ingredient cannot be read, there is no
@@ -7,6 +8,7 @@
 
 export interface UnitsIngredient {
   amount?: string
+  abvPercent?: number | null
   ingredientRef?: { abvPercent?: number | null; legalCategory?: string | null }
 }
 
@@ -36,18 +38,23 @@ export function amountToMl(amount: string): number | null {
 export function ukUnitsPerServe(ingredients: UnitsIngredient[], servings?: string | null): number | null {
   const serves = servingsCount(servings)
   if (serves == null) return null
-  let units = 0
+  // A batch divides by its serves, except an amount already given per glass
+  // ("50ml per mug"), which is one serve's worth.
+  let batch = 0
+  let perServe = 0
   for (const i of ingredients) {
     const ref = i.ingredientRef
     if (!ref) return null
-    const abv = ref.abvPercent ?? (ZERO_CATEGORIES.has(ref.legalCategory ?? '') ? 0 : null)
+    const abv = i.abvPercent ?? ref.abvPercent ?? (ZERO_CATEGORIES.has(ref.legalCategory ?? '') ? 0 : null)
     if (abv == null) return null
     if (abv === 0) continue
     const ml = amountToMl(i.amount ?? '')
     if (ml == null) return null
-    units += (ml * abv) / 1000
+    if (/\bper \w+/i.test(i.amount ?? '')) perServe += (ml * abv) / 1000
+    else batch += (ml * abv) / 1000
   }
-  return units > 0 ? units / serves : null
+  const units = batch / serves + perServe
+  return units > 0 ? units : null
 }
 
 // How many serves the listed measures make, read from the recipe's servings
