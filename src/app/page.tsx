@@ -13,6 +13,7 @@ import PressAwards from "@/components/PressAwards";
 import MedalBar from "@/components/MedalBar";
 import HomepageProductGrid from "@/components/HomepageProductGrid";
 import RumServesTeaser from "@/components/RumServesTeaser";
+import HolidayDispatchBanner from "@/components/HolidayDispatchBanner";
 import type { Metadata } from 'next'
 import { baseOpenGraph, OG_IMAGE } from '@/lib/og'
 import { BASE_URL } from '@/lib/jsonLd'
@@ -92,6 +93,7 @@ export default async function Home() {
       <ScrollToHash />
       <StructuredData data={structuredData} />
       <div>
+        <HolidayDispatchBanner />
         <HeroSection price={heroPrice} />
 
         {/* Proof bar, directly under the hero whose headline makes the
