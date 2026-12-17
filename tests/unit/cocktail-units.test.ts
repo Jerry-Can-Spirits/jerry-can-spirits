@@ -90,6 +90,8 @@ describe('formatUnitsPerServe', () => {
     expect(formatUnitsPerServe(1.94)).toBe('About 1.9 UK units per serve')
     expect(formatUnitsPerServe(2)).toBe('About 2.0 UK units per serve')
     expect(formatUnitsPerServe(0.96)).toBe('About 1.0 UK unit per serve')
+    expect(formatUnitsPerServe(1.65)).toBe('About 1.7 UK units per serve')
+    expect(formatUnitsPerServe(0.85)).toBe('About 0.9 UK units per serve')
   })
   it('keeps very weak drinks honest rather than showing 0.0', () => {
     expect(formatUnitsPerServe(0.04)).toBe('Under 0.1 UK units per serve')

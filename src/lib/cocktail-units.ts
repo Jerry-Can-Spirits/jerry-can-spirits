@@ -64,6 +64,6 @@ export function servingsCount(servings?: string | null): number | null {
 
 export function formatUnitsPerServe(units: number): string {
   if (units < 0.05) return 'Under 0.1 UK units per serve'
-  const shown = units.toFixed(1)
+  const shown = (Math.round(units * 10 + 1e-9) / 10).toFixed(1)
   return `About ${shown} UK unit${shown === '1.0' ? '' : 's'} per serve`
 }
