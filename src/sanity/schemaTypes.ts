@@ -12,7 +12,8 @@ import review from './schemaTypes/review'
 import comparisonTable from './schemaTypes/comparisonTable'
 import source from './schemaTypes/source'
 import event from './schemaTypes/event'
+import dispatch from './schemaTypes/dispatch'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [cocktail, ingredient, equipment, product, guide, tradeHelp, cartUpsell, person, review, comparisonTable, source, event],
+  types: [cocktail, ingredient, equipment, product, guide, tradeHelp, cartUpsell, person, review, comparisonTable, source, event, dispatch],
 }

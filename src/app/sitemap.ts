@@ -5,7 +5,8 @@ import {
   cocktailsSitemapQuery,
   equipmentSitemapQuery,
   ingredientsSitemapQuery,
-  guidesSitemapQuery
+  guidesSitemapQuery,
+  dispatchesSitemapQuery
 } from '@/sanity/queries'
 import { getD1, getAllBatches } from '@/lib/d1'
 import { getFacets } from '@/lib/facet-data'
@@ -92,6 +93,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch (error) {
     console.error('Error fetching guides for sitemap:', error)
   }
+
+  let dispatches: Array<{ slug: { current: string }; _updatedAt: string }> = []
+  try {
+    dispatches = await client.fetch(dispatchesSitemapQuery)
+  } catch (error) {
+    console.error('Error fetching dispatches for sitemap:', error)
+  }
+
+  // The list page joins the sitemap with its first entry, not before.
+  const dispatchUrls: MetadataRoute.Sitemap = dispatches.length > 0
+    ? [
+        {
+          url: `${baseUrl}/field-manual/dispatches/`,
+          lastModified: new Date(dispatches.reduce((a, d) => (d._updatedAt > a ? d._updatedAt : a), dispatches[0]._updatedAt)),
+          changeFrequency: 'monthly' as const,
+          priority: 0.6,
+        },
+        ...dispatches.map((item) => ({
+          url: `${baseUrl}/field-manual/dispatches/${item.slug.current}/`,
+          lastModified: new Date(item._updatedAt),
+          changeFrequency: 'yearly' as const,
+          priority: 0.6,
+        })),
+      ]
+    : []
 
   const guideUrls: MetadataRoute.Sitemap = guides.map((item) => ({
     url: `${baseUrl}/guides/${item.slug.current}/`,
@@ -609,5 +635,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // /shop/gift-sets/, now a 308 to it (kept in EXCLUDED_COLLECTIONS above).
   ]
 
-  return [...routes, ...productUrls, ...cocktailUrls, ...facetUrls, ...equipmentUrls, ...ingredientUrls, ...guideUrls, ...batchUrls, ...dynamicCollectionUrls]
+  return [...routes, ...productUrls, ...cocktailUrls, ...facetUrls, ...equipmentUrls, ...ingredientUrls, ...guideUrls, ...dispatchUrls, ...batchUrls, ...dynamicCollectionUrls]
 }

@@ -127,6 +127,7 @@ export const metadata: Metadata = {
 export default async function FieldManualHome() {
   // Live counts and the two tile pictures, from Sanity
   const hub = await client.fetch<{
+    dispatches: number
     cocktails: number
     ingredients: number
     equipment: number
@@ -253,6 +254,30 @@ export default async function FieldManualHome() {
             </div>
           </div>
         </Link>
+
+        {/* Dispatches: shown once the first entry is live. */}
+        {hub.dispatches > 0 && (
+          <Link
+            href="/field-manual/dispatches/"
+            className="group mt-6 block border border-gold-500/30 rounded-xl p-6 sm:p-8 hover:border-gold-400/50 transition-colors"
+          >
+            <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+              <div className="flex-1">
+                <h3 className="font-serif text-xl text-white mb-1 group-hover:text-gold-300 transition-colors">
+                  Dispatches
+                </h3>
+                <p className="text-parchment-300 text-sm">
+                  Once a month, the founders write down what happened, what it cost and what we did about it.
+                </p>
+              </div>
+              <div className="shrink-0 text-gold-300 group-hover:translate-x-1 transition-transform">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </div>
+            </div>
+          </Link>
+        )}
       </div>
       </section>
 
