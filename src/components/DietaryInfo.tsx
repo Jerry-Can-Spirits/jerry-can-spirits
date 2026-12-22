@@ -46,7 +46,7 @@ export default function DietaryInfo({ dietary }: DietaryInfoProps) {
       {dietary.allergens && (
         <div className="p-3 bg-amber-900/20 rounded-lg border border-amber-500/30 mb-4">
           <p className="text-amber-300 font-medium text-sm">Allergen Information</p>
-          <p className="text-amber-200/80 text-sm">{dietary.allergens}</p>
+          <p className="text-amber-200 text-sm">{dietary.allergens}</p>
         </div>
       )}
 
