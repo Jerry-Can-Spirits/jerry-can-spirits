@@ -259,9 +259,16 @@ export default async function FieldManualHome() {
         {hub.dispatches > 0 && (
           <Link
             href="/field-manual/dispatches/"
-            className="group mt-6 block border border-gold-500/30 rounded-xl p-6 sm:p-8 hover:border-gold-400/50 transition-colors"
+            className="group mt-6 block bg-linear-to-r from-jerry-green-800/60 to-jerry-green-800/40 border border-gold-500/30 rounded-xl p-6 sm:p-8 hover:border-gold-400/50 transition-colors"
           >
             <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+              <div className="shrink-0">
+                <div className="inline-block px-3 py-1 bg-gold-500/20 rounded-full">
+                  <span className="text-gold-300 text-xs font-semibold uppercase tracking-widest">
+                    Founders&apos; journal
+                  </span>
+                </div>
+              </div>
               <div className="flex-1">
                 <h3 className="font-serif text-xl text-white mb-1 group-hover:text-gold-300 transition-colors">
                   Dispatches
