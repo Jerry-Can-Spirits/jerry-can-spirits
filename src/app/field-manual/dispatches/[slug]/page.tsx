@@ -13,6 +13,7 @@ import ShareButton from '@/components/ShareButton'
 import ImageCredit from '@/components/ImageCredit'
 import FirstPourSignup from '@/components/FirstPourSignup'
 import { fieldManualComponents } from '@/components/FieldManualPortableText'
+import { blockPlainText, headingSlug } from '@/lib/sanity-text'
 import { OG_IMAGE } from '@/lib/og'
 import { ORG_REF, authorRefFor, imageWithCredit, TEAM_SLUGS } from '@/lib/jsonLd'
 
@@ -81,6 +82,28 @@ const components: PortableTextComponents = {
   },
 }
 
+// A long dispatch is cut into chapters at each H2, and each chapter gets its
+// own band, light and dark in turn, so a 3,000-word read is not one wall of
+// cream (Dan, 22 Dec 2026). Anything before the first H2 is an untitled opening.
+interface Chapter {
+  heading?: string
+  blocks: PortableTextBlock[]
+}
+
+function toChapters(body: PortableTextBlock[]): Chapter[] {
+  const chapters: Chapter[] = []
+  for (const block of body) {
+    if (block._type === 'block' && block.style === 'h2') {
+      chapters.push({ heading: blockPlainText(block as Parameters<typeof blockPlainText>[0]), blocks: [block] })
+    } else if (chapters.length === 0) {
+      chapters.push({ blocks: [block] })
+    } else {
+      chapters[chapters.length - 1].blocks.push(block)
+    }
+  }
+  return chapters
+}
+
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 }
@@ -118,6 +141,12 @@ export default async function DispatchPage({ params }: PageProps) {
   const { slug } = await params
   const dispatch = await client.fetch<Dispatch | null>(dispatchBySlugQuery, { slug })
   if (!dispatch) notFound()
+
+  const chapters = toChapters(dispatch.body ?? [])
+  const headed = chapters.filter((c) => c.heading)
+  // The sign-up sits on dark when the last chapter is light; after a dark
+  // chapter it goes on light in a green panel, so two bands never match.
+  const lastIsDark = chapters.length % 2 === 0
 
   const url = `${BASE}${dispatch.slug.current}/`
   const authorSlug = TEAM_SLUGS[dispatch.author]
@@ -201,17 +230,46 @@ export default async function DispatchPage({ params }: PageProps) {
               />
             </div>
           </header>
+
+          {headed.length >= 3 && (
+            <nav aria-label="Chapters" className="mt-10">
+              <p className="text-gold-300 text-sm font-semibold uppercase tracking-wider mb-3">In this dispatch</p>
+              <ol className="space-y-2">
+                {headed.map((chapter, index) => (
+                  <li key={chapter.heading}>
+                    <a
+                      href={`#${headingSlug(chapter.heading as string)}`}
+                      className="text-parchment-300 hover:text-gold-300 transition-colors flex gap-3"
+                    >
+                      <span className="text-gold-500/60">{index + 1}.</span>
+                      {chapter.heading}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
         </div>
       </section>
 
-      <section className="band-light py-12">
-        <article className="ground-plain max-w-4xl mx-auto px-4 py-10 sm:px-8 sm:rounded-2xl lg:px-12">
-          <PortableText value={dispatch.body} components={components} />
-        </article>
-      </section>
+      {chapters.map((chapter, index) =>
+        index % 2 === 0 ? (
+          <section key={index} className="band-light py-12">
+            <article className="ground-plain max-w-4xl mx-auto px-4 py-10 sm:px-8 sm:rounded-2xl lg:px-12">
+              <PortableText value={chapter.blocks} components={components} />
+            </article>
+          </section>
+        ) : (
+          <section key={index} className="band-dark py-12">
+            <div className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12">
+              <PortableText value={chapter.blocks} components={components} />
+            </div>
+          </section>
+        ),
+      )}
 
-      <section className="band-dark py-12">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className={`${lastIsDark ? 'band-light' : 'band-dark'} py-12`}>
+        <div className={`max-w-2xl mx-auto px-4 sm:px-6 lg:px-8${lastIsDark ? ' bg-jerry-green-800 rounded-xl py-10' : ''}`}>
           <SectionHeading
             eyebrow="By email"
             intro="Each dispatch goes to our email list the week it is written. Sign up and the First Pour book comes first."
