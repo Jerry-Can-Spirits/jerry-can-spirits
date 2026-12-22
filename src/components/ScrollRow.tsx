@@ -39,9 +39,13 @@ export default function ScrollRow({
   const edge = bleed ? '-mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0' : ''
   const width = bleed ? 'w-[80vw] sm:w-[60vw]' : 'w-[85%] sm:w-[65%]'
   return (
+    // tabIndex: a keyboard user can only scroll a region that can take focus,
+    // and these cards are mostly text with nothing focusable inside (WCAG 2.2
+    // audit, 22 Dec 2026). Focus it, then the arrow keys scroll the row.
     <ul
       aria-label={ariaLabel}
-      className={`flex gap-4 overflow-x-auto snap-x snap-mandatory ${edge} pb-4 md:gap-6 ${always ? '' : `md:grid md:overflow-visible md:pb-0 ${cols}`}`}
+      tabIndex={0}
+      className={`focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400 flex gap-4 overflow-x-auto snap-x snap-mandatory ${edge} pb-4 md:gap-6 ${always ? '' : `md:grid md:overflow-visible md:pb-0 ${cols}`}`}
     >
       {items.map((item, i) => (
         <li key={i} className={`snap-start shrink-0 ${width} ${always ? 'md:w-80' : 'md:w-auto'} ${itemClassName}`}>

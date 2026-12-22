@@ -694,7 +694,9 @@ html:not([data-age-verified]) body:has(.age-gate) #CybotCookiebotDialog {
   --color-parchment-200: #3d4a43;
   --color-parchment-300: #3d4a43;
   --color-parchment-400: #56625b;
-  --color-parchment-500: #6b7770;
+  /* #6b7770 measured 3.8:1 on a panel and 3.4:1 on a nested one (WCAG 2.2
+     audit, 22 Dec 2026); #56625b is 4.6:1 on the deeper of the two. */
+  --color-parchment-500: #56625b;
 
   /* Gold reads as washed-out yellow on cream, so the accent shades become a
      dark amber. Measured, not picked: #7d4106 is 6.4:1 against the band and
@@ -712,6 +714,19 @@ html:not([data-age-verified]) body:has(.age-gate) #CybotCookiebotDialog {
      green tokens are deliberately left alone: anything reaching for them is
      drawing a green thing, and a green thing on cream should stay green. */
   --color-gold-500: #8a6a2a;
+}
+
+/* A solid gold button on a light band. gold-500 is re-pointed above to the
+   dark hairline shade, which turned every solid gold button on a light band
+   (the trade enquiry submit, for one) into green text on brown at 2.2:1
+   (WCAG 2.2 audit, 22 Dec 2026). The fill goes back to the real gold, where
+   the same green text is 5.1:1, and hover stays gold too, because
+   hover:bg-gold-400 would otherwise land on the dark amber ink. The tokens
+   are reset on the button itself so the utilities pick them up. The slash
+   test leaves the faded gold washes alone. */
+.band-light [class*='bg-gold-500']:not([class*='bg-gold-500/']) {
+  --color-gold-500: #f59e0b;
+  --color-gold-400: #fbbf24;
 }
 
 /* Panels inside a light band go green rather than white: a white card on
@@ -832,8 +847,12 @@ html:not([data-age-verified]) body:has(.age-gate) #CybotCookiebotDialog {
   --color-green-300: #166534;
   --color-emerald-400: #166534;
   --color-emerald-300: #166534;
-  --color-amber-300: #92400e;
-  --color-amber-400: #92400e;
+  /* #92400e was 4.2:1 on the amber-tinted allergen box; #7c2d12 is 5.6:1.
+     amber-200 is the allergen value under it, which was never re-pointed
+     and showed pale yellow on cream (WCAG 2.2 audit, 22 Dec 2026). */
+  --color-amber-200: #7c2d12;
+  --color-amber-300: #7c2d12;
+  --color-amber-400: #7c2d12;
   --color-yellow-400: #854d0e;
   --color-yellow-300: #854d0e;
 }
@@ -849,6 +868,7 @@ html:not([data-age-verified]) body:has(.age-gate) #CybotCookiebotDialog {
   --color-red-300: #fca5a5;
   --color-green-400: #4ade80;
   --color-green-300: #86efac;
+  --color-amber-200: #fde68a;
   --color-amber-300: #fcd34d;
   --color-amber-400: #fbbf24;
   --color-yellow-400: #facc15;
@@ -890,7 +910,9 @@ html:not([data-age-verified]) body:has(.age-gate) #CybotCookiebotDialog {
   --color-parchment-200: #3d4a43;
   --color-parchment-300: #3d4a43;
   --color-parchment-400: #56625b;
-  --color-parchment-500: #6b7770;
+  /* #6b7770 measured 3.8:1 on a panel and 3.4:1 on a nested one (WCAG 2.2
+     audit, 22 Dec 2026); #56625b is 4.6:1 on the deeper of the two. */
+  --color-parchment-500: #56625b;
   --color-gold-200: #7d4106;
   --color-gold-300: #7d4106;
   --color-gold-400: #7d4106;
@@ -907,8 +929,12 @@ html:not([data-age-verified]) body:has(.age-gate) #CybotCookiebotDialog {
   --color-green-300: #166534;
   --color-emerald-400: #166534;
   --color-emerald-300: #166534;
-  --color-amber-300: #92400e;
-  --color-amber-400: #92400e;
+  /* #92400e was 4.2:1 on the amber-tinted allergen box; #7c2d12 is 5.6:1.
+     amber-200 is the allergen value under it, which was never re-pointed
+     and showed pale yellow on cream (WCAG 2.2 audit, 22 Dec 2026). */
+  --color-amber-200: #7c2d12;
+  --color-amber-300: #7c2d12;
+  --color-amber-400: #7c2d12;
   --color-yellow-400: #854d0e;
   --color-yellow-300: #854d0e;
 
