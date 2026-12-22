@@ -164,6 +164,7 @@ export default function Header() {
         { name: 'Equipment', href: '/field-manual/equipment/', description: 'Bar tools & glassware' },
         { name: 'Ingredients', href: '/field-manual/ingredients/', description: 'Quality spirits guide' },
         { name: 'Guides', href: '/guides/', description: 'Long-form articles & techniques' },
+        { name: 'Dispatches', href: '/field-manual/dispatches/', description: 'Notes from the founders' },
       ]
     },
     { name: 'Trade', href: '/trade/' },
