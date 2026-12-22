@@ -27,10 +27,12 @@ export interface FacetCocktail {
   family?: string
   baseSpirit?: string
   difficulty?: string
+  _updatedAt: string
 }
 
 const CARD_PROJECTION = `{
   _id,
+  _updatedAt,
   name,
   slug,
   description,

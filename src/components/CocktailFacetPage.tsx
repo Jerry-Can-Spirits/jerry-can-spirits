@@ -76,17 +76,25 @@ export default async function CocktailFacetPage({
   // wrong number.
   const pageCocktails = cocktails.slice((page - 1) * FACET_PAGE_SIZE, page * FACET_PAGE_SIZE)
 
+  // CollectionPage, not a bare ItemList: dateModified belongs to CreativeWork,
+  // which ItemList is not. The page changes when a drink in the facet does, so
+  // its date is the latest change among them.
   const itemListSchema = {
     '@context': 'https://schema.org',
-    '@type': 'ItemList',
+    '@type': 'CollectionPage',
     name: titleFor(facet, page),
-    numberOfItems: pageCocktails.length,
-    itemListElement: pageCocktails.map((c, i) => ({
-      '@type': 'ListItem',
-      position: (page - 1) * FACET_PAGE_SIZE + i + 1,
-      url: `https://jerrycanspirits.co.uk/field-manual/cocktails/${c.slug.current}/`,
-      name: c.name,
-    })),
+    url: `https://jerrycanspirits.co.uk${facetPath(facet.kind, facet.value, page)}`,
+    dateModified: cocktails.reduce((latest, c) => (c._updatedAt > latest ? c._updatedAt : latest), ''),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: pageCocktails.length,
+      itemListElement: pageCocktails.map((c, i) => ({
+        '@type': 'ListItem',
+        position: (page - 1) * FACET_PAGE_SIZE + i + 1,
+        url: `https://jerrycanspirits.co.uk/field-manual/cocktails/${c.slug.current}/`,
+        name: c.name,
+      })),
+    },
   }
 
   return (
