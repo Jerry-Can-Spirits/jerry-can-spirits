@@ -43,19 +43,28 @@ export default async function IngredientsPage() {
   // CreativeWork, so publisher is not a valid property and Ahrefs flagged it
   // as a schema.org validation error. The Organization is already tied to the
   // site by the WebSite node's publisher, emitted on every page.
+  // CollectionPage wraps the list so the page can carry dateModified (a
+  // CreativeWork property): the latest change among the ingredients listed.
   const itemListSchema = {
     '@context': 'https://schema.org',
-    '@type': 'ItemList',
+    '@type': 'CollectionPage',
     name: 'Jerry Can Spirits Ingredient Guides',
     description: 'Cocktail ingredient guides: spirits, liqueurs, bitters, mixers, fresh ingredients and garnishes.',
     url: 'https://jerrycanspirits.co.uk/field-manual/ingredients/',
-    numberOfItems: ingredients.length,
-    itemListElement: ingredients.map((item: { name: string; slug: { current: string } }, index: number) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.name,
-      url: `https://jerrycanspirits.co.uk/field-manual/ingredients/${item.slug.current}/`,
-    })),
+    dateModified: ingredients.reduce(
+      (latest: string, item: { _updatedAt: string }) => (item._updatedAt > latest ? item._updatedAt : latest),
+      '',
+    ),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: ingredients.length,
+      itemListElement: ingredients.map((item: { name: string; slug: { current: string } }, index: number) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        url: `https://jerrycanspirits.co.uk/field-manual/ingredients/${item.slug.current}/`,
+      })),
+    },
   }
 
   // Pass data to Client Component for interactive UI

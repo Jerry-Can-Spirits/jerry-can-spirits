@@ -169,6 +169,7 @@ export const ingredientsSitemapQuery = `*[_type == "ingredient" && defined(slug.
 // Optimized listing query - only fetches fields needed for preview cards
 export const ingredientsListQuery = `*[_type == "ingredient"] | order(${categoryRank(INGREDIENT_CATEGORY_ORDER)} asc, ${parentFirstRank()} asc, name asc) {
   _id,
+  _updatedAt,
   name,
   slug,
   category,
