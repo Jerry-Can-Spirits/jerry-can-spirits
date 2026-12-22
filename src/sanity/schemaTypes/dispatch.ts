@@ -67,12 +67,16 @@ export default defineType({
       name: 'metaTitle',
       title: 'Meta title',
       type: 'string',
+      description: 'For search results, 30 to 60 characters. Leave empty to use the title.',
+      validation: (Rule) => Rule.max(60).warning('Over 60 characters gets cut off in search results.'),
     }),
     defineField({
       name: 'metaDescription',
       title: 'Meta description',
       type: 'text',
       rows: 2,
+      description: 'Up to 155 characters. Leave empty to use the excerpt, which can run longer.',
+      validation: (Rule) => Rule.max(155).warning('Over 155 characters gets cut off in search results.'),
     }),
     defineField({
       name: 'heroImage',

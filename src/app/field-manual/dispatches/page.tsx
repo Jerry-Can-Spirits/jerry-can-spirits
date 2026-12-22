@@ -13,7 +13,7 @@ export const revalidate = 3600
 
 const TITLE = 'Dispatches: Notes From the Founders'
 const DESCRIPTION =
-  'Dispatches from the founders of Jerry Can Spirits. What happened, what it cost and what we did about it, written once a month by the people building the business.'
+  'Notes from the founders of Jerry Can Spirits: what happened, what it cost and what we did about it. Written once a month.'
 const URL = 'https://jerrycanspirits.co.uk/field-manual/dispatches/'
 
 export const metadata: Metadata = {
@@ -50,23 +50,26 @@ function formatDate(iso: string): string {
 export default async function DispatchesPage() {
   const dispatches = await client.fetch<DispatchListItem[]>(dispatchesListQuery)
 
-  const blogSchema = {
+  // URL references only, as on /guides/: the full BlogPosting lives on each
+  // entry, and cut-down inline copies get flagged as incomplete markup.
+  const listSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Blog',
+    '@type': 'ItemList',
     name: 'Dispatches',
     description: DESCRIPTION,
     url: URL,
-    blogPost: dispatches.map((d) => ({
-      '@type': 'BlogPosting',
-      headline: d.title,
+    numberOfItems: dispatches.length,
+    itemListElement: dispatches.map((d, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: d.title,
       url: `${URL}${d.slug.current}/`,
-      datePublished: d.publishedAt,
     })),
   }
 
   return (
     <>
-      <StructuredData data={blogSchema} id="dispatches-blog-schema" />
+      <StructuredData data={listSchema} id="dispatches-itemlist-schema" />
       <section className="band-dark pt-20 pb-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
