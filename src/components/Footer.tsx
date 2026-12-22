@@ -82,6 +82,7 @@ export default function Footer() {
         { name: 'Equipment', href: '/field-manual/equipment/' },
         { name: 'Ingredients', href: '/field-manual/ingredients/' },
         { name: 'Guides', href: '/guides/' },
+        { name: 'Dispatches', href: '/field-manual/dispatches/' },
       ]
     },
     {
