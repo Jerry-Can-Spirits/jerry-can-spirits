@@ -20,7 +20,7 @@ function safeLinkHref(href: string): string {
   return '#'
 }
 
-const components: PortableTextComponents = {
+export const fieldManualComponents: PortableTextComponents = {
   types: {
     comparisonTable: ({ value }) => (
       <div className="my-8 first:mt-0 last:mb-0">
@@ -104,5 +104,5 @@ interface FieldManualPortableTextProps {
 }
 
 export default function FieldManualPortableText({ value }: FieldManualPortableTextProps) {
-  return <PortableText value={value} components={components} />
+  return <PortableText value={value} components={fieldManualComponents} />
 }

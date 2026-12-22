@@ -95,6 +95,12 @@ function pathsForDocument(doc: { _type?: string; slug?: unknown; shopifyHandle?:
       return [...(slug ? [`/guides/${slug}/`] : []), '/guides/'];
     case 'event':
       return ['/events/'];
+    case 'dispatch':
+      return [
+        ...(slug ? [`/field-manual/dispatches/${slug}/`] : []),
+        '/field-manual/dispatches/',
+        '/field-manual/',
+      ];
     // Empty dashboard Filter means any _type can arrive (including deletes).
     // Unknown types produce no paths and are acknowledged with a 200 below.
     default:

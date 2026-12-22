@@ -523,6 +523,7 @@ export const productReviewsQuery = `*[_type == "review" && $handle in products] 
 
 // Count queries for Field Manual stats
 export const fieldManualHubQuery = `{
+  "dispatches": count(*[_type == "dispatch" && publishedAt <= now()]),
   "cocktails": count(*[_type == "cocktail"]),
   "ingredients": count(*[_type == "ingredient"]),
   "equipment": count(*[_type == "equipment"]),
@@ -567,4 +568,50 @@ export const barIngredientsQuery = `*[_type == "ingredient" && defined(slug.curr
   "slug": slug.current,
   category,
   "parentSlug": parent->slug.current
+}`
+// Dispatches: the founders' journal. An entry dated in the future is held
+// back everywhere until its publishedAt passes.
+export const dispatchesListQuery = `*[_type == "dispatch" && defined(slug.current) && publishedAt <= now()] | order(publishedAt desc) {
+  _id,
+  title,
+  slug,
+  period,
+  excerpt,
+  author,
+  publishedAt,
+  "heroImage": heroImage.asset->url,
+  "heroImageAlt": heroImage.alt
+}`
+
+export const dispatchesSitemapQuery = `*[_type == "dispatch" && defined(slug.current) && publishedAt <= now()] { slug, _updatedAt }`
+
+export const dispatchBySlugQuery = `*[_type == "dispatch" && slug.current == $slug && publishedAt <= now()][0] {
+  _id,
+  title,
+  slug,
+  period,
+  excerpt,
+  author,
+  publishedAt,
+  updatedAt,
+  metaTitle,
+  metaDescription,
+  "heroImage": heroImage.asset->url,
+  "heroImageAlt": heroImage.alt,
+  "heroImageCredit": heroImage.credit,
+  body[] {
+    ...,
+    _type == "image" => {
+      _type,
+      _key,
+      alt,
+      caption,
+      credit,
+      "url": asset->url,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height
+    }
+  },
+  "older": *[_type == "dispatch" && defined(slug.current) && publishedAt < ^.publishedAt] | order(publishedAt desc)[0] { title, slug },
+  "newer": *[_type == "dispatch" && defined(slug.current) && publishedAt > ^.publishedAt && publishedAt <= now()] | order(publishedAt asc)[0] { title, slug }
 }`
