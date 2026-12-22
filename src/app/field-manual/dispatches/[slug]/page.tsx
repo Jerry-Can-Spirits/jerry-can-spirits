@@ -156,7 +156,9 @@ export default async function DispatchPage({ params }: PageProps) {
     '@type': 'BlogPosting',
     headline: dispatch.title,
     description: dispatch.excerpt,
-    image: imageWithCredit(dispatch.heroImage, dispatch.heroImageCredit),
+    // Google wants an image on every article; until an entry has a photo it
+    // carries the site's default share image rather than null.
+    image: imageWithCredit(dispatch.heroImage, dispatch.heroImageCredit) ?? OG_IMAGE[0].url,
     author: authorRefFor(dispatch.author),
     publisher: ORG_REF,
     datePublished: dispatch.publishedAt,
