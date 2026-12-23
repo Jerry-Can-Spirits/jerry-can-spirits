@@ -30,7 +30,7 @@ export function cfOgImage(idOrUrl: string, alt: string): OgImage[] {
 
 /** Brand-default OG: homepage hero. Used when no page-specific image exists. */
 export const OG_IMAGE: OgImage[] = cfOgImage(
-  'shoot-2026-12/b3-bottle-on-bar-counter-01',
+  'shoot-2026-12/c5-old-standard-with-bottle-04',
   'Jerry Can Spirits® Expedition Spiced Rum on a bar counter',
 )
 

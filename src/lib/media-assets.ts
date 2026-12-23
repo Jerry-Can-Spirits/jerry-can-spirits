@@ -166,11 +166,21 @@ const SHOOT = [
   ['a8-bottle-dark-background-01', 'Bottle, front, dark background', 'Expedition Spiced Rum bottle, front view, on a dark background'],
   ['a5-back-label-light-01', 'Back label', 'The back label of Expedition Spiced Rum'],
   ['a10-gift-box-01', 'Gift box', 'Expedition Spiced Rum in its gift box'],
-  ['b3-bottle-on-bar-counter-01', 'Bottle on the bar', 'A bottle of Expedition Spiced Rum on a bar counter'],
+  ['x-bottle-and-jigger-02', 'Bottle and jigger', 'A bottle of Expedition Spiced Rum and a jigger on a bar'],
   ['c1-rum-and-cola-with-bottle-01', 'Spiced rum and cola', 'Expedition Spiced Rum and cola in an etched highball, the bottle beside it'],
-  ['c3-storm-and-spice-03', 'Storm & Spice', 'A Storm & Spice beside a bottle of Expedition Spiced Rum on the bar'],
-  ['c5-old-standard-with-bottle-01', 'The Old Standard', 'The Old Standard in an etched tumbler beside a bottle of Expedition Spiced Rum'],
+  ['c3-storm-and-spice-04', 'Storm & Spice', 'A Storm & Spice beside a bottle of Expedition Spiced Rum on the bar'],
+  ['c5-old-standard-with-bottle-04', 'The Old Standard', 'The Old Standard in an etched tumbler beside a bottle of Expedition Spiced Rum'],
 ] as const
+
+// The shoot was in a venue that does not stock us. Where its menus or wall art
+// reach the frame they are trimmed off (Cloudflare trim, in source pixels:
+// top;right;bottom;left), so no picture suggests a stockist we do not have.
+// The download route applies the same crop.
+export const SHOOT_CROPS: Record<string, string> = {
+  'shoot-2026-12/a10-gift-box-01': 'trim=0;0;0;1750',
+  'shoot-2026-12/c3-storm-and-spice-04': 'trim=0;200;0;0',
+  'shoot-2026-12/h1-dan-head-and-shoulders-01': 'trim=0;1324;0;500',
+}
 
 export const SHOOT_PHOTO_IDS = [
   'shoot-2026-12/h1-dan-head-and-shoulders-01',
@@ -178,7 +188,7 @@ export const SHOOT_PHOTO_IDS = [
 ]
 
 const SHOOT_PHOTOS: PhotoDownload[] = SHOOT.map(([slug, title, alt]) => ({
-  src: `https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/${slug}/public`,
+  src: `https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/${slug}/${SHOOT_CROPS[`shoot-2026-12/${slug}`] ?? 'public'}`,
   alt,
   title,
   downloads: [{ label: 'JPG', url: `/api/media-download/?id=shoot-2026-12/${slug}&format=jpeg&filename=expedition-spiced-${slug.replace(/^[a-z]\d*-/, '').replace(/-\d+$/, '')}.jpg` }],
