@@ -47,8 +47,8 @@ interface TeamMember {
 }
 
 // Placeholders exist so the cards and pages are filled in rather than built
-// from scratch when the details and photos arrive. Danny Hughes (28 Sep 2026)
-// has a page with his role confirmed and the bio still to come. Joshua Sisson's role, bio and quote arrived 25 Sep; service,
+// from scratch when the details and photos arrive. Danny Hughes's photo, service
+// and answers arrived 23 Dec 2026. Joshua Sisson's role, bio and quote arrived 25 Sep; service,
 // rank and photo are still to come.
 const teamMembers: TeamMember[] = [
   {
@@ -84,6 +84,10 @@ const teamMembers: TeamMember[] = [
     name: 'Danny Hughes',
     role: 'Armed Forces Champion',
     slug: 'danny-hughes',
+    service: 'Royal Signals, 2012-2018',
+    rank: 'Lance Corporal',
+    // The closing line of his quote on the bio page.
+    quote: 'Being able to give back to a community that made me who I am today is a great feeling.',
     image: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/01a0093c-e7df-4325-8bf0-e2db3f34d300/public',
   },
 ]
