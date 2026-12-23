@@ -139,7 +139,7 @@ export const LOGO_DOWNLOADS: LogoDownload[] = [
     title: 'Rhys Williams',
     description: 'Co-founder headshot for editorial use. Credit: Jerry Can Spirits.',
     previewImage: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/bcacb452-4f56-4676-b4c8-ac6afa7c1e00/public',
-    previewAlt: 'Rhys Williams, Co-Founder & Director',
+    previewAlt: 'Rhys Williams, Co-Founder & Strategic Advisor',
     formats: [
       { label: 'PNG', url: '/api/media-download/?id=bcacb452-4f56-4676-b4c8-ac6afa7c1e00&format=png&filename=rhys-williams-headshot.png' },
       { label: 'JPG', url: '/api/media-download/?id=bcacb452-4f56-4676-b4c8-ac6afa7c1e00&format=jpeg&filename=rhys-williams-headshot.jpg' },

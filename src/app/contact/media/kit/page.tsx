@@ -221,9 +221,9 @@ export default function MediaKitPage() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-jerry-green-900">Rhys Williams</h3>
-                  <p className="text-xs text-gold-600 font-medium mb-1">Co-Founder & Director</p>
+                  <p className="text-xs text-gold-600 font-medium mb-1">Co-Founder & Strategic Advisor</p>
                   <p className="text-xs text-jerry-green-700 leading-relaxed">
-                    Royal Signals veteran (2011–2016), F1 onboard comms, live events telecoms. Leads recipe development and production.
+                    Royal Signals veteran (2011–2016), F1 onboard comms, live events telecoms. Strategic advisor to the business.
                   </p>
                 </div>
               </div>

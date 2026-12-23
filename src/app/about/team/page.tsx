@@ -63,7 +63,7 @@ const teamMembers: TeamMember[] = [
   },
   {
     name: 'Rhys Williams',
-    role: 'Co-Founder & Operations',
+    role: 'Co-Founder & Strategic Advisor',
     slug: 'rhys-williams',
     service: 'Royal Signals, 2011-2016',
     rank: 'Installation Technician',

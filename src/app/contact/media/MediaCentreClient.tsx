@@ -724,7 +724,7 @@ Based in the UK, Jerry Can Spirits® is a small operation run by two mates who c
                     <div className="relative w-40 h-40 rounded-xl overflow-hidden border-2 border-gold-500/30">
                       <Image
                         src="https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/bcacb452-4f56-4676-b4c8-ac6afa7c1e00/public"
-                        alt="Rhys - Co-Founder & Director, Jerry Can Spirits®"
+                        alt="Rhys - Co-Founder & Strategic Advisor, Jerry Can Spirits®"
                         fill
                         className="object-cover"
                         sizes="160px"
@@ -732,14 +732,14 @@ Based in the UK, Jerry Can Spirits® is a small operation run by two mates who c
                     </div>
                     <div>
                       <h4 className="text-2xl font-serif font-bold text-parchment-50 mb-1">Rhys</h4>
-                      <p className="text-gold-300 font-medium mb-4">Co-Founder & Director</p>
+                      <p className="text-gold-300 font-medium mb-4">Co-Founder & Strategic Advisor</p>
                     </div>
                     <div className="space-y-3 text-parchment-200 text-sm leading-relaxed text-left">
                       <p>
                         Rhys is a veteran of the Royal Corps of Signals (2011–2016). After leaving the military, he moved into Formula 1 onboard communications and live events telecoms — high-pressure environments where reliability and precision matter.
                       </p>
                       <p>
-                        With a lifelong passion for making alcohol and an engineer&apos;s mindset, Rhys brings hands-on expertise to Jerry Can Spirits&apos; recipe development and production process.
+                        With a lifelong passion for making alcohol and an engineer&apos;s mindset, Rhys now advises Jerry Can Spirits on strategy.
                       </p>
                     </div>
                     <a

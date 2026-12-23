@@ -91,7 +91,7 @@ const FOUNDERS = [
   {
     slug: 'rhys-williams',
     name: 'Rhys Williams',
-    jobTitle: 'Co-Founder & Director',
+    jobTitle: 'Co-Founder & Strategic Advisor',
   },
 ] as const
 
