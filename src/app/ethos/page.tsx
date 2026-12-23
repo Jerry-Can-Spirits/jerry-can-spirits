@@ -73,8 +73,8 @@ export default function Ethos() {
           {/* Compass & Copper Visual */}
           <div className="relative w-full max-w-3xl mx-auto mb-8">
             <Image
-              src="/images/hero/Compass_Still.webp"
-              alt="A copper alembic, brass compass and antique maps on a wooden table"
+              src="https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/b4-bottle-window-seat-01/public"
+              alt="A bottle of Expedition Spiced Rum on a window seat, rain on the glass behind it"
               width={1200}
               height={600}
               className="rounded-lg"

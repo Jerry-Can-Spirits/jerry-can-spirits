@@ -168,8 +168,8 @@ export default function AgeGate({ onVerified }: AgeGateProps) {
       <div className="hidden md:block absolute inset-0 z-1">
         <div className="absolute inset-0 bg-linear-to-r from-jerry-green-900 via-jerry-green-900/80 to-transparent z-10"></div>
         <Image
-          src="/images/hero/hero-spiced.webp"
-          alt="Jerry Can Spirits Expedition Spiced Rum bottle"
+          src="https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/c5-old-standard-tiled-wall-02/public"
+          alt="A bottle of Expedition Spiced Rum beside an Old Standard on a bar ledge"
           fill
           className="object-cover object-right"
           quality={65}

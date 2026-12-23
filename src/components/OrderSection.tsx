@@ -103,8 +103,8 @@ export default async function OrderSection() {
             <div className="relative bg-linear-to-br from-jerry-green-800 to-jerry-green-900 rounded-2xl overflow-hidden shadow-2xl border border-gold-500/20">
               <div className="aspect-4/5 flex items-center justify-center p-8">
                 <Image
-                  src="/images/hero/hero-spiced.webp"
-                  alt="Jerry Can Spirits Expedition Spiced Rum - First Batch Edition"
+                  src="https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/a8-bottle-dark-background-01/public"
+                  alt="A bottle of Expedition Spiced Rum on a dark background"
                   width={400}
                   height={500}
                   className="w-full h-full object-contain"

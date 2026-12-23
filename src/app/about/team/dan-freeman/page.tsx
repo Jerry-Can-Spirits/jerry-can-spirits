@@ -16,7 +16,7 @@ const personSchema = {
   name: 'Dan Freeman',
   jobTitle: 'Founder & Director',
   url: 'https://jerrycanspirits.co.uk/about/team/dan-freeman/',
-  image: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/1a3a3fdd-fdd8-482c-2088-660df51c6c00/public',
+  image: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/h1-dan-head-and-shoulders-01/trim=0;1536;0;1200',
   description: 'Former Royal Signals Corporal with 12 years of service, founder of Jerry Can Spirits.',
   worksFor: ORG_REF,
   alumniOf: {
@@ -187,7 +187,7 @@ export default function DanFreemanPage() {
               {/* Photo */}
               <div className="relative aspect-3/4 rounded-xl overflow-hidden border border-gold-500/20">
                 <Image
-                  src="https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/1a3a3fdd-fdd8-482c-2088-660df51c6c00/public"
+                  src="https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/h1-dan-head-and-shoulders-01/trim=0;1536;0;1200"
                   alt="Dan Freeman - Founder & Director of Jerry Can Spirits"
                   fill
                   className="object-cover object-top"

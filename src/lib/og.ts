@@ -30,20 +30,20 @@ export function cfOgImage(idOrUrl: string, alt: string): OgImage[] {
 
 /** Brand-default OG: homepage hero. Used when no page-specific image exists. */
 export const OG_IMAGE: OgImage[] = cfOgImage(
-  'beed84d3-c77d-4ecf-c85f-29719bdea000',
-  'Jerry Can Spirits®: Veteran-Owned British Spiced Rum',
+  'shoot-2026-12/b3-bottle-on-bar-counter-01',
+  'Jerry Can Spirits® Expedition Spiced Rum on a bar counter',
 )
 
 /** OG image for cocktail/Field Manual section pages. */
 export const OG_IMAGE_COCKTAIL: OgImage[] = cfOgImage(
-  'images-hero-cocktail_hero-webp',
+  'shoot-2026-12/d-old-standard-stirred-and-tumbler-01',
   'Jerry Can Spirits® Field Manual: cocktail recipes',
 )
 
 /** OG image for shop/spirits pages without a product hero. */
 export const OG_IMAGE_SPIRITS: OgImage[] = cfOgImage(
-  'images-hero-compass_still-webp',
-  'Jerry Can Spirits®: small-batch British spirits',
+  'shoot-2026-12/b4-bottle-window-seat-01',
+  'Jerry Can Spirits®: Expedition Spiced Rum on a window seat',
 )
 
 export const baseOpenGraph = {

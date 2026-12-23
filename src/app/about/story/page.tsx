@@ -19,7 +19,7 @@ const articleSchema = {
   headline: 'Our Story - How Two Veterans Built a British Spirits Company',
   description: 'Two Royal Signals veterans built a spirits company from scratch. No shortcuts, no hidden investors. Expedition Spiced Rum: real ingredients, small batches.',
   url: 'https://jerrycanspirits.co.uk/about/story/',
-  image: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/images-hero-trail_hero-webp/public',
+  image: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/h2-dan-at-bar-with-bottle-bw-01/public',
   author: ORG_REF,
   publisher: ORG_REF,
   datePublished: '2025-07-31',
@@ -139,8 +139,8 @@ export default function OurStory() {
           {/* Story Hero Image */}
           <div className="relative w-full max-w-2xl mx-auto h-48 sm:h-64 md:h-80 lg:h-96 rounded-lg overflow-hidden border border-gold-500/20 mb-8 shadow-2xl">
             <Image
-              src="/images/hero/Trail_Hero.webp"
-              alt="Jerry Can Spirits - Veteran-owned British spirits with military heritage"
+              src="https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/h2-dan-at-bar-with-bottle-bw-01/public"
+              alt="Dan Freeman at the bar with a bottle of Expedition Spiced Rum"
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 672px"
@@ -182,8 +182,8 @@ export default function OurStory() {
             <div className="bg-jerry-green-800/40 backdrop-blur-sm rounded-lg p-6 sm:p-8 border border-gold-500/20">
               <div className="relative w-full h-48 sm:h-64 lg:h-80 rounded-lg overflow-hidden border border-gold-500/20 mb-6">
                 <Image
-                  src="/images/hero/Our_Story_Hero.webp"
-                  alt="Jerry Can Spirits - Military heritage"
+                  src="https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/h1-dan-head-and-shoulders-01/trim=0;1324;0;500"
+                  alt="Dan Freeman, Royal Signals veteran and founder of Jerry Can Spirits"
                   fill
                   className="object-contain"
                   sizes="(max-width: 768px) 100vw, 50vw"
