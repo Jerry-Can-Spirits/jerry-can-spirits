@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { SHOOT_PHOTO_IDS } from '@/lib/media-assets'
+import { SHOOT_CROPS, SHOOT_PHOTO_IDS } from '@/lib/media-assets'
 
 const CF_BASE = 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ'
 
@@ -48,7 +48,8 @@ export async function GET(request: Request) {
   }
 
   // URL constructed entirely from server-side constants — no user input in the fetch call
-  const imageUrl = `${CF_BASE}/${id}/f=${format}`
+  const crop = SHOOT_CROPS[id]
+  const imageUrl = `${CF_BASE}/${id}/${crop ? `${crop},` : ''}f=${format}`
 
   const upstream = await fetch(imageUrl)
   if (!upstream.ok) {
