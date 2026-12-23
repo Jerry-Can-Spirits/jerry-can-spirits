@@ -830,6 +830,13 @@ html:not([data-age-verified]) body:has(.age-gate) #CybotCookiebotDialog {
   background-color: #e8e6df;
 }
 
+/* The same cream panel on a green band: a Dispatches chapter on green was
+   body text straight over the contours (Dan, 23 Dec 2026). The panel takes
+   band-light for its inks and drops the contour lines. */
+.band-dark .band-light.ground-plain {
+  background-image: none;
+}
+
 /* The status colours: red for a warning, green for a budget pick or a good
    sign, amber and yellow for a badge. Chosen against green, and the reason
    any panel carrying one had to stay on a dark band. The same treatment
