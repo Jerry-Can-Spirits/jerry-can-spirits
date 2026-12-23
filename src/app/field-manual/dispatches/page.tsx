@@ -11,9 +11,9 @@ import { OG_IMAGE } from '@/lib/og'
 
 export const revalidate = 3600
 
-const TITLE = 'Dispatches: Notes From the Founders'
+const TITLE = 'Dispatches: Notes From the Founder'
 const DESCRIPTION =
-  'Notes from the founders of Jerry Can Spirits: what happened, what it cost and what we did about it. Written once a month.'
+  'Notes from the founder of Jerry Can Spirits: what happened, what it cost and what we did about it. Written once a month.'
 const URL = 'https://jerrycanspirits.co.uk/field-manual/dispatches/'
 
 export const metadata: Metadata = {
@@ -79,7 +79,7 @@ export default async function DispatchesPage() {
           <SectionHeading
             as="h1"
             eyebrow="Field Manual"
-            intro="Once a month, one of the founders writes down what happened: the wins, the setbacks, what each cost and what we did about it. No press release. The business as it is."
+            intro="Once a month, Dan, our founder, writes down what happened: the wins, the setbacks, what each cost and what we did about it. No press release. The business as it is."
           >
             Dispatches.
           </SectionHeading>

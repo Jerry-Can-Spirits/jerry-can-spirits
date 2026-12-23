@@ -13,7 +13,7 @@ const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Rhys Williams',
-  jobTitle: 'Co-Founder & Director',
+  jobTitle: 'Co-Founder & Strategic Advisor',
   url: 'https://jerrycanspirits.co.uk/about/team/rhys-williams/',
   description: 'Royal Signals veteran, Formula One telecommunications specialist, and co-founder of Jerry Can Spirits.',
   worksFor: ORG_REF,
@@ -25,13 +25,13 @@ const personSchema = {
 }
 
 export const metadata: Metadata = {
-  title: 'Rhys Williams - Co-Founder & Director',
+  title: 'Rhys Williams - Co-Founder & Strategic Advisor',
   description: 'Meet Rhys Williams, co-founder of Jerry Can Spirits. Royal Signals veteran, Formula One telecommunications specialist, and passionate rum maker.',
   alternates: {
     canonical: 'https://jerrycanspirits.co.uk/about/team/rhys-williams/',
   },
   openGraph: {
-    title: 'Rhys Williams - Co-Founder & Director | Jerry Can Spirits®',
+    title: 'Rhys Williams - Co-Founder & Strategic Advisor | Jerry Can Spirits®',
     description: 'Royal Signals veteran, Formula One telecommunications specialist, and co-founder of Jerry Can Spirits.',
     url: 'https://jerrycanspirits.co.uk/about/team/rhys-williams',
     siteName: 'Jerry Can Spirits®',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image' as const,
-    title: 'Rhys Williams - Co-Founder & Director | Jerry Can Spirits®',
+    title: 'Rhys Williams - Co-Founder & Strategic Advisor | Jerry Can Spirits®',
     description: 'Royal Signals veteran, Formula One telecommunications specialist, and co-founder of Jerry Can Spirits.',
     images: OG_IMAGE,
   },
@@ -79,7 +79,7 @@ export default function RhysWilliamsPage() {
             <span>Back to Team</span>
           </Link>
 
-          <SectionHeading as="h1" eyebrow="Co-Founder & Director" intro={<span className="text-gold-400 font-semibold">Royal Signals Veteran · Formula One · Live Events</span>}>
+          <SectionHeading as="h1" eyebrow="Co-Founder & Strategic Advisor" intro={<span className="text-gold-400 font-semibold">Royal Signals Veteran · Formula One · Live Events</span>}>
             Rhys Williams
           </SectionHeading>
 
@@ -90,7 +90,7 @@ export default function RhysWilliamsPage() {
               <div className="relative aspect-square rounded-xl overflow-hidden border border-gold-500/20">
                 <Image
                   src="https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/bcacb452-4f56-4676-b4c8-ac6afa7c1e00/public"
-                  alt="Rhys Williams - Co-Founder & Director of Jerry Can Spirits"
+                  alt="Rhys Williams - Co-Founder & Strategic Advisor of Jerry Can Spirits"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 33vw"
@@ -106,7 +106,7 @@ export default function RhysWilliamsPage() {
                 <div className="space-y-3 text-sm">
                   <div>
                     <p className="text-gold-400 font-semibold mb-1">Role</p>
-                    <p className="text-parchment-200">Co-Founder & Director</p>
+                    <p className="text-parchment-200">Co-Founder & Strategic Advisor</p>
                   </div>
                   <div>
                     <p className="text-gold-400 font-semibold mb-1">Service</p>

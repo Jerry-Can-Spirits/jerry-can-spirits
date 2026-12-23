@@ -38,10 +38,10 @@ const storyFaqs: Array<{ question: string; answer: string; rich?: ReactNode }> =
   {
     question: 'Who owns Jerry Can Spirits?',
     answer:
-      "Jerry Can Spirits is run by Dan and Rhys, who both served in the Royal Corps of Signals. We're self-funded and doing everything ourselves: learning as we go, making mistakes, and figuring it out along the way.",
+      "Jerry Can Spirits was founded by Dan and Rhys, who both served in the Royal Corps of Signals. Dan runs it day to day. We're self-funded: learning as we go, making mistakes, and figuring it out along the way.",
     rich: (
       <>
-        Jerry Can Spirits is run by <Link href="/about/team/dan-freeman/" className="text-gold-300 hover:text-gold-400 underline">Dan</Link> and <Link href="/about/team/rhys-williams/" className="text-gold-300 hover:text-gold-400 underline">Rhys</Link>, who both served in the Royal Corps of Signals. We&apos;re self-funded and doing everything ourselves: learning as we go, making mistakes, and figuring it out along the way.
+        Jerry Can Spirits was founded by <Link href="/about/team/dan-freeman/" className="text-gold-300 hover:text-gold-400 underline">Dan</Link> and <Link href="/about/team/rhys-williams/" className="text-gold-300 hover:text-gold-400 underline">Rhys</Link>, who both served in the Royal Corps of Signals. Dan runs it day to day. We&apos;re self-funded: learning as we go, making mistakes, and figuring it out along the way.
       </>
     ),
   },
