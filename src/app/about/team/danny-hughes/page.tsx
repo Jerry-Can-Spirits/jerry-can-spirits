@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import SectionHeading from '@/components/SectionHeading'
@@ -8,14 +9,20 @@ import { OG_IMAGE } from '@/lib/og'
 import { ORG_REF } from '@/lib/jsonLd'
 
 // Placeholder page, 28 Sep 2026. The role and the description come from his
-// role appointment letter (5 Oct 2026); bio, quote and photo are still to
-// come. Fill the schema's description and the panel together.
+// role appointment letter (5 Oct 2026); photo added 23 Dec 2026; bio and quote
+// are still to come. Fill the schema's description and the panel together.
+const PHOTO = 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/01a0093c-e7df-4325-8bf0-e2db3f34d300/public'
+// A square head-and-shoulders crop of the same portrait, cut by Cloudflare
+// Images (trim=top;right;bottom;left in source pixels, 2160x3840).
+const HEADSHOT = 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/01a0093c-e7df-4325-8bf0-e2db3f34d300/trim=400;0;1280;0,width=800'
+
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Danny Hughes',
   jobTitle: 'Armed Forces Champion',
   url: 'https://jerrycanspirits.co.uk/about/team/danny-hughes/',
+  image: PHOTO,
   worksFor: ORG_REF,
 }
 
@@ -54,7 +61,7 @@ export default function DannyHughesPage() {
     <div>
       <StructuredData data={personSchema} id="danny-hughes-person-schema" />
 
-      {/* Who he is: header, photo slot, quick facts and the bio. */}
+      {/* Who he is: header, photo, quick facts and the bio. */}
       <section className="band-dark pt-20 pb-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
@@ -79,17 +86,17 @@ export default function DannyHughesPage() {
           <SectionHeading as="h1">Danny Hughes</SectionHeading>
 
           <div className="grid lg:grid-cols-3 gap-12">
-            {/* Left column: photo slot and quick facts */}
+            {/* Left column: photo and quick facts */}
             <div className="lg:col-span-1 space-y-6">
-              <div className="relative">
-                <div className="aspect-square bg-linear-to-br from-jerry-green-700/50 to-jerry-green-900/50 rounded-xl flex items-center justify-center border border-gold-500/20">
-                  <svg className="w-24 h-24 text-gold-500/30" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                    <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
-                  </svg>
-                </div>
-                <div className="absolute top-2 right-2 px-3 py-1 bg-gold-500/90 backdrop-blur-sm rounded-full">
-                  <span className="text-jerry-green-900 text-xs font-semibold">Photo Coming Soon</span>
-                </div>
+              <div className="relative aspect-square rounded-xl overflow-hidden border border-gold-500/20">
+                <Image
+                  src={HEADSHOT}
+                  alt="Danny Hughes - Armed Forces Champion at Jerry Can Spirits"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  priority
+                />
               </div>
 
               <div className="bg-jerry-green-800/40 backdrop-blur-sm rounded-xl p-6 border border-gold-500/20">

@@ -84,6 +84,7 @@ const teamMembers: TeamMember[] = [
     name: 'Danny Hughes',
     role: 'Armed Forces Champion',
     slug: 'danny-hughes',
+    image: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/01a0093c-e7df-4325-8bf0-e2db3f34d300/public',
   },
 ]
 
