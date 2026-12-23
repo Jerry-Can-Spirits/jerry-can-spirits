@@ -127,12 +127,11 @@ export const LOGO_DOWNLOADS: LogoDownload[] = [
   },
   {
     title: 'Dan Freeman',
-    description: 'Co-founder headshot for editorial use. Credit: Jerry Can Spirits.',
-    previewImage: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/1a3a3fdd-fdd8-482c-2088-660df51c6c00/public',
+    description: 'Founder headshot for editorial use. Credit: L Barsby Photography for Jerry Can Spirits.',
+    previewImage: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/h1-dan-head-and-shoulders-01/trim=0;1324;0;500',
     previewAlt: 'Dan Freeman, Co-Founder & Director',
     formats: [
-      { label: 'PNG', url: '/api/media-download/?id=1a3a3fdd-fdd8-482c-2088-660df51c6c00&format=png&filename=dan-freeman-headshot.png' },
-      { label: 'JPG', url: '/api/media-download/?id=1a3a3fdd-fdd8-482c-2088-660df51c6c00&format=jpeg&filename=dan-freeman-headshot.jpg' },
+      { label: 'JPG', url: '/api/media-download/?id=shoot-2026-12/h1-dan-head-and-shoulders-01&format=jpeg&filename=dan-freeman-headshot.jpg' },
     ],
   },
   {
@@ -159,7 +158,34 @@ const TRADE_LOGO_TITLES = new Set([
 
 export const TRADE_LOGO_DOWNLOADS = LOGO_DOWNLOADS.filter((a) => TRADE_LOGO_TITLES.has(a.title))
 
+// The December 2026 shoot by L Barsby Photography. Full-size frames are
+// around 20 megapixels, so they are offered as JPG only: a PNG of one would
+// run to tens of megabytes through the download route.
+const SHOOT = [
+  ['a1-bottle-straight-on-light-01', 'Bottle, front, light background', 'Expedition Spiced Rum bottle, front view, on a light background'],
+  ['a8-bottle-dark-background-01', 'Bottle, front, dark background', 'Expedition Spiced Rum bottle, front view, on a dark background'],
+  ['a5-back-label-light-01', 'Back label', 'The back label of Expedition Spiced Rum'],
+  ['a10-gift-box-01', 'Gift box', 'Expedition Spiced Rum in its gift box'],
+  ['b3-bottle-on-bar-counter-01', 'Bottle on the bar', 'A bottle of Expedition Spiced Rum on a bar counter'],
+  ['c1-rum-and-cola-with-bottle-01', 'Spiced rum and cola', 'Expedition Spiced Rum and cola in an etched highball, the bottle beside it'],
+  ['c3-storm-and-spice-03', 'Storm & Spice', 'A Storm & Spice beside a bottle of Expedition Spiced Rum on the bar'],
+  ['c5-old-standard-with-bottle-01', 'The Old Standard', 'The Old Standard in an etched tumbler beside a bottle of Expedition Spiced Rum'],
+] as const
+
+export const SHOOT_PHOTO_IDS = [
+  'shoot-2026-12/h1-dan-head-and-shoulders-01',
+  ...SHOOT.map(([slug]) => `shoot-2026-12/${slug}`),
+]
+
+const SHOOT_PHOTOS: PhotoDownload[] = SHOOT.map(([slug, title, alt]) => ({
+  src: `https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/${slug}/public`,
+  alt,
+  title,
+  downloads: [{ label: 'JPG', url: `/api/media-download/?id=shoot-2026-12/${slug}&format=jpeg&filename=expedition-spiced-${slug.replace(/^[a-z]\d*-/, '').replace(/-\d+$/, '')}.jpg` }],
+}))
+
 export const PRODUCT_PHOTOS: PhotoDownload[] = [
+  ...SHOOT_PHOTOS,
   {
     src: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/beed84d3-c77d-4ecf-c85f-29719bdea000/public',
     alt: 'Expedition Spiced Rum bottle, professional product photography',
@@ -190,19 +216,8 @@ export const PRODUCT_PHOTOS: PhotoDownload[] = [
       { label: 'WebP', url: '/api/media-download/?id=8ad4c4c5-6c38-4342-c42a-652af5529f00&format=webp&filename=expedition-spiced-rum-shot-3.webp' },
     ],
   },
-
 ]
 
-// Trade accounts get the press photographs plus venue pictures.
-export const TRADE_PHOTOS: PhotoDownload[] = [
-  ...PRODUCT_PHOTOS,
-  {
-    src: 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/dfca9cf4-3648-4918-c3f7-885e8086a300/public',
-    alt: 'A bottle of Expedition Spiced on a bar at night, lit red, with the label facing the camera',
-    title: 'Bottle on the bar',
-    downloads: [
-      { label: 'PNG', url: '/api/media-download/?id=dfca9cf4-3648-4918-c3f7-885e8086a300&format=png&filename=expedition-spiced-on-the-bar.png' },
-      { label: 'JPG', url: '/api/media-download/?id=dfca9cf4-3648-4918-c3f7-885e8086a300&format=jpeg&filename=expedition-spiced-on-the-bar.jpg' },
-    ],
-  },
-]
+// Trade accounts get the same photographs; the bar and serve shots in the
+// shoot are the venue pictures.
+export const TRADE_PHOTOS: PhotoDownload[] = PRODUCT_PHOTOS

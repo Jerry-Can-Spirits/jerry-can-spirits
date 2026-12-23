@@ -161,8 +161,8 @@ export default async function FieldManualHome() {
           {/* Hero Image */}
           <div className="relative w-full max-w-4xl mx-auto h-48 sm:h-64 md:h-80 lg:h-96 rounded-lg overflow-hidden border border-gold-500/20 shadow-2xl">
             <Image
-              src="/images/hero/Cocktail_Hero.webp"
-              alt="Jerry Can Spirits Field Manual - Cocktail Guide"
+              src="https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/d-old-standard-stirred-and-tumbler-01/public"
+              alt="A stirred drink in a mixing glass beside an etched tumbler of ice on the bar"
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 896px"

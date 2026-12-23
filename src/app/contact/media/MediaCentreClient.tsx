@@ -686,7 +686,7 @@ Based in the UK, Jerry Can Spirits® is a small operation run by two mates who c
                   <div className="flex flex-col items-center text-center gap-4">
                     <div className="relative w-40 h-40 rounded-xl overflow-hidden border-2 border-gold-500/30">
                       <Image
-                        src="https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/1a3a3fdd-fdd8-482c-2088-660df51c6c00/public"
+                        src="https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/shoot-2026-12/h1-dan-head-and-shoulders-01/trim=0;1324;0;500"
                         alt="Dan Freeman - Co-Founder & Director, Jerry Can Spirits®"
                         fill
                         className="object-cover"
@@ -706,7 +706,7 @@ Based in the UK, Jerry Can Spirits® is a small operation run by two mates who c
                       </p>
                     </div>
                     <a
-                      href="https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ/1a3a3fdd-fdd8-482c-2088-660df51c6c00/public"
+                      href="/api/media-download/?id=shoot-2026-12/h1-dan-head-and-shoulders-01&format=jpeg&filename=dan-freeman-headshot.jpg"
                       download="Dan_Freeman_Headshot.jpg"
                       className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 bg-jerry-green-700/60 hover:bg-gold-500 text-parchment-200 hover:text-jerry-green-900 text-xs font-semibold rounded-sm transition-all duration-200"
                     >

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { SHOOT_PHOTO_IDS } from '@/lib/media-assets'
 
 const CF_BASE = 'https://imagedelivery.net/T4IfqPfa6E-8YtW8Lo02gQ'
 
@@ -8,7 +9,6 @@ const ALLOWED_IMAGE_IDS = new Set([
   'beed84d3-c77d-4ecf-c85f-29719bdea000',
   'fffd5ce1-6411-4ab4-6c32-aacf2caa1700',
   '8ad4c4c5-6c38-4342-c42a-652af5529f00',
-  'dfca9cf4-3648-4918-c3f7-885e8086a300',
   // Logos
   'images-logo-webp',
   'images-logo-etch-webp',
@@ -21,7 +21,7 @@ const ALLOWED_IMAGE_IDS = new Set([
   '2f7661db-3571-44d1-ee15-8bbd3c3cfd00',
   '863f3ff8-7252-477f-9627-a805f6c6a100',
   'bcacb452-4f56-4676-b4c8-ac6afa7c1e00',
-  '1a3a3fdd-fdd8-482c-2088-660df51c6c00',
+  ...SHOOT_PHOTO_IDS,
 ])
 
 const ALLOWED_FORMATS = new Set(['png', 'jpeg', 'webp'])
