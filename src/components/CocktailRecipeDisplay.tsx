@@ -338,12 +338,14 @@ export default function CocktailRecipeDisplay({ cocktail }: Props) {
                   'Not specified'
                 )}
               </p>
-              <p className="text-parchment-300">
-                <strong className="text-gold-300">Garnish:</strong>{' '}
-                {cocktail?.garnishes && cocktail.garnishes.length > 0
-                  ? renderGarnishes(cocktail.garnishes)
-                  : cocktail?.garnish}
-              </p>
+              {((cocktail?.garnishes?.length ?? 0) > 0 || cocktail?.garnish) && (
+                <p className="text-parchment-300">
+                  <strong className="text-gold-300">Garnish:</strong>{' '}
+                  {cocktail?.garnishes && cocktail.garnishes.length > 0
+                    ? renderGarnishes(cocktail.garnishes)
+                    : cocktail?.garnish}
+                </p>
+              )}
               {units != null && activeVariant === -1 && (
                 <>
                   <p className="text-parchment-300">
