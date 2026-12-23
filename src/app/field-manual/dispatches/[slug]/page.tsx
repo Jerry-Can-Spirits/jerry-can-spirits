@@ -263,9 +263,9 @@ export default async function DispatchPage({ params }: PageProps) {
           </section>
         ) : (
           <section key={index} className="band-dark py-12">
-            <div className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12">
+            <article className="band-light ground-plain max-w-4xl mx-auto px-4 py-10 sm:px-8 sm:rounded-2xl lg:px-12">
               <PortableText value={chapter.blocks} components={components} />
-            </div>
+            </article>
           </section>
         ),
       )}
