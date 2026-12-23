@@ -145,6 +145,16 @@ const partners = [
     featured: true,
   },
   {
+    name: "L Barsby Photography",
+    location: "Thornton-Cleveleys, Lancashire",
+    description: "Luke Barsby is a Lancashire photographer shooting bars, restaurants and drinks products, with automotive and family portraits alongside. Luke shot our December 2026 session: the bottle, the serves and the founder portrait you see across this site. Small business backing small business. Bars, restaurants and drinks brands can ask for a free quote through the website.",
+    website: "https://www.lbarsbyphotography.co.uk/",
+    facebook: "https://www.facebook.com/profile.php?id=61577703621254",
+    speciality: "Product & Hospitality Photography",
+    logo: "https://cdn.sanity.io/images/5mtjmb0t/production/a920bb186dd00ea918880461b9acf60838a8578e-954x682.jpg?rect=180,125,585,440",
+    featured: true,
+  },
+  {
     name: "Fever-Tree",
     location: "London, United Kingdom",
     description: "The world's leading premium mixer brand, partnering with Jerry Can Spirits to create the perfect serve. Founded in 2004 with a mission to provide the best-tasting, naturally-sourced mixers, Fever-Tree sources the finest ingredients from around the world. From their iconic Indian Tonic Water to their expanding range of premium mixers, Fever-Tree shares our commitment to quality and craftsmanship, ensuring every cocktail reaches its full potential.",
