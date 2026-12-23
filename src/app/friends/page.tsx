@@ -147,7 +147,7 @@ const partners = [
   {
     name: "L Barsby Photography",
     location: "Thornton-Cleveleys, Lancashire",
-    description: "A Lancashire photographer shooting bars, restaurants and drinks products, with automotive and family portraits alongside. L Barsby Photography shot our December 2026 session: the bottle, the serves and the founder portrait you see across this site. Small business backing small business. Bars, restaurants and drinks brands can ask for a free quote through the website.",
+    description: "Luke Barsby is a Lancashire photographer shooting bars, restaurants and drinks products, with automotive and family portraits alongside. Luke shot our December 2026 session: the bottle, the serves and the founder portrait you see across this site. Small business backing small business. Bars, restaurants and drinks brands can ask for a free quote through the website.",
     website: "https://www.lbarsbyphotography.co.uk/",
     facebook: "https://www.facebook.com/profile.php?id=61577703621254",
     speciality: "Product & Hospitality Photography",
