@@ -12,7 +12,7 @@ import {
   isBot,
   productHandleFromReturnPath,
 } from '@/lib/age-gate'
-import { middleware } from '@/middleware'
+import { proxy } from '@/proxy'
 
 // Real user-agent strings as each crawler sends them, so a substring drift in
 // BOT_USER_AGENTS fails here rather than silently gating a crawler in
@@ -89,7 +89,7 @@ describe('middleware age gate — AI crawler access', () => {
   // engine sees the gate overlay in its rendered snapshot.
   for (const [name, ua] of Object.entries(AI_CRAWLER_UAS)) {
     it(`passes ${name} through to gated content, flagged as a bot`, () => {
-      const res = middleware(gatedRequest(ua))
+      const res = proxy(gatedRequest(ua))
       expect(res.status).toBe(200)
       expect(res.headers.get('location')).toBeNull()
       expect(res.headers.get('x-is-bot')).toBe('true')
@@ -97,7 +97,7 @@ describe('middleware age gate — AI crawler access', () => {
   }
 
   it('does not redirect an unverified browser: the gate is the overlay in the page', () => {
-    const res = middleware(
+    const res = proxy(
       gatedRequest(
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
       )
@@ -112,7 +112,7 @@ describe('middleware age gate — AI crawler access', () => {
       'Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)',
       'curl/8.9.1',
     ]) {
-      const res = middleware(gatedRequest(ua))
+      const res = proxy(gatedRequest(ua))
       expect(res.status).toBe(200)
       expect(res.headers.get('x-is-bot')).toBeNull()
     }
@@ -216,7 +216,7 @@ describe('crawler-facing paths are never age-gated', () => {
 
   for (const path of CRAWLER_PATHS) {
     it(`${path} is served to an unverified browser`, () => {
-      const res = middleware(
+      const res = proxy(
         new NextRequest(`https://jerrycanspirits.co.uk${path}`, {
           headers: {
             'user-agent':
@@ -270,7 +270,7 @@ describe('social link-preview crawlers reach content', () => {
   for (const [name, ua] of Object.entries(SOCIAL)) {
     it(`${name} is not redirected to the age gate`, () => {
       expect(isBot(ua), `${name} missing from BOT_USER_AGENTS`).toBe(true)
-      const res = middleware(gatedRequest(ua))
+      const res = proxy(gatedRequest(ua))
       expect(res.status).not.toBe(307)
       expect(res.headers.get('location')).toBeNull()
     })

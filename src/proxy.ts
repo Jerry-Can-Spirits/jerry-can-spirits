@@ -9,7 +9,7 @@ import { isBot } from '@/lib/age-gate'
 // checkout handoff stays hard-gated in /api/checkout, cookie-only, so a
 // spoofed crawler UA still cannot reach Shopify checkout.
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   // The CSP and security headers are set in next.config.ts, not here.
   const userAgent = request.headers.get('user-agent')
   const bot = isBot(userAgent)
@@ -36,7 +36,7 @@ export function middleware(request: NextRequest) {
   return response
 }
 
-// Apply middleware to all routes except static files and API routes that don't need headers
+// Apply the proxy to all routes except static files and API routes that don't need headers
 export const config = {
   matcher: [
     /*
